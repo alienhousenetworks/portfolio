@@ -4,52 +4,56 @@
 {% block title %}Enrollment | {{ package.name }} | {{ config.site_name }}{% endblock %}
 
 {% block content %}
-<div class="pt-32 pb-20 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto">
+<div class="pt-32 pb-24">
+    <div class="ah-shell max-w-4xl">
+        <div class="ah-rail">
+            <span class="ah-pill">SECURE REGISTRATION PORTAL</span>
+            <span class="hidden md:inline font-mono text-[11px] text-alien tracking-[0.2em]">ENCRYPTED_FORM</span>
+        </div>
+
         <!-- Header -->
-        <div class="mb-12 text-center">
-            <h1 class="font-sans font-bold text-3xl sm:text-5xl text-white mb-3 tracking-tight">
-                Enrollment Form
+        <div class="mb-10">
+            <h1 class="word-reveal font-orbitron font-black text-3xl sm:text-5xl text-white mb-2 tracking-tight uppercase" data-word-reveal>
+                Enrollment <span class="text-alien">Form</span>
             </h1>
-            <p class="font-mono text-zinc-450 tracking-wider uppercase text-xs">
-                // Secure Registration Portal
-            </p>
         </div>
 
         <!-- Enrollment Form -->
-        <form method="post" class="space-y-8">
+        <form method="post" class="space-y-6">
             {% csrf_token %}
             {{ form.field }}
             {{ form.sub_field }}
             {{ form.package }}
 
             <!-- Section 1: Selected Package Info -->
-            <div class="bg-zinc-900/40 border border-zinc-800 rounded-xl p-6 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flashlight-card corner-squares p-6 flex flex-col sm:flex-row justify-between items-center gap-6">
+                <span class="corner-sq tl"></span>
+                <span class="corner-sq br"></span>
                 <div class="flex items-center gap-4 w-full sm:w-auto">
-                    <div class="p-3 bg-zinc-800 text-zinc-250 rounded-lg">
+                    <div class="p-3 bg-alien/10 border border-alien/30 text-alien">
                         <i data-lucide="package" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <p class="font-mono text-[9px] text-zinc-500 uppercase tracking-wider">
+                        <p class="font-mono text-[10px] text-alien uppercase tracking-wider">
                             Selected Specialization
                         </p>
-                        <h3 class="font-sans font-bold text-lg text-white uppercase mt-0.5">
+                        <h3 class="font-orbitron font-bold text-lg text-white uppercase mt-0.5">
                             {{ package.sub_field.name }} : {{ package.name }}
                         </h3>
                     </div>
                 </div>
-                <div class="text-left sm:text-right w-full sm:w-auto border-t border-zinc-800/80 pt-4 sm:pt-0 sm:border-0">
-                    <p class="font-mono text-[9px] text-zinc-500 uppercase tracking-wider">Base Price</p>
-                    <p class="font-sans font-extrabold text-xl text-white mt-0.5" id="base-price">
+                <div class="text-left sm:text-right w-full sm:w-auto border-t border-white/10 pt-4 sm:pt-0 sm:border-0">
+                    <p class="font-mono text-[10px] text-gray-500 uppercase tracking-wider">Base Price</p>
+                    <p class="font-orbitron font-black text-2xl text-alien mt-0.5" id="base-price">
                         ₹{{ package.price|floatformat:2 }}
                     </p>
                 </div>
             </div>
 
             <!-- Section 2: Personal Information -->
-            <div class="p-6 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-900/20">
-                <h3 class="font-sans font-bold text-base text-white mb-6 uppercase tracking-wider flex items-center gap-2.5">
-                    <i data-lucide="user" class="w-4 h-4 text-zinc-400"></i> Personal Identification
+            <div class="flashlight-card p-6 sm:p-8">
+                <h3 class="font-orbitron font-bold text-sm text-white mb-6 uppercase tracking-widest flex items-center gap-2.5">
+                    <i data-lucide="user" class="w-4 h-4 text-alien"></i> 01 // Personal Identification
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                     <div class="space-y-1.5">

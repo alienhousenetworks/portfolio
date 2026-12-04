@@ -2,76 +2,59 @@
 {% load static %}
 
 {% block content %}
-<div
-    class="relative min-h-screen bg-black text-white font-sans selection:bg-purple-500/30 selection:text-purple-200 overflow-hidden">
+<div class="relative min-h-screen bg-[#020202] text-white font-rajdhani selection:bg-alien selection:text-black overflow-hidden">
 
-    <!-- Background Elements -->
-    <div class="fixed inset-0 z-0 pointer-events-none">
-        <div
-            class="absolute top-0 left-0 w-[800px] h-[800px] bg-blue-900/10 rounded-full blur-3xl opacity-20 mix-blend-screen">
+    <div class="ah-shell relative z-10 pt-32 pb-24">
+        <div class="ah-rail">
+            <a href="{% url 'career_list' %}"
+                class="inline-flex items-center gap-2 text-xs font-mono text-alien hover:text-white transition-colors uppercase tracking-widest">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                BACK TO CAREERS
+            </a>
+            <span class="hidden md:inline font-mono text-[11px] text-gray-500 tracking-[0.2em]">ROLE_DOSSIER</span>
         </div>
-        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
-    </div>
-
-    <div class="relative z-10 max-w-5xl mx-auto pt-32 pb-20 px-6 sm:px-12">
-
-        <!-- Breadcrumb -->
-        <a href="{% url 'career_list' %}"
-            class="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-white mb-8 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            BACK TO CAREERS
-        </a>
 
         <!-- Job Header -->
-        <div class="mb-12 border-b border-white/10 pb-12">
-            <div class="flex items-center gap-4 mb-6">
-                <span
-                    class="bg-purple-500/20 text-purple-300 text-xs font-bold px-3 py-1 rounded-full border border-purple-500/20">
+        <div class="mb-12 border-b border-white/10 pb-10">
+            <div class="flex flex-wrap items-center gap-4 mb-5">
+                <span class="ah-pill">
                     {{ job.get_job_type_display }}
                 </span>
-                <span class="text-gray-400 text-sm font-mono flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
+                <span class="text-gray-400 text-xs font-mono flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-alien"></i>
                     {{ job.location }}
                 </span>
             </div>
 
-            <h1
-                class="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+            <h1 class="word-reveal text-4xl md:text-6xl font-orbitron font-black mb-4 text-white tracking-tight" data-word-reveal>
                 {{ job.title }}
             </h1>
 
             {% if job.salary_range %}
-            <p class="text-xl text-gray-400 font-mono">{{ job.salary_range }}</p>
+            <p class="text-lg text-alien font-mono">{{ job.salary_range }}</p>
             {% endif %}
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <!-- Job Description -->
-            <div class="lg:col-span-2 prose prose-invert prose-purple max-w-none">
-                <div class="text-gray-300 leading-relaxed space-y-6">
+            <div class="lg:col-span-7 flashlight-card p-8 md:p-10">
+                <div class="text-gray-300 leading-relaxed space-y-6 prose prose-invert max-w-none">
                     {{ job.description|safe|linebreaks }}
                 </div>
             </div>
 
             <!-- Application Sidebar -->
-            <div class="lg:col-span-1">
-                <div class="sticky top-32 bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-md">
-                    <h3 class="text-xl font-bold mb-6">Apply for this Role</h3>
+            <div class="lg:col-span-5">
+                <div class="sticky top-28 flashlight-card corner-squares p-6 md:p-8">
+                    <span class="corner-sq tl"></span>
+                    <span class="corner-sq br"></span>
+                    <h3 class="text-lg font-orbitron font-bold text-white uppercase tracking-wider mb-6 pb-4 border-b border-white/10">Apply for this Role</h3>
 
                     {% if job.external_apply_url %}
                     <p class="text-gray-400 text-sm mb-6">Complete your application on our partner site.</p>
                     <a href="{{ job.external_apply_url }}" target="_blank"
-                        class="block w-full text-center bg-white text-black font-bold py-4 rounded-lg hover:bg-gray-200 transition-colors">
-                        APPLY NOW
-                        <span class="ml-2">↗</span>
+                        class="block w-full text-center bg-alien text-black font-orbitron font-bold text-xs tracking-widest py-4 hover:bg-white transition-colors">
+                        APPLY NOW ↗
                     </a>
                     {% else %}
                     {% if messages %}

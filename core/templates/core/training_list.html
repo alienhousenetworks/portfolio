@@ -4,64 +4,51 @@
 {% block title %}Industry Training | {{ config.site_name }}{% endblock %}
 
 {% block content %}
-<div class="pt-32 pb-20 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto">
+<div id="three-container" class="fixed inset-0 z-0 opacity-45 pointer-events-none"></div>
+
+<div class="relative z-10 pt-36 pb-28 bg-gradient-to-b from-[#030303]/70 via-[#030303]/85 to-[#030303]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
         <!-- Page Header -->
-        <div class="mb-12 text-center">
-            <h1 class="font-sans font-bold text-3xl sm:text-5xl text-white mb-4 tracking-tight">
-                Training Protocols
+        <div class="pb-16 border-b border-white/10 mb-4">
+            <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Academy</span>
+            <h1 class="word-reveal text-5xl sm:text-7xl font-light text-white mb-4 tracking-tight" data-word-reveal>
+                Industry Training
             </h1>
-            <p class="font-mono text-zinc-400 tracking-wider text-xs sm:text-sm uppercase">
-                Select a specialization field below to begin
+            <p class="text-zinc-400 text-lg font-light max-w-2xl">
+                Select a specialization track below to explore cohorts and curriculum.
             </p>
         </div>
 
-        <!-- Fields Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Open Editorial Track Rows (No Square Boxes) -->
+        <div class="divide-y divide-white/10">
             {% for field in fields %}
-            <!-- Interactive Field Card -->
-            <div id="field-card-{{ field.id }}" 
+            <div id="field-card-{{ field.id }}"
                  onclick="openModal('dialog-{{ field.id }}')"
-                 class="group relative bg-zinc-900/40 border border-zinc-800/80 rounded-xl p-6 sm:p-8 hover:border-zinc-700 hover:bg-zinc-800/30 cursor-pointer transition-all duration-300 shadow-md flex flex-col justify-between">
-                
-                <div>
-                    <!-- Icon & Sector Info -->
-                    <div class="flex items-center justify-between mb-6">
-                        <div class="p-3 bg-zinc-800/60 text-zinc-300 rounded-lg group-hover:bg-zinc-200 group-hover:text-zinc-950 transition-all duration-300">
-                            <i data-lucide="{{ field.icon|default:'zap' }}" class="w-6 h-6"></i>
-                        </div>
-                        <span class="font-mono text-[10px] text-zinc-500 tracking-wider uppercase">
-                            Sector: {{ forloop.counter|stringformat:"02d" }}
-                        </span>
-                    </div>
-
-                    <!-- Field Title -->
-                    <h2 class="font-sans font-bold text-xl sm:text-2xl text-white mb-3 group-hover:text-zinc-200 transition-colors uppercase">
-                        {{ field.name }}
-                    </h2>
-                    
-                    <!-- Field Description -->
-                    <div class="text-zinc-400 font-sans text-sm sm:text-base leading-relaxed border-l-2 border-zinc-700 group-hover:border-zinc-500 transition-colors duration-300 pl-4 mb-6">
-                        {{ field.description|safe }}
-                    </div>
-                </div>
-
-                <!-- Action Trigger Button -->
-                <div class="mt-6 flex items-center justify-between pt-4 border-t border-zinc-800/60 group-hover:border-zinc-700/80 transition-colors">
-                    <span class="font-sans font-semibold text-xs text-zinc-400 tracking-wider uppercase group-hover:text-white transition-colors">
-                        View Specializations
+                 class="group py-10 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6 cursor-pointer transition-all duration-300 hover:pl-4">
+                <div class="flex items-baseline gap-6 md:gap-10">
+                    <span class="text-xs font-mono text-zinc-500 group-hover:text-alien transition-colors">
+                        0{{ forloop.counter }}
                     </span>
-                    <div class="p-2 bg-zinc-800/60 text-zinc-400 group-hover:bg-zinc-200 group-hover:text-zinc-950 rounded-md border border-zinc-700 group-hover:border-transparent transition-all duration-300">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    <div>
+                        <h2 class="text-2xl sm:text-4xl font-light text-white group-hover:text-alien transition-colors tracking-tight mb-2">
+                            {{ field.name }}
+                        </h2>
+                        <div class="text-zinc-400 text-sm sm:text-base max-w-xl leading-relaxed">
+                            {{ field.description|safe }}
+                        </div>
                     </div>
                 </div>
+
+                <span class="inline-flex items-center gap-2 text-xs font-medium text-zinc-300 group-hover:text-alien transition-colors shrink-0">
+                    <span>View Specializations</span>
+                    <span class="w-10 h-10 rounded-full border border-white/15 group-hover:border-alien group-hover:bg-alien group-hover:text-black flex items-center justify-center transition-all">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </span>
+                </span>
             </div>
             {% empty %}
-            <!-- Fallback Empty State -->
-            <div class="col-span-full border border-zinc-800 bg-zinc-900/20 p-12 text-center rounded-xl">
-                <i data-lucide="alert-triangle" class="w-12 h-12 text-zinc-500 mx-auto mb-4"></i>
-                <p class="font-sans text-white text-lg font-medium tracking-wide uppercase">No Training Sectors Found</p>
-                <p class="font-mono text-zinc-500 mt-2 text-xs">// DATA_NOT_FOUND</p>
+            <div class="py-16 text-center text-zinc-500 text-sm">
+                No training tracks available right now.
             </div>
             {% endfor %}
         </div>

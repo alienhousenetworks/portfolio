@@ -1,131 +1,226 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}{{ service.name }} | AlienHouse Systems{% endblock %}
+{% block title %}{{ service.name }} | AlienHouse Networks{% endblock %}
 
 {% block content %}
-<div class="bg-[#080808] text-gray-300 min-h-screen font-rajdhani relative overflow-hidden">
+<div id="three-container" class="fixed inset-0 z-0 opacity-60 pointer-events-none"></div>
 
-    <div
-        class="absolute top-0 left-0 w-full h-screen bg-[radial-gradient(circle_at_20%_30%,#00ff410a_0%,transparent_50%)] pointer-events-none">
-    </div>
+<div class="relative z-10 min-h-screen bg-gradient-to-b from-[#030303]/60 via-[#030303]/80 to-[#030303] text-zinc-200">
 
-    <section class="relative pt-32 pb-16 border-b border-white/5 bg-black/50 backdrop-blur-sm">
-        <div class="w-full mx-auto px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
-                <div class="max-w-3xl">
-                    <div class="flex items-center gap-3 text-[#00ff41] mb-4">
-                        <span class="h-[1px] w-8 bg-[#00ff41]"></span>
-                        <span class="text-xs font-mono tracking-[0.5em] uppercase">System Module //
-                            {{ service.icon|default:"Active" }}</span>
-                    </div>
-                    <h1
-                        class="text-5xl md:text-7xl font-orbitron font-black text-white uppercase tracking-tighter mb-4">
+    <!-- ========================= CINEMA HERO ======================== -->
+    <header class="min-h-[82vh] flex flex-col justify-end pt-36 pb-16 md:pb-24 border-b border-white/10">
+        <div class="max-w-7xl mx-auto w-full px-6 md:px-12">
+            <div class="flex items-center gap-3 text-xs font-medium text-zinc-400 uppercase tracking-[0.2em] mb-8">
+                <a href="{% url 'index' %}#services" class="hover:text-alien transition-colors inline-flex items-center gap-2">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Services</span>
+                </a>
+                <span class="text-zinc-600">/</span>
+                <span class="text-alien">{{ service.name }}</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+                <div class="lg:col-span-8">
+                    <h1 class="word-reveal text-5xl sm:text-7xl md:text-8xl font-light text-white tracking-tight leading-[0.96]" data-word-reveal>
                         {{ service.name }}
                     </h1>
-                    <p class="text-xl text-gray-400 font-light max-w-2xl">
-                        {{ service.short_description }}
+                </div>
+                <div class="lg:col-span-4 lg:pb-2">
+                    <p class="text-base md:text-lg text-zinc-300 font-light leading-relaxed mb-8">
+                        {{ service.short_description|default:service.description|striptags|truncatewords:26 }}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <button type="button" onclick="toggleContactModal(true)"
+                            class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-alien text-black font-semibold text-sm hover:bg-white transition-colors">
+                            <span>Start a Project</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5"></i>
+                        </button>
+                        <a href="#capabilities"
+                            class="inline-flex items-center gap-2 text-sm text-zinc-300 hover:text-alien transition-colors">
+                            <span>Explore Modules</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================= OPTIONAL WIDESCREEN MEDIA ======================== -->
+    {% if service.service_video or service.service_image %}
+    <section class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="aspect-[21/9] rounded-3xl overflow-hidden bg-zinc-950">
+                {% if service.service_video %}
+                <video autoplay loop muted playsinline class="w-full h-full object-cover">
+                    <source src="{{ service.service_video.url }}" type="video/mp4">
+                </video>
+                {% elif service.service_image %}
+                <img src="{{ service.service_image.url }}" alt="{{ service.name }}" class="w-full h-full object-cover">
+                {% endif %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- ========================= EDITORIAL OVERVIEW & ADVANTAGES ======================== -->
+    <section class="py-24 md:py-32 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                <div class="lg:col-span-4">
+                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Overview</span>
+                    <div class="h-[2px] w-16 bg-alien/70 mb-8"></div>
+                    <p class="text-sm text-zinc-400 leading-relaxed max-w-xs">
+                        Tailored architecture, production engineering, and dedicated support from our senior team.
                     </p>
                 </div>
-                <div class="hidden lg:block border-l border-white/10 pl-8">
-                    <!-- <div class="text-[10px] font-mono text-gray-500 uppercase mb-2">Operational Status</div> -->
-                    <div class="flex items-center gap-2 text-[#00ff41]">
-                        <span class="relative flex h-2 w-2">
-                            <span
-                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff41] opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00ff41]"></span>
-                        </span>
-                        <!-- <span class="font-bold tracking-widest">ENCRYPTED_UPLINK_STABLE</span> -->
+
+                <div class="lg:col-span-8 space-y-14">
+                    <div class="prose prose-invert prose-xl max-w-none text-zinc-200 font-light leading-relaxed">
+                        {{ service.description|linebreaks }}
                     </div>
+
+                    {% if service.advantage_1 or service.advantage_2 %}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 pt-10 border-t border-white/10">
+                        {% if service.advantage_1 %}
+                        <div>
+                            <span class="text-xs font-mono text-alien block mb-3">01 · Advantage</span>
+                            <div class="text-2xl font-light text-white">{{ service.advantage_1 }}</div>
+                        </div>
+                        {% endif %}
+                        {% if service.advantage_2 %}
+                        <div>
+                            <span class="text-xs font-mono text-alien block mb-3">02 · Advantage</span>
+                            <div class="text-2xl font-light text-white">{{ service.advantage_2 }}</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
     </section>
 
-    <main class="w-full mx-auto px-6 py-12 lg:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-
-            <div class="lg:col-span-7">
-                <div class="space-y-12">
-                    <section class="relative">
-                        <h3 class="text-xs font-orbitron text-[#00ff41] mb-6 tracking-[0.3em] uppercase">>>
-                            System_Overview</h3>
-                        <div class="prose prose-invert prose-lg max-w-none text-gray-400 leading-relaxed">
-                            {{ service.description|linebreaks }}
-                        </div>
-
-
-                    </section>
-
-                    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {% if service.advantage_1 %}
-                        <div
-                            class="p-4 bg-white/5 border border-white/10 rounded hover:bg-[#00ff41]/5 hover:border-[#00ff41]/20 transition-all">
-                            <div class="text-[#00ff41] text-xs font-orbitron mb-1">01_CORE</div>
-                            <div class="text-white font-bold">{{ service.advantage_1 }}</div>
-                        </div>
-                        {% endif %}
-                        {% if service.advantage_2 %}
-                        <div
-                            class="p-4 bg-white/5 border border-white/10 rounded hover:bg-[#00ff41]/5 hover:border-[#00ff41]/20 transition-all">
-                            <div class="text-[#00ff41] text-xs font-orbitron mb-1">02_SYNC</div>
-                            <div class="text-white font-bold">{{ service.advantage_2 }}</div>
-                        </div>
-                        {% endif %}
-                    </section>
+    <!-- ========================= INTERACTIVE CAPABILITIES / SUB-SERVICES ======================== -->
+    <section id="capabilities" class="py-24 md:py-36 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+                <div>
+                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">What's Included</span>
+                    <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                        Capabilities &amp; Modules
+                    </h2>
                 </div>
+                <span class="text-xs font-mono text-zinc-500">{{ sub_services|length }} specialized tracks</span>
             </div>
 
-            <aside class="lg:col-span-5 sticky top-24">
-                <div class="bg-black/40 border border-white/10 rounded-lg p-6 backdrop-blur-md">
-                    <div class="flex items-center justify-between mb-8">
-                        <h3 class="text-lg font-orbitron text-white uppercase tracking-widest">Available Protocols</h3>
-                        <i data-lucide="layers" class="w-4 h-4 text-[#00ff41]"></i>
-                    </div>
+            <div class="border-t border-white/15" id="svc-sub-list">
+                {% for sub in sub_services %}
+                <div class="svc-sub-row group relative py-8 md:py-11 border-b border-white/10 cursor-pointer transition-all duration-500"
+                     onmouseenter="activateSubService(this)" onclick="activateSubService(this)">
+                    <div class="svc-sub-line absolute bottom-0 left-0 h-[1px] bg-alien transition-all duration-500 {% if forloop.first %}w-full{% else %}w-0{% endif %}"></div>
 
-                    <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar focus:outline-none focus:border-[#00ff41]/30 transition-colors"
-                        data-lenis-prevent tabindex="0" style="touch-action: pan-y;">
-                        {% for sub in sub_services %}
-                        <div
-                            class="group p-5 bg-white/5 border border-transparent hover:border-[#00ff41]/40 transition-all duration-300">
-                            <div class="flex justify-between items-start mb-2">
-                                <h4
-                                    class="font-bold text-white group-hover:text-[#00ff41] transition-colors uppercase tracking-wide">
-                                    {{ sub.name }}</h4>
-                                <span class="text-[10px] text-gray-500 font-mono">{{ sub.delivery_time }}</span>
-                            </div>
-                            <p class="text-sm text-gray-500 mb-4 line-clamp-2">{{ sub.description }}</p>
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-mono text-[#00ff41]">{{ sub.price_range }}</span>
-                                <button
-                                    class="text-[10px] font-orbitron py-2 px-4 border border-[#00ff41] text-[#00ff41] hover:bg-[#00ff41] hover:text-black transition-all">
-                                    DEPLOY
-                                </button>
-                            </div>
+                    <div class="flex items-center justify-between gap-6">
+                        <div class="flex items-baseline gap-6 md:gap-10">
+                            <span class="svc-sub-num text-xs font-mono transition-colors duration-300 {% if forloop.first %}text-alien{% else %}text-zinc-500{% endif %}">
+                                0{{ forloop.counter }}
+                            </span>
+                            <h3 class="svc-sub-title text-2xl sm:text-4xl font-light tracking-tight transition-all duration-300 {% if forloop.first %}text-alien translate-x-2{% else %}text-white/80{% endif %}">
+                                {{ sub.name }}
+                            </h3>
                         </div>
-                        {% endfor %}
+
+                        <div class="flex items-center gap-4 shrink-0">
+                            {% if sub.delivery_time %}
+                            <span class="hidden sm:inline text-xs font-mono text-zinc-500">{{ sub.delivery_time }}</span>
+                            {% endif %}
+                            <span class="svc-sub-icon w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 {% if forloop.first %}bg-alien text-black border-alien{% else %}border-white/15 text-white{% endif %}">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </span>
+                        </div>
                     </div>
 
-                    <div class="mt-8 pt-6 border-t border-white/10">
-                        <a href="javascript:void(0)" onclick="toggleContactModal(true)" class="flex items-center justify-between group">
-                            <span
-                                class="text-xs font-orbitron text-gray-400 group-hover:text-white transition-colors">REQUEST
-                                CUSTOM BUILD</span>
-                            <i data-lucide="arrow-right"
-                                class="w-4 h-4 text-[#00ff41] group-hover:translate-x-1 transition-transform"></i>
-                        </a>
+                    <div class="svc-sub-body overflow-hidden transition-all duration-500 pl-10 md:pl-16 {% if forloop.first %}max-h-96 opacity-100{% else %}max-h-0 opacity-0{% endif %}">
+                        <p class="text-sm md:text-base text-zinc-300 max-w-2xl leading-relaxed pt-4">
+                            {{ sub.description }}
+                        </p>
+
+                        {% if sub.modules.all %}
+                        <div class="flex flex-wrap gap-2 pt-5">
+                            {% for mod in sub.modules.all %}
+                            <span class="text-[11px] font-mono text-alien/90 border border-alien/25 bg-alien/5 px-3 py-1 rounded-full">
+                                {{ mod.name }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-6">
+                            <span class="text-xs font-mono text-zinc-400">{{ sub.price_range }}</span>
+                            <button type="button" onclick="event.stopPropagation(); toggleContactModal(true)"
+                                class="inline-flex items-center gap-2 text-xs font-medium text-alien hover:text-white uppercase tracking-[0.2em] transition-colors">
+                                <span>Inquire about {{ sub.name }}</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
-            </aside>
-
+                {% empty %}
+                <p class="py-12 text-zinc-500 text-sm">Contact our team for custom deliverables in this discipline.</p>
+                {% endfor %}
+            </div>
         </div>
-    </main>
+    </section>
+
+    <!-- ========================= CLOSING CTA ======================== -->
+    <section class="py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-10">
+            <div>
+                <p class="text-xs font-medium text-alien uppercase tracking-[0.25em] mb-3">Next Step</p>
+                <h2 class="text-3xl md:text-5xl font-light text-white tracking-tight">
+                    Ready to build with {{ service.name }}?
+                </h2>
+            </div>
+            <button type="button" onclick="toggleContactModal(true)"
+                class="inline-flex items-center gap-3 px-9 py-4 rounded-full bg-alien text-black font-semibold text-sm hover:bg-white transition-colors shrink-0">
+                <span>Schedule a Consultation</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </section>
 </div>
 
-<style>
-    /* Responsive Text handling */
-    .prose {
-        max-width: 100% !important;
+<script>
+    function activateSubService(activeRow) {
+        document.querySelectorAll('.svc-sub-row').forEach(row => {
+            const isAct = row === activeRow;
+            const line = row.querySelector('.svc-sub-line');
+            const num = row.querySelector('.svc-sub-num');
+            const title = row.querySelector('.svc-sub-title');
+            const icon = row.querySelector('.svc-sub-icon');
+            const body = row.querySelector('.svc-sub-body');
+            if (line) { line.classList.toggle('w-full', isAct); line.classList.toggle('w-0', !isAct); }
+            if (num) { num.classList.toggle('text-alien', isAct); num.classList.toggle('text-zinc-500', !isAct); }
+            if (title) {
+                title.classList.toggle('text-alien', isAct);
+                title.classList.toggle('translate-x-2', isAct);
+                title.classList.toggle('text-white/80', !isAct);
+            }
+            if (icon) {
+                icon.classList.toggle('bg-alien', isAct);
+                icon.classList.toggle('text-black', isAct);
+                icon.classList.toggle('border-alien', isAct);
+                icon.classList.toggle('border-white/15', !isAct);
+                icon.classList.toggle('text-white', !isAct);
+            }
+            if (body) {
+                body.classList.toggle('max-h-96', isAct);
+                body.classList.toggle('opacity-100', isAct);
+                body.classList.toggle('max-h-0', !isAct);
+                body.classList.toggle('opacity-0', !isAct);
+            }
+        });
     }
-</style>
+</script>
 {% endblock %}

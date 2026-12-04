@@ -1,1665 +1,1664 @@
 [
-  {
-    "model": "core.siteconfiguration",
-    "pk": 10,
-    "fields": {
-      "site_name": "ALIENHOUSE",
-      "logo_highlight_text": "HOUSE",
-      "address": "Rajkot, Gujarat, India",
-      "email": "contact@alienhouse.com",
-      "phone": "+91 98765 43210",
-      "footer_text": "© 2025 ALIENHOUSE. All Rights Reserved."
-    }
-  },
-  {
-    "model": "core.companyprofile",
-    "pk": 7,
-    "fields": {
-      "site_name": "AlienHouse Enterprise",
-      "tagline": "Engineering Intelligent Futures",
-      "about": "We deliver world-class AI and automation solutions.",
-      "logo": "company/logo/default.png",
-      "favicon": "company/favicon/default.ico",
-      "email": "company@alienhouse.com",
-      "phone": "+91 9012345678",
-      "whatsapp": "+91 9090909090",
-      "facebook": "https://fb.com/alienhouse",
-      "instagram": "https://instagram.com/alienhouse",
-      "linkedin": "https://linkedin.com/company/alienhouse",
-      "twitter": "https://twitter.com/alienhouse",
-      "youtube": "https://youtube.com/alienhouse"
-    }
-  },
-  {
-    "model": "core.herosection",
-    "pk": 11,
-    "fields": {
-      "status_text": "SYSTEM ONLINE // 2025",
-      "main_heading_line_1": "BEYOND",
-      "main_heading_gradient_text": "HUMANITY",
-      "sub_text": "We build next-gen intelligent systems for enterprise automation.",
-      "btn_primary_text": "Start Project",
-      "btn_secondary_text": "View Services",
-      "coord_text": "COORD: 23.0200° N, 72.5700° E",
-      "mem_text": "MEM: 256TB / 512TB"
-    }
-  },
-  {
-    "model": "core.aboutus",
-    "pk": 1,
-    "fields": {
-      "heading": "Who We Are",
-      "subheading": "We are a team of passionate engineers, designers, and innovators focused on building intelligent, scalable, and future-ready digital products. Our goal is to combine technology with creativity to solve real-world problems and deliver meaningful impact.",
-      "image": "",
-      "order": 0
-    }
-  },
-  {
-    "model": "core.aboutus",
-    "pk": 2,
-    "fields": {
-      "heading": "Our Mission",
-      "subheading": "Our mission is to empower businesses with advanced digital solutions—ranging from AI systems to cloud-native applications—while ensuring unmatched performance, reliability, and security.",
-      "image": "",
-      "order": 0
-    }
-  },
-  {
-    "model": "core.service",
-    "pk": 13,
-    "fields": {
-      "name": "Software Development",
-      "slug": "software-development",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.510596Z",
-      "updated_at": "2025-12-04T16:26:02.510611Z",
-      "icon": null,
-      "short_description": "",
-      "description": "Service category for Software Development.",
-      "advantage_1": "",
-      "advantage_2": "",
-      "advantage_3": "",
-      "hero_image": "",
-      "technical_specs": "",
-      "service_image": ""
-    }
-  },
-  {
-    "model": "core.service",
-    "pk": 14,
-    "fields": {
-      "name": "Cloud Solutions",
-      "slug": "cloud-solutions",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.511538Z",
-      "updated_at": "2025-12-04T16:26:02.511545Z",
-      "icon": null,
-      "short_description": "",
-      "description": "Service category for Cloud Solutions.",
-      "advantage_1": "",
-      "advantage_2": "",
-      "advantage_3": "",
-      "hero_image": "",
-      "technical_specs": "",
-      "service_image": ""
-    }
-  },
-  {
-    "model": "core.service",
-    "pk": 15,
-    "fields": {
-      "name": "Cybersecurity",
-      "slug": "cybersecurity",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.512261Z",
-      "updated_at": "2025-12-04T16:26:02.512271Z",
-      "icon": null,
-      "short_description": "",
-      "description": "Service category for Cybersecurity.",
-      "advantage_1": "",
-      "advantage_2": "",
-      "advantage_3": "",
-      "hero_image": "",
-      "technical_specs": "",
-      "service_image": ""
-    }
-  },
-  {
-    "model": "core.service",
-    "pk": 16,
-    "fields": {
-      "name": "Digital Marketing",
-      "slug": "digital-marketing",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.513140Z",
-      "updated_at": "2025-12-04T16:26:02.513150Z",
-      "icon": null,
-      "short_description": "",
-      "description": "Service category for Digital Marketing.",
-      "advantage_1": "",
-      "advantage_2": "",
-      "advantage_3": "",
-      "hero_image": "",
-      "technical_specs": "",
-      "service_image": ""
-    }
-  },
-  {
-    "model": "core.service",
-    "pk": 17,
-    "fields": {
-      "name": "Data Science & AI",
-      "slug": "data-science-ai",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.513992Z",
-      "updated_at": "2025-12-04T16:26:02.514003Z",
-      "icon": null,
-      "short_description": "",
-      "description": "Service category for Data Science & AI.",
-      "advantage_1": "",
-      "advantage_2": "",
-      "advantage_3": "",
-      "hero_image": "",
-      "technical_specs": "",
-      "service_image": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 37,
-    "fields": {
-      "name": "Web Development",
-      "slug": "web-development",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.514960Z",
-      "updated_at": "2025-12-04T16:26:02.514968Z",
-      "service": 13,
-      "delivery_time": "",
-      "description": "Sub-service under Software Development.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 38,
-    "fields": {
-      "name": "Mobile App Development",
-      "slug": "mobile-app-development",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.515905Z",
-      "updated_at": "2025-12-04T16:26:02.515912Z",
-      "service": 13,
-      "delivery_time": "",
-      "description": "Sub-service under Software Development.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 39,
-    "fields": {
-      "name": "API Development",
-      "slug": "api-development",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.516772Z",
-      "updated_at": "2025-12-04T16:26:02.516781Z",
-      "service": 13,
-      "delivery_time": "",
-      "description": "Sub-service under Software Development.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 40,
-    "fields": {
-      "name": "DevOps & Cloud Engineering",
-      "slug": "devops-cloud-engineering",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.517574Z",
-      "updated_at": "2025-12-04T16:26:02.517597Z",
-      "service": 13,
-      "delivery_time": "",
-      "description": "Sub-service under Software Development.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 41,
-    "fields": {
-      "name": "QA & Testing",
-      "slug": "qa-testing",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.520017Z",
-      "updated_at": "2025-12-04T16:26:02.520034Z",
-      "service": 13,
-      "delivery_time": "",
-      "description": "Sub-service under Software Development.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 42,
-    "fields": {
-      "name": "Cloud Migration",
-      "slug": "cloud-migration",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.521219Z",
-      "updated_at": "2025-12-04T16:26:02.521245Z",
-      "service": 14,
-      "delivery_time": "",
-      "description": "Sub-service under Cloud Solutions.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 43,
-    "fields": {
-      "name": "Cloud Optimization",
-      "slug": "cloud-optimization",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.522624Z",
-      "updated_at": "2025-12-04T16:26:02.522632Z",
-      "service": 14,
-      "delivery_time": "",
-      "description": "Sub-service under Cloud Solutions.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 44,
-    "fields": {
-      "name": "Cloud Security",
-      "slug": "cloud-security",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.527363Z",
-      "updated_at": "2025-12-04T16:26:02.527372Z",
-      "service": 14,
-      "delivery_time": "",
-      "description": "Sub-service under Cloud Solutions.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 45,
-    "fields": {
-      "name": "Serverless Development",
-      "slug": "serverless-development",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.528124Z",
-      "updated_at": "2025-12-04T16:26:02.528132Z",
-      "service": 14,
-      "delivery_time": "",
-      "description": "Sub-service under Cloud Solutions.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 46,
-    "fields": {
-      "name": "Vulnerability Assessment",
-      "slug": "vulnerability-assessment",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.528811Z",
-      "updated_at": "2025-12-04T16:26:02.528818Z",
-      "service": 15,
-      "delivery_time": "",
-      "description": "Sub-service under Cybersecurity.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 47,
-    "fields": {
-      "name": "Penetration Testing",
-      "slug": "penetration-testing",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.529547Z",
-      "updated_at": "2025-12-04T16:26:02.529553Z",
-      "service": 15,
-      "delivery_time": "",
-      "description": "Sub-service under Cybersecurity.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 48,
-    "fields": {
-      "name": "Security Automation",
-      "slug": "security-automation",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.530214Z",
-      "updated_at": "2025-12-04T16:26:02.530220Z",
-      "service": 15,
-      "delivery_time": "",
-      "description": "Sub-service under Cybersecurity.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 49,
-    "fields": {
-      "name": "Network Security",
-      "slug": "network-security",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.530895Z",
-      "updated_at": "2025-12-04T16:26:02.530901Z",
-      "service": 15,
-      "delivery_time": "",
-      "description": "Sub-service under Cybersecurity.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 50,
-    "fields": {
-      "name": "SEO Optimization",
-      "slug": "seo-optimization",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.531552Z",
-      "updated_at": "2025-12-04T16:26:02.531558Z",
-      "service": 16,
-      "delivery_time": "",
-      "description": "Sub-service under Digital Marketing.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 51,
-    "fields": {
-      "name": "Social Media Marketing",
-      "slug": "social-media-marketing",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.532233Z",
-      "updated_at": "2025-12-04T16:26:02.532240Z",
-      "service": 16,
-      "delivery_time": "",
-      "description": "Sub-service under Digital Marketing.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 52,
-    "fields": {
-      "name": "Content Strategy",
-      "slug": "content-strategy",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.532965Z",
-      "updated_at": "2025-12-04T16:26:02.532971Z",
-      "service": 16,
-      "delivery_time": "",
-      "description": "Sub-service under Digital Marketing.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 53,
-    "fields": {
-      "name": "Marketing Automation",
-      "slug": "marketing-automation",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.533638Z",
-      "updated_at": "2025-12-04T16:26:02.533643Z",
-      "service": 16,
-      "delivery_time": "",
-      "description": "Sub-service under Digital Marketing.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 54,
-    "fields": {
-      "name": "Machine Learning",
-      "slug": "machine-learning",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.534284Z",
-      "updated_at": "2025-12-04T16:26:02.534290Z",
-      "service": 17,
-      "delivery_time": "",
-      "description": "Sub-service under Data Science & AI.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 55,
-    "fields": {
-      "name": "Data Engineering",
-      "slug": "data-engineering",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.534896Z",
-      "updated_at": "2025-12-04T16:26:02.534901Z",
-      "service": 17,
-      "delivery_time": "",
-      "description": "Sub-service under Data Science & AI.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 56,
-    "fields": {
-      "name": "Business Intelligence",
-      "slug": "business-intelligence",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.535530Z",
-      "updated_at": "2025-12-04T16:26:02.535535Z",
-      "service": 17,
-      "delivery_time": "",
-      "description": "Sub-service under Data Science & AI.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.subservice",
-    "pk": 57,
-    "fields": {
-      "name": "AI Automation",
-      "slug": "ai-automation",
-      "is_active": true,
-      "created_at": "2025-12-04T16:26:02.536169Z",
-      "updated_at": "2025-12-04T16:26:02.536174Z",
-      "service": 17,
-      "delivery_time": "",
-      "description": "Sub-service under Data Science & AI.",
-      "image": "",
-      "is_popular": false,
-      "price_range": ""
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 44,
-    "fields": {
-      "icon_name": "Software Development",
-      "module_id": "MOD_01",
-      "title": "Software Development",
-      "description": "We build secure, scalable, and high-performance software systems engineered for real-world impact.\r\nOur development process blends modern architecture, clean code principles, and rapid iteration to deliver solutions that grow with your business.\r\nFrom cloud-native applications to enterprise automation, we create digital products that are fast, reliable, and future-ready.",
-      "features_list": "Custom web & mobile application development\r\nScalable backend systems & APIs\r\nCloud-native architecture (AWS / GCP / Azure)\r\nAI-driven automation & intelligent workflows\r\nEnterprise-level security & encryption protocols\r\nAgile development & rapid prototyping\r\nPerformance optimization & load-testing\r\nUI/UX design with user-centric workflow\r\nContinuous integration & deployment (CI/CD)\r\nLong-term maintenance & version upgrades",
-      "order": 0,
-      "sub_service": null
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 45,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_001",
-      "title": "Frontend Engineering",
-      "description": "Module for Web Development: Frontend Engineering",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 1,
-      "sub_service": 37
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 46,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_002",
-      "title": "Backend Engineering",
-      "description": "Module for Web Development: Backend Engineering",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 2,
-      "sub_service": 37
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 47,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_003",
-      "title": "Full Stack Development",
-      "description": "Module for Web Development: Full Stack Development",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 3,
-      "sub_service": 37
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 48,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_004",
-      "title": "CMS Development",
-      "description": "Module for Web Development: CMS Development",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 4,
-      "sub_service": 37
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 49,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_005",
-      "title": "Performance Optimization",
-      "description": "Module for Web Development: Performance Optimization",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 5,
-      "sub_service": 37
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 50,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_006",
-      "title": "Android Apps",
-      "description": "Module for Mobile App Development: Android Apps",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 6,
-      "sub_service": 38
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 51,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_007",
-      "title": "iOS Apps",
-      "description": "Module for Mobile App Development: iOS Apps",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 7,
-      "sub_service": 38
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 52,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_008",
-      "title": "Flutter Cross Platform",
-      "description": "Module for Mobile App Development: Flutter Cross Platform",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 8,
-      "sub_service": 38
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 53,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_009",
-      "title": "Mobile API Integration",
-      "description": "Module for Mobile App Development: Mobile API Integration",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 9,
-      "sub_service": 38
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 54,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_010",
-      "title": "App UI/UX Design",
-      "description": "Module for Mobile App Development: App UI/UX Design",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 10,
-      "sub_service": 38
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 55,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_011",
-      "title": "REST API Development",
-      "description": "Module for API Development: REST API Development",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 11,
-      "sub_service": 39
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 56,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_012",
-      "title": "GraphQL APIs",
-      "description": "Module for API Development: GraphQL APIs",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 12,
-      "sub_service": 39
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 57,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_013",
-      "title": "API Security",
-      "description": "Module for API Development: API Security",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 13,
-      "sub_service": 39
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 58,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_014",
-      "title": "Third-Party API Integration",
-      "description": "Module for API Development: Third-Party API Integration",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 14,
-      "sub_service": 39
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 59,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_015",
-      "title": "Microservices Architecture",
-      "description": "Module for API Development: Microservices Architecture",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 15,
-      "sub_service": 39
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 60,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_016",
-      "title": "CI/CD Pipeline Setup",
-      "description": "Module for DevOps & Cloud Engineering: CI/CD Pipeline Setup",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 16,
-      "sub_service": 40
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 61,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_017",
-      "title": "Docker & Kubernetes",
-      "description": "Module for DevOps & Cloud Engineering: Docker & Kubernetes",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 17,
-      "sub_service": 40
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 62,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_018",
-      "title": "Infrastructure as Code",
-      "description": "Module for DevOps & Cloud Engineering: Infrastructure as Code",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 18,
-      "sub_service": 40
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 63,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_019",
-      "title": "Monitoring & Logging",
-      "description": "Module for DevOps & Cloud Engineering: Monitoring & Logging",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 19,
-      "sub_service": 40
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 64,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_020",
-      "title": "Cloud Deployment Automation",
-      "description": "Module for DevOps & Cloud Engineering: Cloud Deployment Automation",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 20,
-      "sub_service": 40
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 65,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_021",
-      "title": "Manual Testing",
-      "description": "Module for QA & Testing: Manual Testing",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 21,
-      "sub_service": 41
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 66,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_022",
-      "title": "Automation Testing",
-      "description": "Module for QA & Testing: Automation Testing",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 22,
-      "sub_service": 41
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 67,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_023",
-      "title": "API Testing",
-      "description": "Module for QA & Testing: API Testing",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 23,
-      "sub_service": 41
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 68,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_024",
-      "title": "Load Testing",
-      "description": "Module for QA & Testing: Load Testing",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 24,
-      "sub_service": 41
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 69,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_025",
-      "title": "Security Testing",
-      "description": "Module for QA & Testing: Security Testing",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 25,
-      "sub_service": 41
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 70,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_026",
-      "title": "Server Migration",
-      "description": "Module for Cloud Migration: Server Migration",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 26,
-      "sub_service": 42
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 71,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_027",
-      "title": "Database Migration",
-      "description": "Module for Cloud Migration: Database Migration",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 27,
-      "sub_service": 42
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 72,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_028",
-      "title": "Legacy System Modernization",
-      "description": "Module for Cloud Migration: Legacy System Modernization",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 28,
-      "sub_service": 42
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 73,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_029",
-      "title": "Cloud Compatibility Analysis",
-      "description": "Module for Cloud Migration: Cloud Compatibility Analysis",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 29,
-      "sub_service": 42
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 74,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_030",
-      "title": "Cost Optimization",
-      "description": "Module for Cloud Optimization: Cost Optimization",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 30,
-      "sub_service": 43
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 75,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_031",
-      "title": "Performance Tuning",
-      "description": "Module for Cloud Optimization: Performance Tuning",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 31,
-      "sub_service": 43
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 76,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_032",
-      "title": "Auto Scaling Setup",
-      "description": "Module for Cloud Optimization: Auto Scaling Setup",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 32,
-      "sub_service": 43
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 77,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_033",
-      "title": "Resource Monitoring",
-      "description": "Module for Cloud Optimization: Resource Monitoring",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 33,
-      "sub_service": 43
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 78,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_034",
-      "title": "Network Scanning",
-      "description": "Module for Vulnerability Assessment: Network Scanning",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 34,
-      "sub_service": 46
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 79,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_035",
-      "title": "Application Scanning",
-      "description": "Module for Vulnerability Assessment: Application Scanning",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 35,
-      "sub_service": 46
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 80,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_036",
-      "title": "Code Vulnerability Review",
-      "description": "Module for Vulnerability Assessment: Code Vulnerability Review",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 36,
-      "sub_service": 46
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 81,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_037",
-      "title": "Web App PenTest",
-      "description": "Module for Penetration Testing: Web App PenTest",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 37,
-      "sub_service": 47
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 82,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_038",
-      "title": "Network PenTest",
-      "description": "Module for Penetration Testing: Network PenTest",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 38,
-      "sub_service": 47
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 83,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_039",
-      "title": "API PenTest",
-      "description": "Module for Penetration Testing: API PenTest",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 39,
-      "sub_service": 47
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 84,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_040",
-      "title": "On Page SEO",
-      "description": "Module for SEO Optimization: On Page SEO",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 40,
-      "sub_service": 50
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 85,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_041",
-      "title": "Off Page SEO",
-      "description": "Module for SEO Optimization: Off Page SEO",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 41,
-      "sub_service": 50
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 86,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_042",
-      "title": "Technical SEO",
-      "description": "Module for SEO Optimization: Technical SEO",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 42,
-      "sub_service": 50
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 87,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_043",
-      "title": "Keyword Research",
-      "description": "Module for SEO Optimization: Keyword Research",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 43,
-      "sub_service": 50
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 88,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_044",
-      "title": "Model Development",
-      "description": "Module for Machine Learning: Model Development",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 44,
-      "sub_service": 54
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 89,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_045",
-      "title": "Model Training",
-      "description": "Module for Machine Learning: Model Training",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 45,
-      "sub_service": 54
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 90,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_046",
-      "title": "Model Optimization",
-      "description": "Module for Machine Learning: Model Optimization",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 46,
-      "sub_service": 54
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 91,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_047",
-      "title": "AI Pipeline Automation",
-      "description": "Module for Machine Learning: AI Pipeline Automation",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 47,
-      "sub_service": 54
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 92,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_048",
-      "title": "Data Pipeline Setup",
-      "description": "Module for Data Engineering: Data Pipeline Setup",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 48,
-      "sub_service": 55
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 93,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_049",
-      "title": "ETL Development",
-      "description": "Module for Data Engineering: ETL Development",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 49,
-      "sub_service": 55
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 94,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_050",
-      "title": "Database Modeling",
-      "description": "Module for Data Engineering: Database Modeling",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 50,
-      "sub_service": 55
-    }
-  },
-  {
-    "model": "core.servicemodule",
-    "pk": 95,
-    "fields": {
-      "icon_name": "settings",
-      "module_id": "MOD_051",
-      "title": "Data Quality Validation",
-      "description": "Module for Data Engineering: Data Quality Validation",
-      "features_list": "Feature 1\nFeature 2\nFeature 3",
-      "order": 51,
-      "sub_service": 55
-    }
-  },
-  {
-    "model": "core.project",
-    "pk": 36,
-    "fields": {
-      "title": "Project 1",
-      "tech_stack": "Django, React, TensorFlow",
-      "description": "High-end enterprise system.",
-      "image": "projects/sample.jpg",
-      "color_class": "text-alien"
-    }
-  },
-  {
-    "model": "core.project",
-    "pk": 37,
-    "fields": {
-      "title": "Project 2",
-      "tech_stack": "Django, React, TensorFlow",
-      "description": "High-end enterprise system.",
-      "image": "projects/sample.jpg",
-      "color_class": "text-alien"
-    }
-  },
-  {
-    "model": "core.project",
-    "pk": 38,
-    "fields": {
-      "title": "Project 3",
-      "tech_stack": "Django, React, TensorFlow",
-      "description": "High-end enterprise system.",
-      "image": "projects/sample.jpg",
-      "color_class": "text-alien"
-    }
-  },
-  {
-    "model": "core.project",
-    "pk": 39,
-    "fields": {
-      "title": "Project 4",
-      "tech_stack": "Django, React, TensorFlow",
-      "description": "High-end enterprise system.",
-      "image": "projects/sample.jpg",
-      "color_class": "text-alien"
-    }
-  },
-  {
-    "model": "core.project",
-    "pk": 40,
-    "fields": {
-      "title": "Project 5",
-      "tech_stack": "Django, React, TensorFlow",
-      "description": "High-end enterprise system.",
-      "image": "projects/sample.jpg",
-      "color_class": "text-alien"
-    }
-  },
-  {
-    "model": "core.tacticaladvantage",
-    "pk": 34,
-    "fields": {
-      "icon_name": "zap",
-      "title": "Advantage 1",
-      "description": "Provides unmatched performance and security."
-    }
-  },
-  {
-    "model": "core.tacticaladvantage",
-    "pk": 35,
-    "fields": {
-      "icon_name": "zap",
-      "title": "Advantage 2",
-      "description": "Provides unmatched performance and security."
-    }
-  },
-  {
-    "model": "core.tacticaladvantage",
-    "pk": 36,
-    "fields": {
-      "icon_name": "zap",
-      "title": "Advantage 3",
-      "description": "Provides unmatched performance and security."
-    }
-  },
-  {
-    "model": "core.tacticaladvantage",
-    "pk": 37,
-    "fields": {
-      "icon_name": "zap",
-      "title": "Advantage 4",
-      "description": "Provides unmatched performance and security."
-    }
-  },
-  {
-    "model": "core.tacticaladvantage",
-    "pk": 38,
-    "fields": {
-      "icon_name": "zap",
-      "title": "Advantage 5",
-      "description": "Provides unmatched performance and security."
-    }
-  },
-  {
-    "model": "core.labexperiment",
-    "pk": 36,
-    "fields": {
-      "title": "Experiment 1",
-      "description": "R&D on neural augmentation.",
-      "icon_name": "flask-conical",
-      "progress_percent": 54,
-      "color_class": "text-purple-500"
-    }
-  },
-  {
-    "model": "core.labexperiment",
-    "pk": 37,
-    "fields": {
-      "title": "Experiment 2",
-      "description": "R&D on neural augmentation.",
-      "icon_name": "flask-conical",
-      "progress_percent": 86,
-      "color_class": "text-purple-500"
-    }
-  },
-  {
-    "model": "core.labexperiment",
-    "pk": 38,
-    "fields": {
-      "title": "Experiment 3",
-      "description": "R&D on neural augmentation.",
-      "icon_name": "flask-conical",
-      "progress_percent": 40,
-      "color_class": "text-purple-500"
-    }
-  },
-  {
-    "model": "core.labexperiment",
-    "pk": 39,
-    "fields": {
-      "title": "Experiment 4",
-      "description": "R&D on neural augmentation.",
-      "icon_name": "flask-conical",
-      "progress_percent": 92,
-      "color_class": "text-purple-500"
-    }
-  },
-  {
-    "model": "core.labexperiment",
-    "pk": 40,
-    "fields": {
-      "title": "Experiment 5",
-      "description": "R&D on neural augmentation.",
-      "icon_name": "flask-conical",
-      "progress_percent": 67,
-      "color_class": "text-purple-500"
-    }
-  },
-  {
-    "model": "core.testimonial",
-    "pk": 16,
-    "fields": {
-      "name": "Client 1",
-      "content": "Amazing service and quality!",
-      "rating": 4,
-      "company": "TechCorp"
-    }
-  },
-  {
-    "model": "core.testimonial",
-    "pk": 17,
-    "fields": {
-      "name": "Client 2",
-      "content": "Amazing service and quality!",
-      "rating": 5,
-      "company": "TechCorp"
-    }
-  },
-  {
-    "model": "core.testimonial",
-    "pk": 18,
-    "fields": {
-      "name": "Client 3",
-      "content": "Amazing service and quality!",
-      "rating": 5,
-      "company": "TechCorp"
-    }
-  },
-  {
-    "model": "core.testimonial",
-    "pk": 19,
-    "fields": {
-      "name": "Client 4",
-      "content": "Amazing service and quality!",
-      "rating": 5,
-      "company": "TechCorp"
-    }
-  },
-  {
-    "model": "core.testimonial",
-    "pk": 20,
-    "fields": {
-      "name": "Client 5",
-      "content": "Amazing service and quality!",
-      "rating": 4,
-      "company": "TechCorp"
-    }
-  },
-  {
-    "model": "core.businessteammember",
-    "pk": 13,
-    "fields": {
-      "name": "Founder Member",
-      "role": "Founder",
-      "image": "team/default.jpg",
-      "linkedin": "https://linkedin.com",
-      "instagram": "https://instagram.com",
-      "order": 1
-    }
-  },
-  {
-    "model": "core.businessteammember",
-    "pk": 14,
-    "fields": {
-      "name": "CEO Member",
-      "role": "CEO",
-      "image": "team/default.jpg",
-      "linkedin": "https://linkedin.com",
-      "instagram": "https://instagram.com",
-      "order": 7
-    }
-  },
-  {
-    "model": "core.businessteammember",
-    "pk": 15,
-    "fields": {
-      "name": "CTO Member",
-      "role": "CTO",
-      "image": "team/default.jpg",
-      "linkedin": "https://linkedin.com",
-      "instagram": "https://instagram.com",
-      "order": 2
-    }
-  },
-  {
-    "model": "core.businessteammember",
-    "pk": 16,
-    "fields": {
-      "name": "AI Researcher Member",
-      "role": "AI Researcher",
-      "image": "team/default.jpg",
-      "linkedin": "https://linkedin.com",
-      "instagram": "https://instagram.com",
-      "order": 5
-    }
-  },
-  {
-    "model": "core.teammemberportfolio",
-    "pk": 29,
-    "fields": {
-      "name": "Member 1",
-      "role": "AI Engineer",
-      "job_title": "Lead Developer",
-      "image": "team/default.jpg",
-      "color_class": "text-alien",
-      "border_color_class": "border-alien",
-      "skill_name": "Machine Learning",
-      "skill_percent": 90,
-      "order": 1
-    }
-  },
-  {
-    "model": "core.teammemberportfolio",
-    "pk": 30,
-    "fields": {
-      "name": "Member 2",
-      "role": "AI Engineer",
-      "job_title": "Lead Developer",
-      "image": "team/default.jpg",
-      "color_class": "text-alien",
-      "border_color_class": "border-alien",
-      "skill_name": "Machine Learning",
-      "skill_percent": 90,
-      "order": 2
-    }
-  },
-  {
-    "model": "core.teammemberportfolio",
-    "pk": 31,
-    "fields": {
-      "name": "Member 3",
-      "role": "AI Engineer",
-      "job_title": "Lead Developer",
-      "image": "team/default.jpg",
-      "color_class": "text-alien",
-      "border_color_class": "border-alien",
-      "skill_name": "Machine Learning",
-      "skill_percent": 90,
-      "order": 3
-    }
-  },
-  {
-    "model": "core.teammemberportfolio",
-    "pk": 32,
-    "fields": {
-      "name": "Member 4",
-      "role": "AI Engineer",
-      "job_title": "Lead Developer",
-      "image": "team/default.jpg",
-      "color_class": "text-alien",
-      "border_color_class": "border-alien",
-      "skill_name": "Machine Learning",
-      "skill_percent": 90,
-      "order": 4
-    }
-  },
-  {
-    "model": "core.location",
-    "pk": 9,
-    "fields": {
-      "name": "AlienHouse HQ",
-      "slug": "alienhouse-hq",
-      "is_active": true,
-      "created_at": "2025-12-04T10:20:33.239167Z",
-      "updated_at": "2025-12-04T10:20:33.239184Z",
-      "address": "Rajkot, Gujarat, India",
-      "latitude": 23.0225,
-      "longitude": 72.5714
-    }
-  },
-  {
-    "model": "core.location",
-    "pk": 10,
-    "fields": {
-      "name": "Mumbai Office",
-      "slug": "mumbai-office",
-      "is_active": true,
-      "created_at": "2025-12-04T10:20:33.239977Z",
-      "updated_at": "2025-12-04T10:20:33.239984Z",
-      "address": "Mumbai, Maharashtra, India",
-      "latitude": 19.076,
-      "longitude": 72.8777
-    }
-  },
-  {
-    "model": "core.location",
-    "pk": 11,
-    "fields": {
-      "name": "Delhi Office",
-      "slug": "delhi-office",
-      "is_active": true,
-      "created_at": "2025-12-04T10:20:33.240627Z",
-      "updated_at": "2025-12-04T10:20:33.240633Z",
-      "address": "Delhi, India",
-      "latitude": 28.6139,
-      "longitude": 77.209
-    }
-  },
-  {
-    "model": "core.clientticker",
-    "pk": 41,
-    "fields": {
-      "name": "Google"
-    }
-  },
-  {
-    "model": "core.clientticker",
-    "pk": 42,
-    "fields": {
-      "name": "Microsoft"
-    }
-  },
-  {
-    "model": "core.clientticker",
-    "pk": 43,
-    "fields": {
-      "name": "Amazon"
-    }
-  },
-  {
-    "model": "core.clientticker",
-    "pk": 44,
-    "fields": {
-      "name": "Tesla"
-    }
-  },
-  {
-    "model": "core.clientticker",
-    "pk": 45,
-    "fields": {
-      "name": "SpaceX"
-    }
-  },
-  {
-    "model": "core.contactmessage",
-    "pk": 6,
-    "fields": {
-      "name": "User 1",
-      "email": "user1@mail.com",
-      "phone": "9999999999",
-      "message": "I want to enquire about services.",
-      "created_at": "2025-12-04T10:20:33.250048Z",
-      "user_lat": 23.0225,
-      "user_lon": 72.5714,
-      "distance_km": 438.11,
-      "location": 10
-    }
-  },
-  {
-    "model": "core.contactmessage",
-    "pk": 7,
-    "fields": {
-      "name": "User 2",
-      "email": "user2@mail.com",
-      "phone": "9999999999",
-      "message": "I want to enquire about services.",
-      "created_at": "2025-12-04T10:20:33.250517Z",
-      "user_lat": 23.0225,
-      "user_lon": 72.5714,
-      "distance_km": 0.0,
-      "location": 9
-    }
-  },
-  {
-    "model": "core.contactmessage",
-    "pk": 8,
-    "fields": {
-      "name": "User 3",
-      "email": "user3@mail.com",
-      "phone": "9999999999",
-      "message": "I want to enquire about services.",
-      "created_at": "2025-12-04T10:20:33.250965Z",
-      "user_lat": 23.0225,
-      "user_lon": 72.5714,
-      "distance_km": 0.0,
-      "location": 9
-    }
-  },
-  {
-    "model": "core.contactmessage",
-    "pk": 9,
-    "fields": {
-      "name": "User 4",
-      "email": "user4@mail.com",
-      "phone": "9999999999",
-      "message": "I want to enquire about services.",
-      "created_at": "2025-12-04T10:20:33.251506Z",
-      "user_lat": 23.0225,
-      "user_lon": 72.5714,
-      "distance_km": 0.0,
-      "location": 9
-    }
-  },
-  {
-    "model": "core.contactmessage",
-    "pk": 10,
-    "fields": {
-      "name": "User 5",
-      "email": "user5@mail.com",
-      "phone": "9999999999",
-      "message": "I want to enquire about services.",
-      "created_at": "2025-12-04T10:20:33.252062Z",
-      "user_lat": 23.0225,
-      "user_lon": 72.5714,
-      "distance_km": 774.37,
-      "location": 11
-    }
+{
+  "model": "core.siteconfiguration",
+  "pk": 10,
+  "fields": {
+    "site_name": "ALIENHOUSE",
+    "logo": "",
+    "favicon": "",
+    "logo_highlight_text": "HOUSE",
+    "address": "Sector V, Salt Lake, Kolkata, West Bengal, India",
+    "email": "contact@alienhousenetworks.com",
+    "phone": "+91 98300 00000",
+    "footer_text": "© 2025 ALIENHOUSE. All Rights Reserved.",
+    "meta_description": "AlienHouse Networks is a technology solutions company delivering AI, cloud, cybersecurity, and enterprise software systems.",
+    "meta_keywords": null,
+    "razorpay_key_id": null,
+    "razorpay_key_secret": null
   }
+},
+{
+  "model": "core.aboutus",
+  "pk": 3,
+  "fields": {
+    "heading": "Enterprise-Grade Engineering",
+    "subheading": "We build mission-critical web, mobile, and distributed cloud systems designed for 99.99% uptime and effortless scale.",
+    "image": "",
+    "order": 0
+  }
+},
+{
+  "model": "core.aboutus",
+  "pk": 4,
+  "fields": {
+    "heading": "Applied AI & Automation",
+    "subheading": "From custom LLM agents and RAG pipelines to predictive analytics, we turn raw enterprise data into measurable operational speed.",
+    "image": "",
+    "order": 0
+  }
+},
+{
+  "model": "core.aboutus",
+  "pk": 5,
+  "fields": {
+    "heading": "Security by Design",
+    "subheading": "Every architecture ships with zero-trust access controls, automated compliance checks, and proactive threat monitoring.",
+    "image": "",
+    "order": 0
+  }
+},
+{
+  "model": "core.herosection",
+  "pk": 11,
+  "fields": {
+    "status_text": "AlienHouse Networks · Enterprise AI & Engineering",
+    "main_heading_line_1": "FUTURE",
+    "main_heading_gradient_text": "ENGINEERED",
+    "sub_text": "We architect resilient AI platforms, cloud infrastructure, and production software for modern enterprises.",
+    "btn_primary_text": "Explore Capabilities",
+    "btn_primary_url": "#services",
+    "btn_secondary_text": "View Services",
+    "coord_text": "COORD: 23.0200° N, 72.5700° E",
+    "mem_text": "MEM: 256TB / 512TB"
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 44,
+  "fields": {
+    "sub_service": null,
+    "icon_name": "Software Development",
+    "module_id": "MOD_01",
+    "title": "Software Development",
+    "description": "We build secure, scalable, and high-performance software systems engineered for real-world impact.\r\nOur development process blends modern architecture, clean code principles, and rapid iteration to deliver solutions that grow with your business.\r\nFrom cloud-native applications to enterprise automation, we create digital products that are fast, reliable, and future-ready.",
+    "features_list": "Custom web & mobile application development\r\nScalable backend systems & APIs\r\nCloud-native architecture (AWS / GCP / Azure)\r\nAI-driven automation & intelligent workflows\r\nEnterprise-level security & encryption protocols\r\nAgile development & rapid prototyping\r\nPerformance optimization & load-testing\r\nUI/UX design with user-centric workflow\r\nContinuous integration & deployment (CI/CD)\r\nLong-term maintenance & version upgrades",
+    "order": 0
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 45,
+  "fields": {
+    "sub_service": 37,
+    "icon_name": "settings",
+    "module_id": "MOD_001",
+    "title": "Frontend Engineering",
+    "description": "Module for Web Development: Frontend Engineering",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 1
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 46,
+  "fields": {
+    "sub_service": 37,
+    "icon_name": "settings",
+    "module_id": "MOD_002",
+    "title": "Backend Engineering",
+    "description": "Module for Web Development: Backend Engineering",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 2
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 47,
+  "fields": {
+    "sub_service": 37,
+    "icon_name": "settings",
+    "module_id": "MOD_003",
+    "title": "Full Stack Development",
+    "description": "Module for Web Development: Full Stack Development",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 3
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 48,
+  "fields": {
+    "sub_service": 37,
+    "icon_name": "settings",
+    "module_id": "MOD_004",
+    "title": "CMS Development",
+    "description": "Module for Web Development: CMS Development",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 4
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 49,
+  "fields": {
+    "sub_service": 37,
+    "icon_name": "settings",
+    "module_id": "MOD_005",
+    "title": "Performance Optimization",
+    "description": "Module for Web Development: Performance Optimization",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 5
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 50,
+  "fields": {
+    "sub_service": 38,
+    "icon_name": "settings",
+    "module_id": "MOD_006",
+    "title": "Android Apps",
+    "description": "Module for Mobile App Development: Android Apps",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 6
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 51,
+  "fields": {
+    "sub_service": 38,
+    "icon_name": "settings",
+    "module_id": "MOD_007",
+    "title": "iOS Apps",
+    "description": "Module for Mobile App Development: iOS Apps",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 7
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 52,
+  "fields": {
+    "sub_service": 38,
+    "icon_name": "settings",
+    "module_id": "MOD_008",
+    "title": "Flutter Cross Platform",
+    "description": "Module for Mobile App Development: Flutter Cross Platform",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 8
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 53,
+  "fields": {
+    "sub_service": 38,
+    "icon_name": "settings",
+    "module_id": "MOD_009",
+    "title": "Mobile API Integration",
+    "description": "Module for Mobile App Development: Mobile API Integration",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 9
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 54,
+  "fields": {
+    "sub_service": 38,
+    "icon_name": "settings",
+    "module_id": "MOD_010",
+    "title": "App UI/UX Design",
+    "description": "Module for Mobile App Development: App UI/UX Design",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 10
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 55,
+  "fields": {
+    "sub_service": 39,
+    "icon_name": "settings",
+    "module_id": "MOD_011",
+    "title": "REST API Development",
+    "description": "Module for API Development: REST API Development",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 11
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 56,
+  "fields": {
+    "sub_service": 39,
+    "icon_name": "settings",
+    "module_id": "MOD_012",
+    "title": "GraphQL APIs",
+    "description": "Module for API Development: GraphQL APIs",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 12
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 57,
+  "fields": {
+    "sub_service": 39,
+    "icon_name": "settings",
+    "module_id": "MOD_013",
+    "title": "API Security",
+    "description": "Module for API Development: API Security",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 13
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 58,
+  "fields": {
+    "sub_service": 39,
+    "icon_name": "settings",
+    "module_id": "MOD_014",
+    "title": "Third-Party API Integration",
+    "description": "Module for API Development: Third-Party API Integration",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 14
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 59,
+  "fields": {
+    "sub_service": 39,
+    "icon_name": "settings",
+    "module_id": "MOD_015",
+    "title": "Microservices Architecture",
+    "description": "Module for API Development: Microservices Architecture",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 15
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 60,
+  "fields": {
+    "sub_service": 40,
+    "icon_name": "settings",
+    "module_id": "MOD_016",
+    "title": "CI/CD Pipeline Setup",
+    "description": "Module for DevOps & Cloud Engineering: CI/CD Pipeline Setup",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 16
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 61,
+  "fields": {
+    "sub_service": 40,
+    "icon_name": "settings",
+    "module_id": "MOD_017",
+    "title": "Docker & Kubernetes",
+    "description": "Module for DevOps & Cloud Engineering: Docker & Kubernetes",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 17
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 62,
+  "fields": {
+    "sub_service": 40,
+    "icon_name": "settings",
+    "module_id": "MOD_018",
+    "title": "Infrastructure as Code",
+    "description": "Module for DevOps & Cloud Engineering: Infrastructure as Code",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 18
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 63,
+  "fields": {
+    "sub_service": 40,
+    "icon_name": "settings",
+    "module_id": "MOD_019",
+    "title": "Monitoring & Logging",
+    "description": "Module for DevOps & Cloud Engineering: Monitoring & Logging",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 19
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 64,
+  "fields": {
+    "sub_service": 40,
+    "icon_name": "settings",
+    "module_id": "MOD_020",
+    "title": "Cloud Deployment Automation",
+    "description": "Module for DevOps & Cloud Engineering: Cloud Deployment Automation",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 20
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 65,
+  "fields": {
+    "sub_service": 41,
+    "icon_name": "settings",
+    "module_id": "MOD_021",
+    "title": "Manual Testing",
+    "description": "Module for QA & Testing: Manual Testing",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 21
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 66,
+  "fields": {
+    "sub_service": 41,
+    "icon_name": "settings",
+    "module_id": "MOD_022",
+    "title": "Automation Testing",
+    "description": "Module for QA & Testing: Automation Testing",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 22
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 67,
+  "fields": {
+    "sub_service": 41,
+    "icon_name": "settings",
+    "module_id": "MOD_023",
+    "title": "API Testing",
+    "description": "Module for QA & Testing: API Testing",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 23
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 68,
+  "fields": {
+    "sub_service": 41,
+    "icon_name": "settings",
+    "module_id": "MOD_024",
+    "title": "Load Testing",
+    "description": "Module for QA & Testing: Load Testing",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 24
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 69,
+  "fields": {
+    "sub_service": 41,
+    "icon_name": "settings",
+    "module_id": "MOD_025",
+    "title": "Security Testing",
+    "description": "Module for QA & Testing: Security Testing",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 25
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 70,
+  "fields": {
+    "sub_service": 42,
+    "icon_name": "settings",
+    "module_id": "MOD_026",
+    "title": "Server Migration",
+    "description": "Module for Cloud Migration: Server Migration",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 26
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 71,
+  "fields": {
+    "sub_service": 42,
+    "icon_name": "settings",
+    "module_id": "MOD_027",
+    "title": "Database Migration",
+    "description": "Module for Cloud Migration: Database Migration",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 27
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 72,
+  "fields": {
+    "sub_service": 42,
+    "icon_name": "settings",
+    "module_id": "MOD_028",
+    "title": "Legacy System Modernization",
+    "description": "Module for Cloud Migration: Legacy System Modernization",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 28
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 73,
+  "fields": {
+    "sub_service": 42,
+    "icon_name": "settings",
+    "module_id": "MOD_029",
+    "title": "Cloud Compatibility Analysis",
+    "description": "Module for Cloud Migration: Cloud Compatibility Analysis",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 29
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 74,
+  "fields": {
+    "sub_service": 43,
+    "icon_name": "settings",
+    "module_id": "MOD_030",
+    "title": "Cost Optimization",
+    "description": "Module for Cloud Optimization: Cost Optimization",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 30
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 75,
+  "fields": {
+    "sub_service": 43,
+    "icon_name": "settings",
+    "module_id": "MOD_031",
+    "title": "Performance Tuning",
+    "description": "Module for Cloud Optimization: Performance Tuning",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 31
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 76,
+  "fields": {
+    "sub_service": 43,
+    "icon_name": "settings",
+    "module_id": "MOD_032",
+    "title": "Auto Scaling Setup",
+    "description": "Module for Cloud Optimization: Auto Scaling Setup",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 32
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 77,
+  "fields": {
+    "sub_service": 43,
+    "icon_name": "settings",
+    "module_id": "MOD_033",
+    "title": "Resource Monitoring",
+    "description": "Module for Cloud Optimization: Resource Monitoring",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 33
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 78,
+  "fields": {
+    "sub_service": 46,
+    "icon_name": "settings",
+    "module_id": "MOD_034",
+    "title": "Network Scanning",
+    "description": "Module for Vulnerability Assessment: Network Scanning",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 34
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 79,
+  "fields": {
+    "sub_service": 46,
+    "icon_name": "settings",
+    "module_id": "MOD_035",
+    "title": "Application Scanning",
+    "description": "Module for Vulnerability Assessment: Application Scanning",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 35
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 80,
+  "fields": {
+    "sub_service": 46,
+    "icon_name": "settings",
+    "module_id": "MOD_036",
+    "title": "Code Vulnerability Review",
+    "description": "Module for Vulnerability Assessment: Code Vulnerability Review",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 36
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 81,
+  "fields": {
+    "sub_service": 47,
+    "icon_name": "settings",
+    "module_id": "MOD_037",
+    "title": "Web App PenTest",
+    "description": "Module for Penetration Testing: Web App PenTest",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 37
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 82,
+  "fields": {
+    "sub_service": 47,
+    "icon_name": "settings",
+    "module_id": "MOD_038",
+    "title": "Network PenTest",
+    "description": "Module for Penetration Testing: Network PenTest",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 38
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 83,
+  "fields": {
+    "sub_service": 47,
+    "icon_name": "settings",
+    "module_id": "MOD_039",
+    "title": "API PenTest",
+    "description": "Module for Penetration Testing: API PenTest",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 39
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 84,
+  "fields": {
+    "sub_service": 50,
+    "icon_name": "settings",
+    "module_id": "MOD_040",
+    "title": "On Page SEO",
+    "description": "Module for SEO Optimization: On Page SEO",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 40
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 85,
+  "fields": {
+    "sub_service": 50,
+    "icon_name": "settings",
+    "module_id": "MOD_041",
+    "title": "Off Page SEO",
+    "description": "Module for SEO Optimization: Off Page SEO",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 41
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 86,
+  "fields": {
+    "sub_service": 50,
+    "icon_name": "settings",
+    "module_id": "MOD_042",
+    "title": "Technical SEO",
+    "description": "Module for SEO Optimization: Technical SEO",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 42
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 87,
+  "fields": {
+    "sub_service": 50,
+    "icon_name": "settings",
+    "module_id": "MOD_043",
+    "title": "Keyword Research",
+    "description": "Module for SEO Optimization: Keyword Research",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 43
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 88,
+  "fields": {
+    "sub_service": 54,
+    "icon_name": "settings",
+    "module_id": "MOD_044",
+    "title": "Model Development",
+    "description": "Module for Machine Learning: Model Development",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 44
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 89,
+  "fields": {
+    "sub_service": 54,
+    "icon_name": "settings",
+    "module_id": "MOD_045",
+    "title": "Model Training",
+    "description": "Module for Machine Learning: Model Training",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 45
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 90,
+  "fields": {
+    "sub_service": 54,
+    "icon_name": "settings",
+    "module_id": "MOD_046",
+    "title": "Model Optimization",
+    "description": "Module for Machine Learning: Model Optimization",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 46
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 91,
+  "fields": {
+    "sub_service": 54,
+    "icon_name": "settings",
+    "module_id": "MOD_047",
+    "title": "AI Pipeline Automation",
+    "description": "Module for Machine Learning: AI Pipeline Automation",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 47
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 92,
+  "fields": {
+    "sub_service": 55,
+    "icon_name": "settings",
+    "module_id": "MOD_048",
+    "title": "Data Pipeline Setup",
+    "description": "Module for Data Engineering: Data Pipeline Setup",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 48
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 93,
+  "fields": {
+    "sub_service": 55,
+    "icon_name": "settings",
+    "module_id": "MOD_049",
+    "title": "ETL Development",
+    "description": "Module for Data Engineering: ETL Development",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 49
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 94,
+  "fields": {
+    "sub_service": 55,
+    "icon_name": "settings",
+    "module_id": "MOD_050",
+    "title": "Database Modeling",
+    "description": "Module for Data Engineering: Database Modeling",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 50
+  }
+},
+{
+  "model": "core.servicemodule",
+  "pk": 95,
+  "fields": {
+    "sub_service": 55,
+    "icon_name": "settings",
+    "module_id": "MOD_051",
+    "title": "Data Quality Validation",
+    "description": "Module for Data Engineering: Data Quality Validation",
+    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "order": 51
+  }
+},
+{
+  "model": "core.teammemberportfolio",
+  "pk": 29,
+  "fields": {
+    "name": "Member 1",
+    "role": "AI Engineer",
+    "job_title": "Lead Developer",
+    "image": "team/default.jpg",
+    "color_class": "text-alien",
+    "border_color_class": "border-alien",
+    "skill_name": "Machine Learning",
+    "skill_percent": 90,
+    "order": 1
+  }
+},
+{
+  "model": "core.teammemberportfolio",
+  "pk": 30,
+  "fields": {
+    "name": "Member 2",
+    "role": "AI Engineer",
+    "job_title": "Lead Developer",
+    "image": "team/default.jpg",
+    "color_class": "text-alien",
+    "border_color_class": "border-alien",
+    "skill_name": "Machine Learning",
+    "skill_percent": 90,
+    "order": 2
+  }
+},
+{
+  "model": "core.teammemberportfolio",
+  "pk": 31,
+  "fields": {
+    "name": "Member 3",
+    "role": "AI Engineer",
+    "job_title": "Lead Developer",
+    "image": "team/default.jpg",
+    "color_class": "text-alien",
+    "border_color_class": "border-alien",
+    "skill_name": "Machine Learning",
+    "skill_percent": 90,
+    "order": 3
+  }
+},
+{
+  "model": "core.teammemberportfolio",
+  "pk": 32,
+  "fields": {
+    "name": "Member 4",
+    "role": "AI Engineer",
+    "job_title": "Lead Developer",
+    "image": "team/default.jpg",
+    "color_class": "text-alien",
+    "border_color_class": "border-alien",
+    "skill_name": "Machine Learning",
+    "skill_percent": 90,
+    "order": 4
+  }
+},
+{
+  "model": "core.clientticker",
+  "pk": 46,
+  "fields": {
+    "name": "AI Engineering"
+  }
+},
+{
+  "model": "core.clientticker",
+  "pk": 47,
+  "fields": {
+    "name": "Cloud Architecture"
+  }
+},
+{
+  "model": "core.clientticker",
+  "pk": 48,
+  "fields": {
+    "name": "Zero-Trust Security"
+  }
+},
+{
+  "model": "core.clientticker",
+  "pk": 49,
+  "fields": {
+    "name": "Full-Stack Platforms"
+  }
+},
+{
+  "model": "core.clientticker",
+  "pk": 50,
+  "fields": {
+    "name": "3D WebGL Experiences"
+  }
+},
+{
+  "model": "core.clientticker",
+  "pk": 51,
+  "fields": {
+    "name": "Industry Training"
+  }
+},
+{
+  "model": "core.tacticaladvantage",
+  "pk": 39,
+  "fields": {
+    "icon_name": "shield-check",
+    "title": "Zero-Trust Security",
+    "description": "End-to-end encryption, automated audits, and hardened cloud postures built into every sprint."
+  }
+},
+{
+  "model": "core.tacticaladvantage",
+  "pk": 40,
+  "fields": {
+    "icon_name": "cpu",
+    "title": "Production AI Expertise",
+    "description": "Practical machine learning and LLM systems engineered for accuracy, latency, and real ROI."
+  }
+},
+{
+  "model": "core.tacticaladvantage",
+  "pk": 41,
+  "fields": {
+    "icon_name": "layers",
+    "title": "Full-Lifecycle Delivery",
+    "description": "One integrated team from system architecture and UI design to DevOps and 24/7 observability."
+  }
+},
+{
+  "model": "core.labexperiment",
+  "pk": 41,
+  "fields": {
+    "title": "Orion Autonomous Agent",
+    "description": "Multi-agent workflow orchestrator that triages support tickets, queries internal APIs, and drafts verified engineering PRs.",
+    "icon_name": "bot",
+    "progress_percent": 92,
+    "color_class": "text-purple-500",
+    "website_url": "https://alienhousenetworks.com"
+  }
+},
+{
+  "model": "core.labexperiment",
+  "pk": 42,
+  "fields": {
+    "title": "Nebula 3D WebGL Engine",
+    "description": "Lightweight browser-native 3D visualization framework for interactive product twins and spatial telemetry dashboards.",
+    "icon_name": "orbit",
+    "progress_percent": 84,
+    "color_class": "text-purple-500",
+    "website_url": "https://alienhousenetworks.com"
+  }
+},
+{
+  "model": "core.labexperiment",
+  "pk": 43,
+  "fields": {
+    "title": "Vortex Edge Inference",
+    "description": "Quantized on-device vision and speech models running at 60 FPS on consumer hardware with zero cloud round-trips.",
+    "icon_name": "zap",
+    "progress_percent": 76,
+    "color_class": "text-purple-500",
+    "website_url": ""
+  }
+},
+{
+  "model": "core.companyprofile",
+  "pk": 7,
+  "fields": {
+    "site_name": "AlienHouse Enterprise",
+    "tagline": "Engineering Intelligent Futures",
+    "about": "We deliver world-class AI and automation solutions.",
+    "logo": "company/logo/default.png",
+    "favicon": "company/favicon/default.ico",
+    "email": "company@alienhouse.com",
+    "phone": "+91 9012345678",
+    "whatsapp": "+91 9090909090",
+    "facebook": "https://fb.com/alienhouse",
+    "instagram": "https://instagram.com/alienhouse",
+    "linkedin": "https://linkedin.com/company/alienhouse",
+    "twitter": "https://twitter.com/alienhouse",
+    "youtube": "https://youtube.com/alienhouse"
+  }
+},
+{
+  "model": "core.location",
+  "pk": 9,
+  "fields": {
+    "name": "AlienHouse HQ",
+    "slug": "alienhouse-hq",
+    "is_active": true,
+    "created_at": "2025-12-04T10:20:33.239Z",
+    "updated_at": "2025-12-04T10:20:33.239Z",
+    "address": "Rajkot, Gujarat, India",
+    "latitude": 23.0225,
+    "longitude": 72.5714,
+    "google_map_link": null
+  }
+},
+{
+  "model": "core.location",
+  "pk": 10,
+  "fields": {
+    "name": "Mumbai Office",
+    "slug": "mumbai-office",
+    "is_active": true,
+    "created_at": "2025-12-04T10:20:33.239Z",
+    "updated_at": "2025-12-04T10:20:33.239Z",
+    "address": "Mumbai, Maharashtra, India",
+    "latitude": 19.076,
+    "longitude": 72.8777,
+    "google_map_link": null
+  }
+},
+{
+  "model": "core.location",
+  "pk": 11,
+  "fields": {
+    "name": "Delhi Office",
+    "slug": "delhi-office",
+    "is_active": true,
+    "created_at": "2025-12-04T10:20:33.240Z",
+    "updated_at": "2025-12-04T10:20:33.240Z",
+    "address": "Delhi, India",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "google_map_link": null
+  }
+},
+{
+  "model": "core.service",
+  "pk": 13,
+  "fields": {
+    "name": "Software Development",
+    "slug": "software-development",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.510Z",
+    "updated_at": "2025-12-04T16:26:02.510Z",
+    "order": 0,
+    "icon": null,
+    "service_image": "",
+    "service_video": "",
+    "hero_image": "",
+    "short_description": "",
+    "description": "Service category for Software Development.",
+    "technical_specs": "",
+    "advantage_1": "",
+    "advantage_2": "",
+    "advantage_3": ""
+  }
+},
+{
+  "model": "core.service",
+  "pk": 14,
+  "fields": {
+    "name": "Cloud Solutions",
+    "slug": "cloud-solutions",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.511Z",
+    "updated_at": "2025-12-04T16:26:02.511Z",
+    "order": 0,
+    "icon": null,
+    "service_image": "",
+    "service_video": "",
+    "hero_image": "",
+    "short_description": "",
+    "description": "Service category for Cloud Solutions.",
+    "technical_specs": "",
+    "advantage_1": "",
+    "advantage_2": "",
+    "advantage_3": ""
+  }
+},
+{
+  "model": "core.service",
+  "pk": 15,
+  "fields": {
+    "name": "Cybersecurity",
+    "slug": "cybersecurity",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.512Z",
+    "updated_at": "2025-12-04T16:26:02.512Z",
+    "order": 0,
+    "icon": null,
+    "service_image": "",
+    "service_video": "",
+    "hero_image": "",
+    "short_description": "",
+    "description": "Service category for Cybersecurity.",
+    "technical_specs": "",
+    "advantage_1": "",
+    "advantage_2": "",
+    "advantage_3": ""
+  }
+},
+{
+  "model": "core.service",
+  "pk": 16,
+  "fields": {
+    "name": "Digital Marketing",
+    "slug": "digital-marketing",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.513Z",
+    "updated_at": "2025-12-04T16:26:02.513Z",
+    "order": 0,
+    "icon": null,
+    "service_image": "",
+    "service_video": "",
+    "hero_image": "",
+    "short_description": "",
+    "description": "Service category for Digital Marketing.",
+    "technical_specs": "",
+    "advantage_1": "",
+    "advantage_2": "",
+    "advantage_3": ""
+  }
+},
+{
+  "model": "core.service",
+  "pk": 17,
+  "fields": {
+    "name": "Data Science & AI",
+    "slug": "data-science-ai",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.513Z",
+    "updated_at": "2025-12-04T16:26:02.514Z",
+    "order": 0,
+    "icon": null,
+    "service_image": "",
+    "service_video": "",
+    "hero_image": "",
+    "short_description": "",
+    "description": "Service category for Data Science & AI.",
+    "technical_specs": "",
+    "advantage_1": "",
+    "advantage_2": "",
+    "advantage_3": ""
+  }
+},
+{
+  "model": "core.project",
+  "pk": 41,
+  "fields": {
+    "title": "AetherOS Enterprise Cloud",
+    "tech_stack": "Kubernetes · Go · Terraform · AWS",
+    "description": "Multi-region cloud orchestration platform reducing enterprise deployment times by 68% with automated zero-downtime rollbacks.",
+    "image": "",
+    "color_class": "text-alien",
+    "website_url": "https://alienhousenetworks.com"
+  }
+},
+{
+  "model": "core.project",
+  "pk": 42,
+  "fields": {
+    "title": "SentinelAI Threat Grid",
+    "tech_stack": "Python · PyTorch · Kafka · React",
+    "description": "Real-time anomaly detection and automated SOC response engine processing 1.2M+ security telemetry events per minute.",
+    "image": "",
+    "color_class": "text-alien",
+    "website_url": "https://alienhousenetworks.com"
+  }
+},
+{
+  "model": "core.project",
+  "pk": 43,
+  "fields": {
+    "title": "NovaCommerce Core",
+    "tech_stack": "Django · Next.js · PostgreSQL · Redis",
+    "description": "High-throughput headless commerce engine powering omnichannel retail with sub-80ms global API latency.",
+    "image": "",
+    "color_class": "text-alien",
+    "website_url": "https://alienhousenetworks.com"
+  }
+},
+{
+  "model": "core.project",
+  "pk": 44,
+  "fields": {
+    "title": "PulseAnalytics Studio",
+    "tech_stack": "FastAPI · ClickHouse · TypeScript",
+    "description": "Self-serve executive BI and forecasting suite with natural-language SQL querying for operations teams.",
+    "image": "",
+    "color_class": "text-alien",
+    "website_url": "https://alienhousenetworks.com"
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 37,
+  "fields": {
+    "name": "Web Development",
+    "slug": "web-development",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.514Z",
+    "updated_at": "2025-12-04T16:26:02.514Z",
+    "service": 13,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Software Development.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 38,
+  "fields": {
+    "name": "Mobile App Development",
+    "slug": "mobile-app-development",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.515Z",
+    "updated_at": "2025-12-04T16:26:02.515Z",
+    "service": 13,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Software Development.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 39,
+  "fields": {
+    "name": "API Development",
+    "slug": "api-development",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.516Z",
+    "updated_at": "2025-12-04T16:26:02.516Z",
+    "service": 13,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Software Development.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 40,
+  "fields": {
+    "name": "DevOps & Cloud Engineering",
+    "slug": "devops-cloud-engineering",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.517Z",
+    "updated_at": "2025-12-04T16:26:02.517Z",
+    "service": 13,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Software Development.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 41,
+  "fields": {
+    "name": "QA & Testing",
+    "slug": "qa-testing",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.520Z",
+    "updated_at": "2025-12-04T16:26:02.520Z",
+    "service": 13,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Software Development.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 42,
+  "fields": {
+    "name": "Cloud Migration",
+    "slug": "cloud-migration",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.521Z",
+    "updated_at": "2025-12-04T16:26:02.521Z",
+    "service": 14,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Cloud Solutions.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 43,
+  "fields": {
+    "name": "Cloud Optimization",
+    "slug": "cloud-optimization",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.522Z",
+    "updated_at": "2025-12-04T16:26:02.522Z",
+    "service": 14,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Cloud Solutions.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 44,
+  "fields": {
+    "name": "Cloud Security",
+    "slug": "cloud-security",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.527Z",
+    "updated_at": "2025-12-04T16:26:02.527Z",
+    "service": 14,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Cloud Solutions.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 45,
+  "fields": {
+    "name": "Serverless Development",
+    "slug": "serverless-development",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.528Z",
+    "updated_at": "2025-12-04T16:26:02.528Z",
+    "service": 14,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Cloud Solutions.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 46,
+  "fields": {
+    "name": "Vulnerability Assessment",
+    "slug": "vulnerability-assessment",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.528Z",
+    "updated_at": "2025-12-04T16:26:02.528Z",
+    "service": 15,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Cybersecurity.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 47,
+  "fields": {
+    "name": "Penetration Testing",
+    "slug": "penetration-testing",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.529Z",
+    "updated_at": "2025-12-04T16:26:02.529Z",
+    "service": 15,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Cybersecurity.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 48,
+  "fields": {
+    "name": "Security Automation",
+    "slug": "security-automation",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.530Z",
+    "updated_at": "2025-12-04T16:26:02.530Z",
+    "service": 15,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Cybersecurity.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 49,
+  "fields": {
+    "name": "Network Security",
+    "slug": "network-security",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.530Z",
+    "updated_at": "2025-12-04T16:26:02.530Z",
+    "service": 15,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Cybersecurity.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 50,
+  "fields": {
+    "name": "SEO Optimization",
+    "slug": "seo-optimization",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.531Z",
+    "updated_at": "2025-12-04T16:26:02.531Z",
+    "service": 16,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Digital Marketing.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 51,
+  "fields": {
+    "name": "Social Media Marketing",
+    "slug": "social-media-marketing",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.532Z",
+    "updated_at": "2025-12-04T16:26:02.532Z",
+    "service": 16,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Digital Marketing.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 52,
+  "fields": {
+    "name": "Content Strategy",
+    "slug": "content-strategy",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.532Z",
+    "updated_at": "2025-12-04T16:26:02.532Z",
+    "service": 16,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Digital Marketing.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 53,
+  "fields": {
+    "name": "Marketing Automation",
+    "slug": "marketing-automation",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.533Z",
+    "updated_at": "2025-12-04T16:26:02.533Z",
+    "service": 16,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Digital Marketing.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 54,
+  "fields": {
+    "name": "Machine Learning",
+    "slug": "machine-learning",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.534Z",
+    "updated_at": "2025-12-04T16:26:02.534Z",
+    "service": 17,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Data Science & AI.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 55,
+  "fields": {
+    "name": "Data Engineering",
+    "slug": "data-engineering",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.534Z",
+    "updated_at": "2025-12-04T16:26:02.534Z",
+    "service": 17,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Data Science & AI.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 56,
+  "fields": {
+    "name": "Business Intelligence",
+    "slug": "business-intelligence",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.535Z",
+    "updated_at": "2025-12-04T16:26:02.535Z",
+    "service": 17,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Data Science & AI.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 57,
+  "fields": {
+    "name": "AI Automation",
+    "slug": "ai-automation",
+    "is_active": true,
+    "created_at": "2025-12-04T16:26:02.536Z",
+    "updated_at": "2025-12-04T16:26:02.536Z",
+    "service": 17,
+    "image": "",
+    "price_range": "",
+    "delivery_time": "",
+    "description": "Sub-service under Data Science & AI.",
+    "is_popular": false
+  }
+},
+{
+  "model": "core.businessteammember",
+  "pk": 13,
+  "fields": {
+    "name": "Founder Member",
+    "role": "Founder",
+    "image": "team/default.jpg",
+    "linkedin": "https://linkedin.com",
+    "instagram": "https://instagram.com",
+    "order": 1
+  }
+},
+{
+  "model": "core.businessteammember",
+  "pk": 14,
+  "fields": {
+    "name": "CEO Member",
+    "role": "CEO",
+    "image": "team/default.jpg",
+    "linkedin": "https://linkedin.com",
+    "instagram": "https://instagram.com",
+    "order": 7
+  }
+},
+{
+  "model": "core.businessteammember",
+  "pk": 15,
+  "fields": {
+    "name": "CTO Member",
+    "role": "CTO",
+    "image": "team/default.jpg",
+    "linkedin": "https://linkedin.com",
+    "instagram": "https://instagram.com",
+    "order": 2
+  }
+},
+{
+  "model": "core.businessteammember",
+  "pk": 16,
+  "fields": {
+    "name": "AI Researcher Member",
+    "role": "AI Researcher",
+    "image": "team/default.jpg",
+    "linkedin": "https://linkedin.com",
+    "instagram": "https://instagram.com",
+    "order": 5
+  }
+},
+{
+  "model": "core.testimonial",
+  "pk": 21,
+  "fields": {
+    "name": "Arjun Mehta",
+    "content": "AlienHouse re-architected our core settlement pipeline in 10 weeks. Latency dropped by 60% and our team finally deploys with confidence.",
+    "rating": 5,
+    "company": "VP Engineering, FinCore Systems"
+  }
+},
+{
+  "model": "core.testimonial",
+  "pk": 22,
+  "fields": {
+    "name": "Priya Nair",
+    "content": "Their AI and security engineering depth is rare. They delivered a HIPAA-ready clinical assistant that our doctors actually love using.",
+    "rating": 5,
+    "company": "CTO, HealthBridge Labs"
+  }
+},
+{
+  "model": "core.testimonial",
+  "pk": 23,
+  "fields": {
+    "name": "Rohan Sen",
+    "content": "From UX to backend infrastructure, AlienHouse operates like a true product partner rather than a traditional agency.",
+    "rating": 5,
+    "company": "Founder, Veloce Retail"
+  }
+},
+{
+  "model": "core.contactmessage",
+  "pk": 6,
+  "fields": {
+    "name": "User 1",
+    "email": "user1@mail.com",
+    "phone": "9999999999",
+    "company": "",
+    "message": "I want to enquire about services.",
+    "created_at": "2025-12-04T10:20:33.250Z",
+    "location": 10,
+    "user_lat": 23.0225,
+    "user_lon": 72.5714,
+    "distance_km": 438.11
+  }
+},
+{
+  "model": "core.contactmessage",
+  "pk": 7,
+  "fields": {
+    "name": "User 2",
+    "email": "user2@mail.com",
+    "phone": "9999999999",
+    "company": "",
+    "message": "I want to enquire about services.",
+    "created_at": "2025-12-04T10:20:33.250Z",
+    "location": 9,
+    "user_lat": 23.0225,
+    "user_lon": 72.5714,
+    "distance_km": 0.0
+  }
+},
+{
+  "model": "core.contactmessage",
+  "pk": 8,
+  "fields": {
+    "name": "User 3",
+    "email": "user3@mail.com",
+    "phone": "9999999999",
+    "company": "",
+    "message": "I want to enquire about services.",
+    "created_at": "2025-12-04T10:20:33.250Z",
+    "location": 9,
+    "user_lat": 23.0225,
+    "user_lon": 72.5714,
+    "distance_km": 0.0
+  }
+},
+{
+  "model": "core.contactmessage",
+  "pk": 9,
+  "fields": {
+    "name": "User 4",
+    "email": "user4@mail.com",
+    "phone": "9999999999",
+    "company": "",
+    "message": "I want to enquire about services.",
+    "created_at": "2025-12-04T10:20:33.251Z",
+    "location": 9,
+    "user_lat": 23.0225,
+    "user_lon": 72.5714,
+    "distance_km": 0.0
+  }
+},
+{
+  "model": "core.contactmessage",
+  "pk": 10,
+  "fields": {
+    "name": "User 5",
+    "email": "user5@mail.com",
+    "phone": "9999999999",
+    "company": "",
+    "message": "I want to enquire about services.",
+    "created_at": "2025-12-04T10:20:33.252Z",
+    "location": 11,
+    "user_lat": 23.0225,
+    "user_lon": 72.5714,
+    "distance_km": 774.37
+  }
+},
+{
+  "model": "core.trainingintrosection",
+  "pk": 1,
+  "fields": {
+    "badge_text": "// SKILL_UPGRADE_PROTOCOL",
+    "heading_main": "Industry",
+    "heading_highlight": "Training",
+    "description": "Hands-on engineering cohorts designed with senior architects to turn ambitious learners into production-ready developers.",
+    "feature_1_title": "Production Codebases",
+    "feature_1_desc": "Ship real features with code reviews, CI/CD pipelines, and cloud deployments.",
+    "feature_1_icon": "layout-dashboard",
+    "feature_2_title": "Verified Certification",
+    "feature_2_desc": "Graduate with a portfolio of deployed systems and industry-recognized credentials.",
+    "feature_2_icon": "shield-check",
+    "image": "",
+    "video": "",
+    "status_text": "SYSTEM_ONLINE // WAITING_FOR_UPLINK",
+    "status_icon": "zap",
+    "cta_text": "Explore Training Programs"
+  }
+}
 ]

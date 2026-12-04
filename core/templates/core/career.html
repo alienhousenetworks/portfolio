@@ -2,122 +2,69 @@
 {% load static %}
 
 {% block content %}
-<div
-    class="relative min-h-screen bg-black text-white font-sans selection:bg-purple-500/30 selection:text-purple-200 overflow-hidden">
+<div id="three-container" class="fixed inset-0 z-0 opacity-45 pointer-events-none"></div>
 
-    <!-- Background Elements -->
-    <div class="fixed inset-0 z-0 pointer-events-none">
-        <div
-            class="absolute top-0 right-0 w-[800px] h-[800px] bg-purple-900/10 rounded-full blur-3xl opacity-30 mix-blend-screen">
-        </div>
-        <div
-            class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-3xl opacity-30 mix-blend-screen">
-        </div>
-        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
-    </div>
-
+<div class="relative z-10 min-h-screen bg-gradient-to-b from-[#030303]/70 via-[#030303]/85 to-[#030303] text-white overflow-hidden">
     <!-- Hero Section -->
-    <section class="relative z-10 pt-32 pb-20 px-6 sm:px-12 lg:px-24">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+    <section class="relative z-10 pt-36 pb-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-16 border-b border-white/10 mb-14">
                 <div>
-                    <h5 class="text-sm tracking-widest text-purple-400 mb-4 font-mono uppercase">Join the Collective
-                    </h5>
-                    <h1
-                        class="text-5xl md:text-7xl font-bold tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-500">
-                        CAREERS
+                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Careers</span>
+                    <h1 class="word-reveal text-5xl md:text-7xl font-light tracking-tight mb-5 text-white" data-word-reveal>
+                        Join the team.
                     </h1>
-                    <p class="text-xl text-gray-400 max-w-2xl leading-relaxed">
-                        We are engineering the post-human enterprise. Join us in building the infrastructure for the
-                        next century.
+                    <p class="text-lg md:text-xl text-zinc-400 max-w-2xl leading-relaxed font-light">
+                        We're building the next generation of AI, cloud, and enterprise software. Explore open roles below.
                     </p>
                 </div>
 
-                <div class="hidden md:block">
-                    <div
-                        class="flex items-center gap-4 text-xs font-mono text-gray-500 border border-white/10 px-4 py-2 rounded-full bg-black/40 backdrop-blur-md">
-                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                        SYSTEM STATUS: HIRING NOW
-                    </div>
-                </div>
+                <a href="{% url 'training_list' %}"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-alien hover:text-white transition-colors shrink-0">
+                    <span>Explore Industry Training</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
             </div>
 
-            <!-- Industry Training Promo Banner -->
-            <div class="mb-16 relative group overflow-hidden rounded-2xl border border-alien/30 bg-alien/5 p-8 md:p-12">
-                <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
-                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-                    <div class="max-w-xl">
-                        <h2 class="text-3xl md:text-5xl font-orbitron font-bold text-white mb-4">
-                            UPGRADE YOUR <span class="text-alien">SKILLS</span>
-                        </h2>
-                        <p class="text-gray-300 text-lg leading-relaxed mb-6">
-                            Not ready for a full-time role yet? Join our Industry Training Programs and get the tactical
-                            edge needed to engineer the future.
-                        </p>
-                        <div class="flex items-center gap-4 text-xs font-mono text-alien tracking-widest uppercase">
-                            <span class="px-2 py-1 bg-alien/10 border border-alien/20">Backend</span>
-                            <span class="px-2 py-1 bg-alien/10 border border-alien/20">Frontend</span>
-                            <span class="px-2 py-1 bg-alien/10 border border-alien/20">Marketing</span>
-                            <span class="px-2 py-1 bg-alien/10 border border-alien/20">HR</span>
-                        </div>
-                    </div>
-                    <!-- <a href="{% url 'training_list' %}" class="group/btn relative px-8 py-4 font-orbitron font-bold text-sm tracking-[0.2em] uppercase overflow-hidden border border-alien transition-all duration-500 hover:text-black shrink-0">
-                        <div class="absolute inset-0 bg-alien translate-x-[-101%] group-hover/btn:translate-x-0 transition-transform duration-500 ease-out"></div>
-                        <span class="relative z-10">EXPLORE_TRAINING</span>
-                    </a> -->
-                </div>
-                <!-- HUD Corners -->
-                <div class="hud-corner hud-tl opacity-50"></div>
-                <div class="hud-corner hud-tr opacity-50"></div>
-                <div class="hud-corner hud-bl opacity-50"></div>
-                <div class="hud-corner hud-br opacity-50"></div>
-            </div>
-
-            <!-- Job Search & Filter Section -->
-            <form method="get" action="{% url 'career_list' %}" class="mb-12 bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-[0_0_40px_rgba(168,85,247,0.05)]">
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
-                    
-                    <!-- Keyword Search -->
-                    <div class="md:col-span-2">
-                        <label for="q" class="block text-xs font-mono text-gray-500 mb-2 tracking-widest uppercase">Search Keyword</label>
-                        <div class="relative">
-                            <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
-                            <input type="text" id="q" name="q" value="{{ current_q }}" placeholder="e.g. Backend Engineer..." class="w-full bg-white/5 border border-white/10 rounded-lg py-3 pl-12 pr-4 text-white placeholder-gray-600 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/50 transition-all font-mono text-sm">
-                        </div>
+            <!-- Borderless Underline Search & Filter Bar -->
+            <form method="get" action="{% url 'career_list' %}" class="mb-16">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+                    <div class="md:col-span-5">
+                        <label for="q" class="block text-xs text-zinc-500 uppercase tracking-wider mb-1">Search</label>
+                        <input type="text" id="q" name="q" value="{{ current_q }}" placeholder="Role or keyword..."
+                            class="w-full bg-transparent border-0 border-b border-white/20 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-alien transition-colors text-sm">
                     </div>
 
-                    <!-- Job Type Filter -->
-                    <div>
-                        <label for="type" class="block text-xs font-mono text-gray-500 mb-2 tracking-widest uppercase">Job Type</label>
-                        <select id="type" name="type" class="w-full bg-[#0a0a0a] border border-white/10 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/50 transition-all font-mono text-sm appearance-none cursor-pointer">
-                            <option value="">All Types</option>
+                    <div class="md:col-span-3">
+                        <label for="type" class="block text-xs text-zinc-500 uppercase tracking-wider mb-1">Type</label>
+                        <select id="type" name="type"
+                            class="w-full bg-transparent border-0 border-b border-white/20 py-3 text-white focus:outline-none focus:border-alien transition-colors text-sm cursor-pointer">
+                            <option value="" class="bg-zinc-950">All Types</option>
                             {% for type_val, type_label in job_types %}
-                            <option value="{{ type_val }}" {% if current_type == type_val %}selected{% endif %}>{{ type_label }}</option>
+                            <option value="{{ type_val }}" class="bg-zinc-950" {% if current_type == type_val %}selected{% endif %}>{{ type_label }}</option>
                             {% endfor %}
                         </select>
                     </div>
 
-                    <!-- Field Filter -->
-                    <div>
-                        <label for="field" class="block text-xs font-mono text-gray-500 mb-2 tracking-widest uppercase">Specialization</label>
-                        <select id="field" name="field" class="w-full bg-[#0a0a0a] border border-white/10 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/50 transition-all font-mono text-sm appearance-none cursor-pointer">
-                            <option value="">All Fields</option>
+                    <div class="md:col-span-2">
+                        <label for="field" class="block text-xs text-zinc-500 uppercase tracking-wider mb-1">Field</label>
+                        <select id="field" name="field"
+                            class="w-full bg-transparent border-0 border-b border-white/20 py-3 text-white focus:outline-none focus:border-alien transition-colors text-sm cursor-pointer">
+                            <option value="" class="bg-zinc-950">All Fields</option>
                             {% for field in fields %}
-                            <option value="{{ field.id }}" {% if current_field|default_if_none:""|stringformat:"s" == field.id|stringformat:"s" %}selected{% endif %}>{{ field.name }}</option>
+                            <option value="{{ field.id }}" class="bg-zinc-950" {% if current_field|default_if_none:""|stringformat:"s" == field.id|stringformat:"s" %}selected{% endif %}>{{ field.name }}</option>
                             {% endfor %}
                         </select>
                     </div>
 
-                </div>
-                
-                <div class="mt-6 flex justify-end">
-                    <button type="submit" class="px-8 py-3 bg-purple-600/20 text-purple-400 border border-purple-500/50 rounded-lg font-bold tracking-widest text-sm hover:bg-purple-600 hover:text-white transition-all duration-300 flex items-center gap-2 group">
-                        <span>FILTER DATABASE</span>
-                        <i data-lucide="filter" class="w-4 h-4 group-hover:animate-pulse"></i>
-                    </button>
-                    {% if current_q or current_type or current_field %}
-                    <a href="{% url 'career_list' %}" class="ml-4 px-6 py-3 border border-gray-700 text-gray-400 rounded-lg font-mono text-sm hover:border-white hover:text-white transition-all flex items-center justify-center">
-                        CLEAR
+                    <div class="md:col-span-2 flex items-center gap-3">
+                        <button type="submit"
+                            class="w-full py-3 rounded-full bg-alien text-black font-semibold text-xs hover:bg-white transition-colors">
+                            Filter
+                        </button>
+                        {% if current_q or current_type or current_field %}
+                        <a href="{% url 'career_list' %}" class="text-xs text-zinc-400 hover:text-white transition-colors">
+                            Clear
                     </a>
                     {% endif %}
                 </div>

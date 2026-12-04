@@ -1,795 +1,787 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-
 {% block content %}
-<div id="three-container" class="fixed inset-0 z-0 opacity-80 pointer-events-none"></div>
-<header class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-transparent">
-    <!-- 3D Container Removed -->
-    <div
-        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-alien/5 rounded-full blur-[100px] animate-pulse pointer-events-none">
-    </div>
-    <!-- Text Visibility Overlay -->
-    <div class="absolute inset-0 z-0 bg-gradient-to-b from-black/60 via-transparent to-black/80 pointer-events-none">
-    </div>
-    <div class="absolute inset-0 z-0 bg-black/20 pointer-events-none"></div>
+<!-- 3D Moving Earth, Satellites & Space Animation (100% Intact) -->
+<div id="three-container" class="fixed inset-0 z-0 opacity-95 pointer-events-none"></div>
 
-    <div class="relative z-10 text-center
-                w-full
-                w-full
-                lg:w-full
-                w-full
-                mx-auto
-                px-4 lg:px-8
-                pointer-events-none">
+<style>
+    /* Borderless editorial underline inputs */
+    #contact-form input,
+    #contact-form textarea,
+    #contact-form select {
+        background: transparent !important;
+        border: 0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 0 !important;
+        padding: 0.9rem 0 !important;
+        color: #ffffff !important;
+        width: 100%;
+        transition: border-color 0.25s ease;
+    }
+    #contact-form input:focus,
+    #contact-form textarea:focus {
+        outline: none !important;
+        border-bottom-color: #00ff41 !important;
+        box-shadow: none !important;
+    }
+    /* Editorial service row hover */
+    .editorial-row {
+        transition: padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+    }
+    .editorial-row:hover {
+        padding-left: 1.25rem;
+        border-color: rgba(0, 255, 65, 0.45);
+    }
+</style>
 
-        <div class="mb-4 flex justify-center pointer-events-auto">
-            <div
-                class="px-4 py-1 border border-alien/50 rounded-full bg-alien/10 text-alien text-xs font-mono flex items-center gap-2">
-                <span class="w-2 h-2 bg-alien rounded-full animate-ping"></span>
-                {{ hero.status_text|default:"Welcome to AlienHouse Networks" }}
-            </div>
+<!-- ========================= HERO (Cinema Keynote Over Moving Earth) ======================== -->
+<header class="relative min-h-screen flex flex-col justify-between overflow-hidden pt-32 pb-12 md:pb-16 bg-transparent">
+    <div class="absolute inset-0 z-0 bg-gradient-to-b from-black/50 via-transparent to-[#030303] pointer-events-none"></div>
+
+    <!-- Upper-Center Display Headline -->
+    <div class="max-w-7xl mx-auto w-full px-6 md:px-12 relative z-10 text-center my-auto py-12 pointer-events-none">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-8 pointer-events-auto">
+            <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span>
+            <span class="text-xs font-medium text-zinc-200 tracking-wide">{{ hero.status_text|default:"Welcome to AlienHouse Networks" }}</span>
         </div>
 
-        <h1
-            class="text-4xl md:text-8xl lg:text-9xl font-orbitron font-black text-white mb-8 leading-[0.9] tracking-tighter drop-shadow-[0_4px_4px_rgba(0,0,0,1)] pointer-events-auto">
-            {{ hero.main_heading_line_1|default:"FUTURE" }}<br>
-            <span
-                class="text-transparent bg-clip-text bg-gradient-to-r from-alien via-emerald-400 to-cyan-500 decrypt-effect"
-                data-value="{{ hero.main_heading_gradient_text|default:'ENGINEERED' }}">IMAGINATION</span>
+        <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] font-orbitron font-bold text-white leading-[0.94] tracking-tight drop-shadow-[0_12px_40px_rgba(0,0,0,0.9)] pointer-events-auto">
+            <span class="block font-light text-white/95">{{ hero.main_heading_line_1|default:"FUTURE" }}</span>
+            <span class="block text-alien decrypt-effect mt-1" data-value="{{ hero.main_heading_gradient_text|default:'ENGINEERED' }}">IMAGINATION</span>
         </h1>
 
-        <p
-            class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto font-light mb-10 pointer-events-auto drop-shadow-md">
-            {{ hero.sub_text|default:"Advanced AI & Software Consultancy" }}
+        <p class="word-reveal text-base sm:text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto mt-8 leading-relaxed pointer-events-auto" data-word-reveal>
+            {{ hero.sub_text|default:"Advanced AI & Software Consultancy building scalable digital systems." }}
         </p>
 
-        <div class="flex justify-center pointer-events-auto">
-            <a href="{{ hero.btn_primary_url|default:'#' }}"
-                class="px-12 py-4 border border-alien bg-alien/10 text-alien hover:bg-alien hover:text-black font-orbitron font-bold tracking-widest transition-all duration-300 transform hover:scale-105 inline-block text-center"
-                style="clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);">
-                {{ hero.btn_primary_text|default:"INITIATE PROTOCOL" }}
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-10 pointer-events-auto">
+            <a href="{{ hero.btn_primary_url|default:'#services' }}"
+                class="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-alien text-black font-semibold text-sm hover:bg-white transition-colors">
+                <span>{{ hero.btn_primary_text|default:"Explore Work" }}</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </a>
+            <a href="{% url 'game_world' %}"
+                class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full border border-white/20 bg-black/35 backdrop-blur-md text-white hover:border-alien hover:text-alien font-medium text-sm transition-colors">
+                <i data-lucide="orbit" class="w-4 h-4 text-alien"></i>
+                <span>Enter 3D World</span>
             </a>
         </div>
     </div>
+
 </header>
-<!-- ========================= ABOUT US ======================== -->
-<section class="relative py-20 md:py-40 bg-black/80 overflow-hidden">
 
-    <!-- Futuristic background grid -->
-    <div class="absolute inset-0 opacity-[0.05] pointer-events-none" style="background-image: linear-gradient(#00ff41 1px, transparent 1px),
-                          linear-gradient(90deg, #00ff41 1px, transparent 1px);
-                    background-size: 80px 80px;"></div>
+{% if ticker_items %}
+<!-- ========================= TICKER STRIP ======================== -->
+<section class="relative z-10 py-5 bg-[#050505]/95 backdrop-blur-md border-y border-white/10 overflow-hidden">
+    <div class="flex whitespace-nowrap animate-marquee gap-12 items-center text-xs font-medium uppercase tracking-[0.25em] text-zinc-400">
+        {% for item in ticker_items %}
+        <span class="inline-flex items-center gap-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-alien/70"></span>
+            {{ item.name }}
+        </span>
+        {% endfor %}
+        {% for item in ticker_items %}
+        <span class="inline-flex items-center gap-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-alien/70"></span>
+            {{ item.name }}
+        </span>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
 
-    <!-- Floating Glow Orbs -->
-    <div class="absolute w-72 h-72 rounded-full bg-emerald-500/20 blur-[120px] top-20 left-20 animate-pulse"></div>
-    <div class="absolute w-96 h-96 rounded-full bg-cyan-500/10 blur-[140px] bottom-10 right-32 animate-pulse"></div>
-
-    <div class="w-full mx-auto px-6 relative z-10">
-
-        <!-- Main Title -->
-        <div class="text-center mb-24">
-            <span class="px-3 py-1 border border-alien/40 text-alien text-xs font-mono tracking-[0.25em]">
-                // COMPANY MISSION BRIEF
-            </span>
-            <h2 class="text-3xl md:text-6xl font-orbitron font-bold text-white mt-4">
-                Lets Get an Intro
-            </h2>
+<!-- ========================= ABOUT (Interactive Scroll-Scrubbed Manifesto & Pillars) ======================== -->
+<section id="about-interactive" class="relative py-28 md:py-40 bg-gradient-to-b from-[#030303]/85 via-[#030303]/60 to-[#030303]/85">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+            <div class="lg:col-span-4">
+                <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Who We Are</span>
+                <div class="h-[2px] w-16 bg-white/10 overflow-hidden">
+                    <div id="about-scroll-bar" class="h-full bg-alien origin-left scale-x-0 transition-transform duration-150"></div>
+                </div>
+            </div>
+            <div class="lg:col-span-8">
+                <h2 id="scrub-manifesto" class="text-3xl sm:text-5xl md:text-6xl font-light text-white leading-[1.12] tracking-tight">
+                    We design and engineer resilient software, AI, and cloud platforms for ambitious teams.
+                </h2>
+            </div>
         </div>
 
-        <!-- About Cards Row -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-
+        <div class="border-t border-white/10" id="about-pillars">
             {% for about in about_us %}
-            <div
-                class="relative p-8 bg-gray-900/50 border border-alien/30 backdrop-blur-xl rounded-xl hover:shadow-[0_0_50px_#00ff4180] transition-all duration-500">
+            <div class="about-pillar group relative py-10 md:py-14 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start cursor-pointer transition-all duration-400 {% if forloop.first %}is-active{% endif %}"
+                 onmouseenter="activateAboutPillar(this)" onclick="activateAboutPillar(this)">
+                <!-- Animated active bottom hairline -->
+                <div class="about-pillar-line absolute bottom-0 left-0 h-[1px] bg-alien transition-all duration-500 {% if forloop.first %}w-full{% else %}w-0{% endif %}"></div>
 
-                <!-- HUD Corners -->
-                <div class="hud-corner hud-tl"></div>
-                <div class="hud-corner hud-tr"></div>
-                <div class="hud-corner hud-bl"></div>
-                <div class="hud-corner hud-br"></div>
-
-                <!-- Index / Label -->
-                <div class="text-alien font-mono text-xs mb-2 tracking-[0.2em]"></div>
-
-                <!-- Heading -->
-                <h3 class="text-2xl md:text-3xl font-orbitron text-white mb-4">{{ about.heading }}</h3>
-
-                <!-- Subheading -->
-                <p class="text-gray-300 text-sm md:text-base leading-relaxed">{{ about.subheading }}</p>
-
-                <!-- Optional Image -->
-                {% if about.image %}
-                <div class="mt-4 rounded-lg overflow-hidden">
-                    <img src="{{ about.image.url }}"
-                        class="w-full h-48 object-cover rounded-md shadow-lg hover:shadow-[0_0_50px_#00ff4180] transition duration-500">
+                <div class="lg:col-span-1 text-xs font-mono text-alien pt-1.5">
+                    0{{ forloop.counter }}
                 </div>
-                {% endif %}
+                <div class="lg:col-span-4">
+                    <h3 class="about-pillar-title text-2xl md:text-3xl font-medium transition-all duration-300 tracking-tight {% if forloop.first %}text-alien translate-x-2{% else %}text-white/75 group-hover:text-white{% endif %}">
+                        {{ about.heading }}
+                    </h3>
+                </div>
+                <div class="lg:col-span-7 flex flex-col gap-5">
+                    <p class="about-pillar-desc text-base md:text-lg leading-relaxed transition-colors duration-300 {% if forloop.first %}text-zinc-200{% else %}text-zinc-500{% endif %}">
+                        {{ about.subheading }}
+                    </p>
+                    <div class="about-pillar-extra overflow-hidden transition-all duration-400 {% if forloop.first %}max-h-24 opacity-100{% else %}max-h-0 opacity-0{% endif %}">
+                        <a href="#services" class="inline-flex items-center gap-2 text-xs font-medium text-alien uppercase tracking-[0.2em] hover:text-white transition-colors">
+                            <span>Explore Capabilities</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                    {% if about.image %}
+                    <img src="{{ about.image.url }}" alt="{{ about.heading }}"
+                        class="w-full md:w-64 h-40 object-cover rounded-2xl opacity-85 hover:opacity-100 transition-opacity">
+                    {% endif %}
+                </div>
             </div>
             {% endfor %}
-
         </div>
     </div>
 </section>
 
+<script>
+    // Interactive Pillar Focus Switcher
+    function activateAboutPillar(activeEl) {
+        document.querySelectorAll('.about-pillar').forEach(el => {
+            const isAct = el === activeEl;
+            const line = el.querySelector('.about-pillar-line');
+            const title = el.querySelector('.about-pillar-title');
+            const desc = el.querySelector('.about-pillar-desc');
+            const extra = el.querySelector('.about-pillar-extra');
+            if (line) { line.classList.toggle('w-full', isAct); line.classList.toggle('w-0', !isAct); }
+            if (title) {
+                title.classList.toggle('text-alien', isAct);
+                title.classList.toggle('translate-x-2', isAct);
+                title.classList.toggle('text-white/75', !isAct);
+            }
+            if (desc) {
+                desc.classList.toggle('text-zinc-200', isAct);
+                desc.classList.toggle('text-zinc-500', !isAct);
+            }
+            if (extra) {
+                extra.classList.toggle('max-h-24', isAct);
+                extra.classList.toggle('opacity-100', isAct);
+                extra.classList.toggle('max-h-0', !isAct);
+                extra.classList.toggle('opacity-0', !isAct);
+            }
+        });
+    }
 
-<section id="services" class="py-12 md:py-24 bg-alien-dark/90 relative border-b border-alien/20">
-    <div class="absolute inset-0 grid grid-cols-6 gap-4 opacity-5 pointer-events-none">
-        <div class="border-r border-alien h-full"></div>
-        <div class="border-r border-alien h-full"></div>
-        <div class="border-r border-alien h-full"></div>
-        <div class="border-r border-alien h-full"></div>
-        <div class="border-r border-alien h-full"></div>
-    </div>
+    // Scroll-Scrubbed Word-by-Word Manifesto Illumination
+    (function() {
+        const heading = document.getElementById('scrub-manifesto');
+        const bar = document.getElementById('about-scroll-bar');
+        const sec = document.getElementById('about-interactive');
+        if (!heading || !sec) return;
 
-    <div class="w-full mx-auto px-6 relative z-10">
-        <div class="text-center mb-20">
-            <div
-                class="inline-block px-3 py-1 border border-alien/30 rounded text-alien text-xs font-mono mb-4 tracking-[0.2em]">
-                CAPABILITY MATRIX_</div>
-            <h2 class="text-3xl md:text-6xl font-orbitron font-bold text-white mb-4">
-                OPERATIONAL <span class="text-alien">MODULES</span>
-            </h2>
+        const words = (heading.textContent || '').trim().split(/\s+/);
+        heading.textContent = '';
+        const spans = words.map((w, i) => {
+            const s = document.createElement('span');
+            s.textContent = w + (i < words.length - 1 ? ' ' : '');
+            s.style.opacity = '0.22';
+            s.style.transition = 'opacity 0.25s ease';
+            heading.appendChild(s);
+            return s;
+        });
+
+        let raf = null;
+        function updateScrub() {
+            raf = null;
+            const rect = heading.getBoundingClientRect();
+            const vh = window.innerHeight;
+            const p = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.55)));
+            if (bar) bar.style.transform = `scaleX(${p.toFixed(3)})`;
+            const litCount = Math.floor(p * spans.length);
+            spans.forEach((s, i) => {
+                s.style.opacity = i <= litCount ? '1' : '0.22';
+            });
+        }
+        window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(updateScrub); }, { passive: true });
+        updateScrub();
+    })();
+</script>
+
+<!-- ========================= SERVICES (Full-Width Interactive Index List, No Cards) ======================== -->
+<section id="services" class="relative py-28 md:py-40 bg-[#030303]/75">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div>
+                <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Capabilities</span>
+                <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                    Selected Services
+                </h2>
+            </div>
+            <p class="text-zinc-400 text-sm max-w-xs leading-relaxed">
+                Click any discipline to explore architecture, deliverables, and timelines.
+            </p>
         </div>
 
-        <!-- <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {% for service in services %}
-                <a href="{% url 'service_detail' service.slug %}" class="group relative p-1 bg-gray-900/40 border border-gray-800 hover:border-alien transition-all duration-500 overflow-hidden">
-                    <div class="absolute top-0 left-0 w-full h-[2px] bg-alien shadow-[0_0_20px_#00ff41] transform -translate-y-full group-hover:translate-y-[400px] transition-transform duration-1000 ease-linear opacity-50"></div>
-                    <div class="bg-black/80 p-8 h-full relative backdrop-blur-sm">
-                        <div class="flex justify-between items-start mb-6">
-                            <div class="p-3 bg-alien/10 border border-alien/30 rounded-sm">
-                                <i data-lucide="{{ service.icon_name|default:'cpu' }}" class="text-alien w-8 h-8"></i>
-                            </div>
-                           
-                        </div>
-                        <h3 class="text-2xl font-orbitron text-white mb-2 group-hover:text-alien transition-colors">{{ service.name}}</h3>
-                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">{{ service.short_description }}</p>
-                    </div>
-                </a>
-                {% empty %}
-                <div class="text-white">No services deployed yet.</div>
-                {% endfor %}
-            </div> -->
-        <style>
-            /* Thin professional text border */
-            .text-stroke {
-                -webkit-text-stroke: 0.4px rgba(255, 255, 255, 0.35);
-                text-shadow:
-                    0 0 6px rgba(0, 0, 0, 0.6);
-            }
-        </style>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="border-t border-white/15" id="services-list">
             {% for service in services %}
             <a href="{% url 'service_detail' service.slug %}"
-                class="group relative p-1 bg-gray-900/40 border border-gray-800 hover:border-alien transition-all duration-500 overflow-hidden">
+                class="service-row group relative block py-8 md:py-11 border-b border-white/10 transition-all duration-500"
+                onmouseenter="activateServiceRow(this)">
+                <!-- Active bottom hairline -->
+                <div class="service-row-line absolute bottom-0 left-0 h-[1px] bg-alien transition-all duration-500 w-0"></div>
 
-                <!-- Animated alien scan line -->
-                <div class="absolute top-0 left-0 w-full h-[2px] bg-alien shadow-[0_0_20px_#00ff41]
-                                    transform -translate-y-full group-hover:translate-y-[400px]
-                                    transition-transform duration-1000 ease-linear opacity-50"></div>
-
-                <!-- Card body -->
-                <div class="relative h-full bg-black overflow-hidden">
-
-                    <!-- Media Layer (FULL VISIBILITY) -->
-                    {% if service.service_video %}
-                    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover
-                                       opacity-100 group-hover:opacity-100
-                                       transition-opacity duration-500">
-                        <source src="{{ service.service_video.url }}" type="video/mp4">
-                    </video>
-                    {% elif service.service_image %}
-                    <img src="{{ service.service_image.url }}" alt="{{ service.name }}" class="absolute inset-0 w-full h-full object-cover
-                                        opacity-85 group-hover:opacity-100
-                                        transition-opacity duration-500">
-                    {% endif %}
-
-                    <!-- Light contrast gradient (NOT blocking video) -->
-                    <div class="absolute inset-0
-                                bg-gradient-to-t
-                                from-black/60 via-black/30 to-black/10">
-                    </div>
-
-                    <!-- Content -->
-                    <div class="relative z-10 p-8
-                                        bg-black/35 backdrop-blur-sm
-                                        border border-white/15">
-
-                        <div class="flex justify-between items-start mb-6">
-                            <div class="p-3 bg-alien/20 border border-alien/50 rounded-sm">
-                                <i data-lucide="{{ service.icon|default:'cpu' }}" class="text-alien w-8 h-8"></i>
-                            </div>
-                        </div>
-
-                        <!-- Title -->
-                        <h3 class="text-2xl font-orbitron text-white mb-3
-                                           text-stroke
-                                           group-hover:text-alien transition-colors duration-300">
+                <div class="flex items-center justify-between gap-6">
+                    <div class="flex items-baseline gap-6 md:gap-10">
+                        <span class="service-row-num text-xs font-mono text-zinc-500 transition-colors duration-300">
+                            0{{ forloop.counter }}
+                        </span>
+                        <h3 class="service-row-title text-2xl sm:text-4xl md:text-5xl font-light text-white/80 transition-all duration-300 tracking-tight">
                             {{ service.name }}
                         </h3>
-
-                        <!-- Description -->
-                        <p class="text-gray-200 text-sm leading-relaxed max-w-[95%]
-                                          text-stroke">
-                            {{ service.short_description }}
-                        </p>
-
                     </div>
+
+                    <span class="service-row-arrow w-11 h-11 rounded-full border border-white/15 text-white flex items-center justify-center shrink-0 transition-all duration-300">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </span>
                 </div>
 
+                <!-- Scroll & Hover Revealed Description + Sub-services -->
+                <div class="service-row-body overflow-hidden max-h-0 opacity-0 transition-all duration-500 pl-10 md:pl-16">
+                    <p class="text-sm md:text-base text-zinc-300 max-w-2xl leading-relaxed pt-4">
+                        {{ service.short_description|default:service.description|striptags|truncatewords:24 }}
+                    </p>
+                    {% if service.sub_services.all %}
+                    <div class="flex flex-wrap gap-2 pt-4">
+                        {% for sub in service.sub_services.all|slice:":4" %}
+                        <span class="text-[11px] font-mono text-alien/90 border border-alien/25 bg-alien/5 px-2.5 py-1 rounded-full">
+                            {{ sub.name }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
             </a>
             {% empty %}
-            <div class="text-white">No services deployed yet.</div>
+            <p class="py-12 text-zinc-500 text-sm">No services available yet.</p>
             {% endfor %}
         </div>
 
-
-        <!-- ========================= INDUSTRY TRAINING SECTION ======================== -->
-        <section id="training" class="py-12 md:py-24 bg-black/90 relative border-b border-alien/20">
-            <div class="w-full mx-auto px-6 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <div>
-                        <span class="inline-block px-3 py-1 border border-alien/30 rounded text-alien text-xs font-mono mb-4 tracking-[0.2em]">
-                            {{ training_section.badge_text|default:"// SKILL_UPGRADE_PROTOCOL" }}
-                        </span>
-                        <h2 class="text-3xl md:text-6xl font-orbitron font-bold text-white mb-6">
-                            {{ training_section.heading_main|default:"INDUSTRY" }} <span class="text-alien">{{ training_section.heading_highlight|default:"TRAINING" }}</span>
-                        </h2>
-                        <p class="text-gray-400 text-lg mb-10 leading-relaxed max-w-xl">
-                            {{ training_section.description|default:"Bridge the gap between academia and the post-human enterprise. Our intensive training programs are designed to transform students into industry-ready sentient assets." }}
-                        </p>
-
-                        <div class="space-y-6 mb-12">
-                            <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded bg-alien/10 flex items-center justify-center border border-alien/20">
-                                    <i data-lucide="{{ training_section.feature_1_icon|default:'layout-dashboard' }}" class="text-alien"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-white font-bold font-orbitron text-sm">{{ training_section.feature_1_title|default:"REAL_WORLD_PROJECTS" }}</h4>
-                                    <p class="text-gray-500 text-xs font-mono lowercase">{{ training_section.feature_1_desc|default:"Hands-on experience with production systems." }}</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded bg-alien/10 flex items-center justify-center border border-alien/20">
-                                    <i data-lucide="{{ training_section.feature_2_icon|default:'shield-check' }}" class="text-alien"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-white font-bold font-orbitron text-sm">{{ training_section.feature_2_title|default:"CERTIFIED_SPECIALIZATION" }}</h4>
-                                    <p class="text-gray-500 text-xs font-mono lowercase">{{ training_section.feature_2_desc|default:"Industry-recognized validation of your expertise." }}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <a href="{% url 'training_list' %}" class="group/btn relative inline-block px-12 py-5 font-orbitron font-black text-sm tracking-[0.3em] uppercase overflow-hidden border-2 border-alien transition-all duration-500 hover:text-black">
-                            <div class="absolute inset-0 bg-alien translate-x-[-101%] group-hover/btn:translate-x-0 transition-transform duration-500 ease-out"></div>
-                            <span class="relative z-10">{{ training_section.cta_text|default:"EXPLORE_TRAINING_PROGRAMS" }}</span>
-                        </a>
-                    </div>
-
-                    <div class="relative group">
-                        <div
-                            class="absolute -inset-4 bg-alien/10 blur-2xl group-hover:bg-alien/20 transition-all duration-700">
-                        </div>
-                        <div
-                            class="relative border border-alien/30 bg-black/80 p-2 overflow-hidden aspect-video flex items-center justify-center">
-                            <div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
-
-                            {% if training_section.video %}
-                            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover">
-                                <source src="{{ training_section.video.url }}" type="video/mp4">
-                            </video>
-                            {% elif training_section.image %}
-                            <img src="{{ training_section.image.url }}"
-                                class="absolute inset-0 w-full h-full object-cover">
-                            {% endif %}
-
-                            <div class="relative z-10 text-center">
-                                <i data-lucide="{{ training_section.status_icon|default:'zap' }}"
-                                    class="w-20 h-20 text-alien animate-pulse opacity-50 mx-auto mb-4"></i>
-                                <p class="font-mono text-alien tracking-widest text-[10px] animate-pulse">
-                                    {{ training_section.status_text|default:"SYSTEM_ONLINE // WAITING_FOR_UPLINK" }}
-                                </p>
-                            </div>
-                            <!-- HUD Decor -->
-                            <div class="hud-corner hud-tl"></div>
-                            <div class="hud-corner hud-tr"></div>
-                            <div class="hud-corner hud-bl"></div>
-                            <div class="hud-corner hud-br"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ========================= CLIENT LOGOS (TICKER) ======================== -->
-        <section class="py-10 bg-black/80 overflow-hidden relative">
-            <div class="w-full">
-                <div class="flex whitespace-nowrap animate-marquee gap-16">
-                    {% for c in client_logos %}
-                    {% if c.logo %}
-                    <img src="{{ c.logo.url }}"
-                        class="h-20 inline-block opacity-70 hover:opacity-100 transition duration-300">
-                    {% endif %}
-                    {% endfor %}
-
-                    <!-- Duplicate logos for seamless looping -->
-                    {% for c in client_logos %}
-                    {% if c.logo %}
-                    <img src="{{ c.logo.url }}"
-                        class="h-20 inline-block opacity-70 hover:opacity-100 transition duration-300">
-                    {% endif %}
-                    {% endfor %}
-                </div>
-            </div>
-        </section>
-
-
-        <style>
-            @keyframes marquee {
-                0% {
-                    transform: translateX(0);
-                }
-
-                100% {
-                    transform: translateX(-50%);
-                }
-
-                /* scroll half width since content is duplicated */
-            }
-
-            .animate-marquee {
-                display: inline-flex;
-                animation: marquee 20s linear infinite;
-            }
-        </style>
-
-
-        <section id="personnel" class="py-12 md:py-24 bg-black/80 border-y border-alien/20 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-alien/10 blur-[80px]"></div>
-            <div class="w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="mb-16 border-l-4 border-alien pl-6">
-                    <h2 class="text-3xl md:text-6xl font-orbitron font-bold text-white mb-2">SENTIENT <span
-                            class="text-alien">ASSETS</span></h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {% for member in team %}
-                    <div
-                        class="group relative bg-gray-900/50 border border-gray-800 hover:border-alien transition-all duration-500 overflow-hidden hover:-translate-y-2">
-                        <div class="hud-corner hud-tl"></div>
-                        <div class="hud-corner hud-tr"></div>
-                        <div class="hud-corner hud-bl"></div>
-                        <div class="hud-corner hud-br"></div>
-
-                        <div class="h-72 bg-cover bg-center grayscale group-hover:grayscale-0 transition-all duration-700"
-                            {% if member.image %}
-                            style="background-image: url('{{ member.image.url }}'); background-color: #111;">
-                            {% endif %}
-                        </div>
-                        <div class="p-6 relative z-10 -mt-16 bg-gradient-to-t from-black via-black to-transparent">
-                            <div
-                                class="inline-block px-2 py-0.5 bg-alien text-black text-[10px] font-bold font-orbitron mb-2">
-                                {{ member.role }}</div>
-                            <h3 class="text-2xl font-orbitron text-white transition-colors">{{ member.name }}</h3>
-                            <p class="text-xs text-gray-400 font-mono mb-4">{{ member.job_title }}</p>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================= ALIENHOUSE LABS (HYPERLABS PROJECT SHOWCASE) ======================== -->
-        <section id="rnd" class="py-20 md:py-36 bg-black relative overflow-hidden border-t border-purple-500/20">
-            <!-- Cyberpunk Matrix & Glow Background -->
-            <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(168,85,247,0.15),rgba(255,255,255,0))] pointer-events-none"></div>
-            <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: linear-gradient(#a855f7 1px, transparent 1px), linear-gradient(90deg, #a855f7 1px, transparent 1px); background-size: 60px 60px;"></div>
-            <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-purple-600/10 blur-[180px] rounded-full pointer-events-none"></div>
-
-            <div class="w-full mx-auto px-6 relative z-10 max-w-7xl">
-
-                <!-- Header Identity -->
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-                    <div>
-                        <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full border border-purple-500/40 bg-purple-950/40 text-purple-300 font-mono text-xs tracking-[0.3em] backdrop-blur-md mb-4 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
-                            <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
-                            // R&D_QUANTUM_PROJECTS
-                        </div>
-                        <h2 class="text-4xl md:text-7xl font-orbitron font-bold text-white tracking-tight">
-                            HYPER<span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-500">LABS</span>
-                        </h2>
-                    </div>
-                    <p class="text-purple-300/70 font-mono text-xs max-w-xs md:text-right">
-                        Declassified internal projects & next-gen AI experiments. Select a module to launch.
-                    </p>
-                </div>
-
-                {% if experiments %}
-                <!-- Interactive Grid & Tab Showcase Layout -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-
-                    <!-- Left: Interactive Project Navigation Tabs (List) -->
-                    <div class="lg:col-span-4 flex flex-col gap-3">
-                        {% for exp in experiments %}
-                        <button onclick="switchHyperlabTab({{ forloop.counter0 }})" id="hyperlab-tab-{{ forloop.counter0 }}"
-                                class="hyperlab-tab-btn text-left p-5 rounded-2xl border transition-all duration-300 flex items-center justify-between group backdrop-blur-xl relative overflow-hidden {% if forloop.first %}bg-purple-950/60 border-purple-400/80 shadow-[0_0_30px_rgba(168,85,247,0.3)] text-white{% else %}bg-gray-950/40 border-purple-500/20 hover:border-purple-400/50 text-gray-400 hover:bg-gray-900/60{% endif %}">
-                            <div class="flex items-center gap-4 relative z-10">
-                                <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
-                                    <i data-lucide="{{ exp.icon_name|default:'flask-conical' }}" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <div class="text-[10px] font-mono text-purple-400/70 uppercase tracking-widest mb-0.5">PRJ_{{ forloop.counter|stringformat:"02d" }}</div>
-                                    <h4 class="font-orbitron font-bold text-sm text-white group-hover:text-purple-200 transition-colors">{{ exp.title }}</h4>
-                                </div>
-                            </div>
-                            <div class="relative z-10 flex items-center gap-2">
-                                <span class="text-[10px] font-mono text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
-                                    {{ exp.progress_percent }}%
-                                </span>
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-purple-400 transform group-hover:translate-x-1 transition-transform"></i>
-                            </div>
-                        </button>
-                        {% endfor %}
-                    </div>
-
-                    <!-- Right: Expanded Project Spotlight Screen -->
-                    <div class="lg:col-span-8 relative">
-                        {% for exp in experiments %}
-                        <div id="hyperlab-content-{{ forloop.counter0 }}" 
-                             class="hyperlab-content-card transition-all duration-500 border border-purple-500/30 bg-gray-950/90 rounded-3xl p-8 md:p-12 backdrop-blur-2xl relative overflow-hidden shadow-[0_0_60px_rgba(168,85,247,0.15)] flex-col justify-between h-full min-h-[460px] {% if forloop.first %}flex{% else %}hidden{% endif %}">
-                            
-                            <!-- HUD Corner Lines -->
-                            <div class="hud-corner hud-tl"></div>
-                            <div class="hud-corner hud-tr"></div>
-                            <div class="hud-corner hud-bl"></div>
-                            <div class="hud-corner hud-br"></div>
-
-                            <!-- Holographic Icon Background Watermark -->
-                            <i data-lucide="{{ exp.icon_name|default:'flask-conical' }}"
-                               class="absolute -bottom-16 -right-16 w-96 h-96 text-purple-500/5 rotate-12 pointer-events-none"></i>
-
-                            <div>
-                                <!-- Card Header -->
-                                <div class="flex items-center justify-between gap-4 mb-8 border-b border-purple-500/20 pb-6">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
-                                        <span class="font-mono text-xs text-purple-300 tracking-widest">MODULE_ID // HYPERLABS_0{{ forloop.counter }}</span>
-                                    </div>
-                                    
-                                    {% if exp.website_url %}
-                                    <a href="{{ exp.website_url }}" target="_blank" rel="noopener noreferrer" 
-                                       class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-orbitron text-xs font-bold transition-all duration-300 hover:shadow-[0_0_25px_rgba(217,70,239,0.6)] hover:scale-105">
-                                        <span>LAUNCH PROJECT</span>
-                                        <i data-lucide="external-link" class="w-4 h-4"></i>
-                                    </a>
-                                    {% endif %}
-                                </div>
-
-                                <!-- Project Title & Description -->
-                                <h3 class="text-3xl md:text-5xl font-orbitron font-bold text-white mb-6 leading-tight">
-                                    {{ exp.title }}
-                                </h3>
-                                <p class="text-gray-300 text-base leading-relaxed max-w-2xl font-light mb-10">
-                                    {{ exp.description }}
-                                </p>
-                            </div>
-
-                            <!-- Bottom Metrics & Action Row -->
-                            <div class="space-y-6 pt-6 border-t border-purple-500/20">
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div>
-                                        <div class="text-[10px] font-mono text-purple-300/70 mb-2 flex justify-between uppercase">
-                                            <span>COMPUTE & STABILITY</span>
-                                            <span class="text-emerald-400">99.8% OPTIMAL</span>
-                                        </div>
-                                        <div class="h-2 w-full bg-gray-900 rounded-full overflow-hidden border border-purple-500/30 p-0.5">
-                                            <div class="h-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-pink-500 rounded-full w-[88%] animate-pulse"></div>
-                                        </div>
-                                    </div>
-                                    
-                                    <div>
-                                        <div class="text-[10px] font-mono text-purple-300/70 mb-2 uppercase">DEPLOYMENT STATUS</div>
-                                        <div class="flex items-center gap-3">
-                                            <span class="text-white font-mono font-bold text-xl">{{ exp.progress_percent }}%</span>
-                                            <span class="text-xs font-mono text-emerald-400 bg-emerald-950/80 px-3 py-1 rounded-md border border-emerald-500/40 inline-flex items-center gap-1.5">
-                                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> SYSTEM ACTIVE
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {% if exp.website_url %}
-                                <div class="pt-2">
-                                    <a href="{{ exp.website_url }}" target="_blank" rel="noopener noreferrer" 
-                                       class="inline-flex items-center gap-2 text-sm font-orbitron font-bold text-purple-400 hover:text-white transition-colors duration-300 group/link">
-                                        <span>EXPLORE PROJECT DEMO & DOCUMENTATION</span>
-                                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
-                                    </a>
-                                </div>
-                                {% else %}
-                                <div class="text-xs font-mono text-gray-500 tracking-wider">
-                                    // DEEPLINK REDIRECTION UNAVAILABLE FOR THIS INTERNAL MODULE
-                                </div>
-                                {% endif %}
-                            </div>
-
-                        </div>
-                        {% endfor %}
-                    </div>
-
-                </div>
-                {% else %}
-                <div class="w-full py-16 text-center border border-dashed border-purple-500/20 rounded-2xl text-purple-400/60 font-mono">
-                    // NO HYPERLABS EXPERIMENTS CURRENTLY ACTIVE
-                </div>
-                {% endif %}
-
-            </div>
-        </section>
-
         <script>
-            function switchHyperlabTab(index) {
-                const tabs = document.querySelectorAll('.hyperlab-tab-btn');
-                const contents = document.querySelectorAll('.hyperlab-content-card');
-
-                tabs.forEach((tab, i) => {
-                    if (i === index) {
-                        tab.classList.remove('bg-gray-950/40', 'border-purple-500/20', 'text-gray-400');
-                        tab.classList.add('bg-purple-950/60', 'border-purple-400/80', 'shadow-[0_0_30px_rgba(168,85,247,0.3)]', 'text-white');
-                    } else {
-                        tab.classList.remove('bg-purple-950/60', 'border-purple-400/80', 'shadow-[0_0_30px_rgba(168,85,247,0.3)]', 'text-white');
-                        tab.classList.add('bg-gray-950/40', 'border-purple-500/20', 'text-gray-400');
+            function activateServiceRow(activeRow) {
+                document.querySelectorAll('.service-row').forEach(row => {
+                    const isAct = row === activeRow;
+                    const line = row.querySelector('.service-row-line');
+                    const num = row.querySelector('.service-row-num');
+                    const title = row.querySelector('.service-row-title');
+                    const arrow = row.querySelector('.service-row-arrow');
+                    const body = row.querySelector('.service-row-body');
+                    if (line) { line.classList.toggle('w-full', isAct); line.classList.toggle('w-0', !isAct); }
+                    if (num) { num.classList.toggle('text-alien', isAct); num.classList.toggle('text-zinc-500', !isAct); }
+                    if (title) {
+                        title.classList.toggle('text-alien', isAct);
+                        title.classList.toggle('translate-x-2', isAct);
+                        title.classList.toggle('text-white/80', !isAct);
                     }
-                });
-
-                contents.forEach((content, i) => {
-                    if (i === index) {
-                        content.classList.remove('hidden');
-                        content.classList.add('flex');
-                    } else {
-                        content.classList.remove('flex');
-                        content.classList.add('hidden');
+                    if (arrow) {
+                        arrow.classList.toggle('bg-alien', isAct);
+                        arrow.classList.toggle('text-black', isAct);
+                        arrow.classList.toggle('border-alien', isAct);
+                        arrow.classList.toggle('scale-110', isAct);
+                    }
+                    if (body) {
+                        body.classList.toggle('max-h-48', isAct);
+                        body.classList.toggle('opacity-100', isAct);
+                        body.classList.toggle('max-h-0', !isAct);
+                        body.classList.toggle('opacity-0', !isAct);
                     }
                 });
             }
-        </script>
 
-        <!-- ========================= CONTACT SECTION ======================== -->
-        <section id="contact" class="py-16 md:py-32 bg-black/80 relative border-t border-white/10">
-            <div class="w-full mx-auto px-6 max-w-7xl relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-                    <!-- Contact Info -->
-                    <div>
-                        <span class="text-alien text-xs font-mono tracking-[0.2em] uppercase mb-4 block">/// Initialize
-                            Handshake</span>
-                        <h2 class="text-3xl md:text-6xl font-orbitron font-bold text-white mb-8">
-                            ESTABLISH <span class="text-alien">CONNECTION</span>
-                        </h2>
-                        <p class="text-gray-400 text-lg mb-12 max-w-md">
-                            Ready to upgrade your digital infrastructure? Send a secure transmission to our team.
-                        </p>
-
-                        <div class="space-y-8">
-                            <div class="flex items-center gap-6 group">
-                                <div
-                                    class="w-14 h-14 bg-alien/5 border border-alien/20 rounded-full flex items-center justify-center group-hover:bg-alien/20 group-hover:border-alien transition-all duration-300">
-                                    <i data-lucide="map-pin" class="text-alien w-6 h-6"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-white font-bold font-orbitron mb-1">HQ COORDINATES</h4>
-                                    <p class="text-gray-400 text-sm">{{ config.address }}</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-6 group">
-                                <div
-                                    class="w-14 h-14 bg-alien/5 border border-alien/20 rounded-full flex items-center justify-center group-hover:bg-alien/20 group-hover:border-alien transition-all duration-300">
-                                    <i data-lucide="mail" class="text-alien w-6 h-6"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-white font-bold font-orbitron mb-1">SIGNAL FREQUENCY</h4>
-                                    <p class="text-gray-400 text-sm">{{ config.email }}</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-6 group">
-                                <div
-                                    class="w-14 h-14 bg-alien/5 border border-alien/20 rounded-full flex items-center justify-center group-hover:bg-alien/20 group-hover:border-alien transition-all duration-300">
-                                    <i data-lucide="phone" class="text-alien w-6 h-6"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-white font-bold font-orbitron mb-1">VOICE CHANNEL</h4>
-                                    <p class="text-gray-400 text-sm">{{ config.phone }}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Contact Form -->
-                    <div class="relative">
-                        <div class="absolute inset-0 bg-alien/5 blur-3xl rounded-full opacity-20 pointer-events-none">
-                        </div>
-
-                        <div
-                            class="bg-gray-900/40 backdrop-blur-xl border border-white/10 p-8 md:p-10 rounded-2xl relative overflow-hidden">
-
-                            <!-- Success Overlay (Hidden by default) -->
-                            <div id="success-overlay"
-                                class="absolute inset-0 bg-black/95 z-50 flex flex-col items-center justify-center text-center p-8 transition-opacity duration-500 opacity-0 pointer-events-none">
-                                <div
-                                    class="w-20 h-20 bg-alien/10 rounded-full flex items-center justify-center mb-6 border border-alien animate-pulse">
-                                    <i data-lucide="check" class="w-10 h-10 text-alien"></i>
-                                </div>
-                                <h3 class="text-2xl font-orbitron text-white mb-2">TRANSMISSION RECEIVED</h3>
-                                <p class="text-gray-400 text-sm">Our team is decoding your message.<br>Stand by for
-                                    response.</p>
-                                <button onclick="resetForm()"
-                                    class="mt-8 text-alien text-xs font-bold tracking-widest hover:text-white transition-colors">SEND
-                                    ANOTHER</button>
-                            </div>
-
-                            <form id="contact-form" method="post" action="{% url 'contact_submit' %}"
-                                class="space-y-6 relative z-10">
-                                {% csrf_token %}
-                                <div>
-                                    <label
-                                        class="text-xs font-mono text-gray-500 mb-2 block uppercase tracking-widest">Name</label>
-                                    {{ contact_form.name }}
-                                </div>
-                                <div>
-                                    <label
-                                        class="text-xs font-mono text-gray-500 mb-2 block uppercase tracking-widest">Phone</label>
-                                    {{ contact_form.phone }}
-                                </div>
-                                <div>
-                                    <label
-                                        class="text-xs font-mono text-gray-500 mb-2 block uppercase tracking-widest">Email</label>
-                                    {{ contact_form.email }}
-                                </div>
-                                <div>
-                                    <label
-                                        class="text-xs font-mono text-gray-500 mb-2 block uppercase tracking-widest">Company
-                                        (Not Mandatory)</label>
-                                    {{ contact_form.company }}
-                                </div>
-                                <div>
-                                    <label
-                                        class="text-xs font-mono text-gray-500 mb-2 block uppercase tracking-widest">Message</label>
-                                    {{ contact_form.message }}
-                                </div>
-
-                                <button type="submit" id="submit-btn"
-                                    class="w-full bg-alien text-black font-bold font-orbitron py-4 px-8 hover:bg-white transition-all duration-300 tracking-widest flex items-center justify-center gap-2 group">
-                                    <span>SEND MESSAGE</span>
-                                    <i data-lucide="arrow-right"
-                                        class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <script>
-            document.getElementById('contact-form').addEventListener('submit', function (e) {
-                e.preventDefault();
-
-                const form = this;
-                const btn = document.getElementById('submit-btn');
-                const originalText = btn.innerHTML;
-                const overlay = document.getElementById('success-overlay');
-
-                // Loading State
-                btn.innerHTML = '<span class="animate-pulse">TRANSMITTING...</span>';
-                btn.disabled = true;
-
-                const formData = new FormData(form);
-
-                fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest'
-                    }
-                })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            // Show Success Overlay
-                            overlay.classList.remove('opacity-0', 'pointer-events-none');
-                            form.reset();
-                        } else {
-                            alert('Transmission Failed: ' + JSON.stringify(data.errors));
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        alert('Connection Error. Signal Lost.');
-                    })
-                    .finally(() => {
-                        btn.innerHTML = originalText;
-                        btn.disabled = false;
+            // Auto-activate whichever service row is nearest viewport center while scrolling
+            (function() {
+                const rows = Array.from(document.querySelectorAll('.service-row'));
+                if (!rows.length) return;
+                let raf = null;
+                function syncOnScroll() {
+                    raf = null;
+                    const mid = window.innerHeight * 0.5;
+                    let closest = null, bestDist = Infinity;
+                    rows.forEach(r => {
+                        const rect = r.getBoundingClientRect();
+                        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+                        const dist = Math.abs((rect.top + rect.bottom) / 2 - mid);
+                        if (dist < bestDist) { bestDist = dist; closest = r; }
                     });
-            });
-
-            function resetForm() {
-                const overlay = document.getElementById('success-overlay');
-                overlay.classList.add('opacity-0', 'pointer-events-none');
-            }
+                    if (closest) activateServiceRow(closest);
+                }
+                window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(syncOnScroll); }, { passive: true });
+                syncOnScroll();
+            })();
         </script>
+    </div>
+</section>
 
-        <!-- ========================= MAP SECTION ======================== -->
-        {% if location %}
-        <section class="h-[400px] w-full relative border-t border-alien/20 group overflow-hidden">
-            <!-- Dynamic Map Placeholder -->
-            <a href="{% if location.google_map_link %}{{ location.google_map_link }}{% elif location.latitude and location.longitude %}https://www.google.com/maps/search/?api=1&query={{ location.latitude }},{{ location.longitude }}{% else %}https://www.google.com/maps/search/?api=1&query={{ location.address|urlencode }}{% endif %}"
-                target="_blank" class="block w-full h-full relative">
+<!-- ========================= FEATURED WORK / PROJECTS ======================== -->
+{% if projects %}
+<section id="work" class="relative py-28 md:py-40 bg-[#030303]/80 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
+            <div>
+                <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Selected Work</span>
+                <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                    Featured Projects
+                </h2>
+            </div>
+            <p class="text-zinc-400 text-sm max-w-xs leading-relaxed">
+                Production platforms, AI systems, and digital products shipped for clients.
+            </p>
+        </div>
 
-                <!-- Interactive Google Map Background (No API Key Required) -->
-                {% if location.google_map_link and 'embed' in location.google_map_link %}
-                <iframe src="{{ location.google_map_link }}"
-                    class="absolute inset-0 w-full h-full opacity-40 group-hover:opacity-70 transition-opacity duration-500 border-0 pointer-events-none filter grayscale sepia-[0.3] hue-rotate-90"
-                    allowfullscreen="" loading="lazy"></iframe>
-                {% else %}
-                <iframe
-                    src="https://maps.google.com/maps?q={% if location.latitude and location.longitude %}{{ location.latitude|stringformat:'f' }},{{ location.longitude|stringformat:'f' }}{% else %}{{ location.address|urlencode }}{% endif %}&z=13&ie=UTF8&iwloc=&output=embed"
-                    class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity duration-500 border-0 pointer-events-none filter grayscale-[0.8] invert-[0.9] hue-rotate-180 mix-blend-screen"
-                    allowfullscreen="" loading="lazy"></iframe>
-                {% endif %}
-
-                <div
-                    class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/80 pointer-events-none">
+        <div class="space-y-24">
+            {% for project in projects %}
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+                <div class="lg:col-span-7 {% if forloop.counter|divisibleby:2 %}lg:order-2{% endif %}">
+                    <div class="aspect-[16/10] rounded-3xl overflow-hidden bg-zinc-900">
+                        {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}"
+                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        {% else %}
+                        <div class="w-full h-full bg-gradient-to-br from-alien/15 via-zinc-900 to-black flex items-center justify-center">
+                            <span class="font-orbitron text-2xl text-white/30">{{ project.title }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
                 </div>
-                <div
-                    class="absolute inset-0 bg-alien/5 group-hover:bg-alien/10 transition-colors pointer-events-none mix-blend-overlay">
+
+                <div class="lg:col-span-5 {% if forloop.counter|divisibleby:2 %}lg:order-1{% endif %}">
+                    <span class="text-xs font-mono text-alien/80 block mb-3">0{{ forloop.counter }}</span>
+                    <h3 class="text-3xl md:text-4xl font-light text-white mb-4 tracking-tight">{{ project.title }}</h3>
+                    {% if project.tech_stack %}
+                    <p class="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-5">{{ project.tech_stack }}</p>
+                    {% endif %}
+                    <p class="text-zinc-400 text-base leading-relaxed mb-8">{{ project.description }}</p>
+                    {% if project.website_url %}
+                    <a href="{{ project.website_url }}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-alien transition-colors">
+                        <span>View Project</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ========================= WHY ALIENHOUSE (TACTICAL ADVANTAGES) ======================== -->
+{% if tactics %}
+<section class="relative py-28 md:py-36 bg-[#030303]/75 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="mb-16">
+            <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Why AlienHouse</span>
+            <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                Built for speed, security, and scale.
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pt-10 border-t border-white/10">
+            {% for tactic in tactics %}
+            <div>
+                <i data-lucide="{{ tactic.icon_name|default:'zap' }}" class="w-6 h-6 text-alien mb-5"></i>
+                <h3 class="text-xl font-medium text-white mb-3">{{ tactic.title }}</h3>
+                <p class="text-zinc-400 text-sm md:text-base leading-relaxed">{{ tactic.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ========================= HOW WE WORK (PROCESS) ======================== -->
+<section class="relative py-28 md:py-36 bg-[#030303]/80 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="mb-16">
+            <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Process</span>
+            <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                From idea to production.
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pt-10 border-t border-white/10">
+            <div>
+                <span class="text-xs font-mono text-alien block mb-4">01</span>
+                <h3 class="text-xl font-medium text-white mb-2">Discovery</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">We align on business goals, technical constraints, and user needs before writing code.</p>
+            </div>
+            <div>
+                <span class="text-xs font-mono text-alien block mb-4">02</span>
+                <h3 class="text-xl font-medium text-white mb-2">Architecture</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Clean system design, scalable data models, and security-first infrastructure blueprints.</p>
+            </div>
+            <div>
+                <span class="text-xs font-mono text-alien block mb-4">03</span>
+                <h3 class="text-xl font-medium text-white mb-2">Engineering</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Iterative sprints with weekly demos, automated testing, and production-grade code.</p>
+            </div>
+            <div>
+                <span class="text-xs font-mono text-alien block mb-4">04</span>
+                <h3 class="text-xl font-medium text-white mb-2">Launch &amp; Scale</h3>
+                <p class="text-zinc-400 text-sm leading-relaxed">Zero-downtime deployment, observability, and continuous optimization as you grow.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================= INDUSTRY TRAINING (Open Split Cinema Band) ======================== -->
+<section id="training" class="relative py-28 md:py-40 bg-gradient-to-b from-[#030303]/75 to-[#030303]/85">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center">
+            <div class="lg:col-span-6">
+                <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Academy</span>
+                <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight mb-6" data-word-reveal>
+                    {{ training_section.heading_main|default:"Industry" }} {{ training_section.heading_highlight|default:"Training" }}
+                </h2>
+                <p class="text-zinc-400 text-base md:text-lg leading-relaxed mb-12 max-w-xl">
+                    {{ training_section.description|default:"Bridge the gap between academia and production engineering with mentor-led cohorts." }}
+                </p>
+
+                <div class="scroll-timeline pl-8 space-y-8 mb-12">
+                    <div class="scroll-timeline__track">
+                        <div class="scroll-timeline__fill"></div>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-alien"></span>
+                        <h4 class="text-white font-medium text-lg mb-1">{{ training_section.feature_1_title|default:"Real-World Projects" }}</h4>
+                        <p class="text-zinc-400 text-sm">{{ training_section.feature_1_desc|default:"Hands-on experience with production systems." }}</p>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-alien"></span>
+                        <h4 class="text-white font-medium text-lg mb-1">{{ training_section.feature_2_title|default:"Certified Specialization" }}</h4>
+                        <p class="text-zinc-400 text-sm">{{ training_section.feature_2_desc|default:"Industry-recognized validation of your expertise." }}</p>
+                    </div>
                 </div>
 
-                <!-- Corner HUD -->
-                <div class="hud-corner hud-tl opacity-50 m-4"></div>
-                <div class="hud-corner hud-tr opacity-50 m-4"></div>
-                <div class="hud-corner hud-bl opacity-50 m-4"></div>
-                <div class="hud-corner hud-br opacity-50 m-4"></div>
-            </a>
-        </section>
+                <a href="{% url 'training_list' %}"
+                    class="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-alien text-black font-semibold text-sm hover:bg-white transition-colors">
+                    <span>{{ training_section.cta_text|default:"Explore Programs" }}</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
+
+            <div class="lg:col-span-6">
+                <div class="relative aspect-[16/10] overflow-hidden rounded-3xl">
+                    {% if training_section.video %}
+                    <video autoplay loop muted playsinline class="w-full h-full object-cover">
+                        <source src="{{ training_section.video.url }}" type="video/mp4">
+                    </video>
+                    {% elif training_section.image %}
+                    <img src="{{ training_section.image.url }}" alt="Industry Training" class="w-full h-full object-cover">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-alien/15 via-transparent to-white/5 flex items-center justify-center">
+                        <i data-lucide="graduation-cap" class="w-16 h-16 text-alien/70"></i>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================= CLIENT LOGOS ======================== -->
+{% if client_logos %}
+<section class="py-14 bg-[#030303]/80 border-y border-white/10 overflow-hidden relative">
+    <div class="w-full">
+        <div class="flex whitespace-nowrap animate-marquee gap-20 items-center">
+            {% for c in client_logos %}{% if c.logo %}
+            <img src="{{ c.logo.url }}" alt="Partner" class="h-12 inline-block opacity-45 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-300">
+            {% endif %}{% endfor %}
+            {% for c in client_logos %}{% if c.logo %}
+            <img src="{{ c.logo.url }}" alt="Partner" class="h-12 inline-block opacity-45 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-300">
+            {% endif %}{% endfor %}
+        </div>
+    </div>
+</section>
+<style>
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .animate-marquee { display: inline-flex; animation: marquee 28s linear infinite; }
+    .animate-marquee:hover { animation-play-state: paused; }
+</style>
+{% endif %}
+
+<!-- ========================= TEAM (Borderless Editorial Portraits) ======================== -->
+<section id="personnel" class="relative py-28 md:py-40 bg-[#030303]/75">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="mb-16">
+            <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">People</span>
+            <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                Leadership &amp; Engineering
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            {% for member in team %}
+            <div class="group">
+                <div class="aspect-[3/4] mb-5 overflow-hidden rounded-2xl bg-zinc-900">
+                    {% if member.image %}
+                    <img src="{{ member.image.url }}" alt="{{ member.name }}"
+                        class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                    {% endif %}
+                </div>
+                <p class="text-xs font-medium text-alien uppercase tracking-wider mb-1">{{ member.role }}</p>
+                <h3 class="text-xl font-medium text-white">{{ member.name }}</h3>
+                <p class="text-sm text-zinc-400 mt-0.5">{{ member.job_title }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ========================= Research & Development (Open Split Lab Showcase) ======================== -->
+<section id="rnd" class="relative py-28 md:py-40 bg-[#030303]/85 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="mb-16">
+            <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Research &amp; Development</span>
+            <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                Research & Development
+            </h2>
+        </div>
+
+        {% if experiments %}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div class="lg:col-span-4 divide-y divide-white/10 border-t border-white/10">
+                {% for exp in experiments %}
+                <button onclick="switchHyperlabTab({{ forloop.counter0 }})" id="hyperlab-tab-{{ forloop.counter0 }}"
+                    class="hyperlab-tab-btn w-full text-left py-5 pl-4 border-l-2 transition-all flex items-center justify-between {% if forloop.first %}border-alien text-white{% else %}border-transparent text-zinc-500 hover:text-zinc-200{% endif %}">
+                    <span class="text-base font-medium">{{ exp.title }}</span>
+                    <span class="text-xs font-mono">{{ exp.progress_percent }}%</span>
+                </button>
+                {% endfor %}
+            </div>
+
+            <div class="lg:col-span-8">
+                {% for exp in experiments %}
+                <div id="hyperlab-content-{{ forloop.counter0 }}"
+                    class="hyperlab-content-card {% if forloop.first %}block{% else %}hidden{% endif %}">
+                    <h3 class="text-3xl md:text-5xl font-light text-white mb-6 tracking-tight">{{ exp.title }}</h3>
+                    <p class="text-zinc-400 text-base md:text-lg leading-relaxed max-w-2xl mb-10">{{ exp.description }}</p>
+
+                    <div class="max-w-md mb-10">
+                        <div class="flex justify-between text-xs text-zinc-400 mb-2">
+                            <span>Progress</span>
+                            <span class="text-alien font-mono">{{ exp.progress_percent }}%</span>
+                        </div>
+                        <div class="h-[2px] w-full bg-white/15">
+                            <div class="h-full bg-alien" style="width: {{ exp.progress_percent }}%;"></div>
+                        </div>
+                    </div>
+
+                    {% if exp.website_url %}
+                    <a href="{{ exp.website_url }}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 text-sm font-medium text-alien hover:text-white transition-colors">
+                        <span>Launch Experiment</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <p class="text-zinc-500 text-sm">No active experiments right now.</p>
         {% endif %}
-        {% endblock %}
+    </div>
+</section>
 
-        {% block extra_head %}
-        <style>
-            /* Global Mobile Overrides to prevent overflow */
-            html,
-            body {
-                overflow-x: hidden;
-                width: 100%;
-                max-width: 100%;
+<script>
+    function switchHyperlabTab(index) {
+        const tabs = document.querySelectorAll('.hyperlab-tab-btn');
+        const contents = document.querySelectorAll('.hyperlab-content-card');
+        tabs.forEach((tab, i) => {
+            if (i === index) {
+                tab.classList.remove('border-transparent', 'text-zinc-500');
+                tab.classList.add('border-alien', 'text-white');
+            } else {
+                tab.classList.remove('border-alien', 'text-white');
+                tab.classList.add('border-transparent', 'text-zinc-500');
             }
+        });
+        contents.forEach((content, i) => {
+            content.classList.toggle('hidden', i !== index);
+            content.classList.toggle('block', i === index);
+        });
+    }
+</script>
 
-            /* Tame the blurs on mobile to reduce lag */
-            @media (max-width: 768px) {
+<!-- ========================= TESTIMONIALS (Client Voices) ======================== -->
+{% if testimonials %}
+<section class="relative py-28 md:py-36 bg-[#030303]/80 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="mb-16">
+            <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Testimonials</span>
+            <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                What our clients say
+            </h2>
+        </div>
 
-                .blur-\[120px\],
-                .blur-\[140px\],
-                .blur-\[100px\],
-                .blur-\[80px\] {
-                    filter: blur(40px) !important;
-                    /* Reduce blur radius */
-                    opacity: 0.3 !important;
-                    /* Reduce opacity */
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 pt-10 border-t border-white/10">
+            {% for t in testimonials %}
+            <blockquote class="flex flex-col justify-between">
+                <p class="text-zinc-200 text-lg md:text-xl font-light leading-relaxed mb-8">
+                    “{{ t.content }}”
+                </p>
+                <div>
+                    <div class="text-white font-medium text-sm">{{ t.name }}</div>
+                    {% if t.company %}
+                    <div class="text-zinc-500 text-xs mt-0.5">{{ t.company }}</div>
+                    {% endif %}
+                </div>
+            </blockquote>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ========================= CONTACT (Open Canvas, Underline Inputs, No Box) ======================== -->
+<section id="contact" class="relative py-28 md:py-40 bg-[#030303]/85 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            <div class="lg:col-span-5">
+                <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Contact</span>
+                <h2 class="word-reveal text-4xl md:text-6xl font-light text-white mb-6 tracking-tight" data-word-reveal>
+                    Let's build something together.
+                </h2>
+                <p class="text-zinc-400 text-base leading-relaxed mb-12 max-w-md">
+                    Tell us about your project, timeline, or goals and our team will reply shortly.
+                </p>
+
+                <div class="space-y-6 text-sm">
+                    <div>
+                        <span class="text-xs text-zinc-500 uppercase tracking-wider block mb-1">Email</span>
+                        <a href="mailto:{{ config.email }}" class="text-white hover:text-alien transition-colors text-base">{{ config.email }}</a>
+                    </div>
+                    <div>
+                        <span class="text-xs text-zinc-500 uppercase tracking-wider block mb-1">Phone</span>
+                        <a href="tel:{{ config.phone }}" class="text-white hover:text-alien transition-colors text-base">{{ config.phone }}</a>
+                    </div>
+                    <div>
+                        <span class="text-xs text-zinc-500 uppercase tracking-wider block mb-1">Office</span>
+                        <p class="text-zinc-300 text-base">{{ config.address }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 relative">
+                <div id="success-overlay"
+                    class="absolute inset-0 bg-[#030303]/95 z-50 flex flex-col items-center justify-center text-center p-8 transition-opacity duration-300 opacity-0 pointer-events-none">
+                    <div class="w-14 h-14 rounded-full bg-alien/15 flex items-center justify-center mb-5 border border-alien/40">
+                        <i data-lucide="check" class="w-7 h-7 text-alien"></i>
+                    </div>
+                    <h3 class="text-2xl font-medium text-white mb-2">Message sent</h3>
+                    <p class="text-zinc-400 text-sm">Thanks for reaching out. We'll be in touch soon.</p>
+                    <button onclick="resetForm()"
+                        class="mt-6 text-alien text-sm hover:text-white transition-colors">
+                        Send another message
+                    </button>
+                </div>
+
+                <form id="contact-form" method="post" action="{% url 'contact_submit' %}" class="space-y-8 relative z-10">
+                    {% csrf_token %}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="text-xs text-zinc-500 uppercase tracking-wider block mb-1">Name</label>
+                            {{ contact_form.name }}
+                        </div>
+                        <div>
+                            <label class="text-xs text-zinc-500 uppercase tracking-wider block mb-1">Phone</label>
+                            {{ contact_form.phone }}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="text-xs text-zinc-500 uppercase tracking-wider block mb-1">Email</label>
+                            {{ contact_form.email }}
+                        </div>
+                        <div>
+                            <label class="text-xs text-zinc-500 uppercase tracking-wider block mb-1">Company (Optional)</label>
+                            {{ contact_form.company }}
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-xs text-zinc-500 uppercase tracking-wider block mb-1">Message</label>
+                        {{ contact_form.message }}
+                    </div>
+
+                    <button type="submit" id="submit-btn"
+                        class="inline-flex items-center gap-3 px-9 py-4 rounded-full bg-alien text-black font-semibold text-sm hover:bg-white transition-colors">
+                        <span>Send Message</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const form = this;
+        const btn = document.getElementById('submit-btn');
+        const originalText = btn.innerHTML;
+        const overlay = document.getElementById('success-overlay');
+
+        btn.innerHTML = '<span>Sending...</span>';
+        btn.disabled = true;
+
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    overlay.classList.remove('opacity-0', 'pointer-events-none');
+                    form.reset();
+                } else {
+                    alert('Could not send message: ' + JSON.stringify(data.errors));
                 }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Connection error. Please try again.');
+            })
+            .finally(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+    });
 
-                /* Ensure containers don't overflow */
-                .container,
-                .w-full {
-                    padding-left: 1rem !important;
-                    padding-right: 1rem !important;
-                }
-            }
-        </style>
-        {% endblock %}
+    function resetForm() {
+        document.getElementById('success-overlay').classList.add('opacity-0', 'pointer-events-none');
+    }
+</script>
+
+<!-- ========================= MAP ======================== -->
+{% if location %}
+<section class="h-[340px] w-full relative border-t border-white/10 group overflow-hidden">
+    <a href="{% if location.google_map_link %}{{ location.google_map_link }}{% elif location.latitude and location.longitude %}https://www.google.com/maps/search/?api=1&query={{ location.latitude }},{{ location.longitude }}{% else %}https://www.google.com/maps/search/?api=1&query={{ location.address|urlencode }}{% endif %}"
+        target="_blank" class="block w-full h-full relative">
+        {% if location.google_map_link and 'embed' in location.google_map_link %}
+        <iframe src="{{ location.google_map_link }}"
+            class="absolute inset-0 w-full h-full opacity-50 group-hover:opacity-75 transition-opacity duration-500 border-0 pointer-events-none filter grayscale"
+            allowfullscreen="" loading="lazy"></iframe>
+        {% else %}
+        <iframe
+            src="https://maps.google.com/maps?q={% if location.latitude and location.longitude %}{{ location.latitude|stringformat:'f' }},{{ location.longitude|stringformat:'f' }}{% else %}{{ location.address|urlencode }}{% endif %}&z=13&ie=UTF8&iwloc=&output=embed"
+            class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-75 transition-opacity duration-500 border-0 pointer-events-none filter grayscale invert-[0.9]"
+            allowfullscreen="" loading="lazy"></iframe>
+        {% endif %}
+        <div class="absolute inset-0 bg-gradient-to-t from-[#030303]/80 via-transparent to-[#030303]/80 pointer-events-none"></div>
+    </a>
+</section>
+{% endif %}
+{% endblock %}
