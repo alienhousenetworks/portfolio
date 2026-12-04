@@ -3,739 +3,79 @@
   "model": "core.siteconfiguration",
   "pk": 10,
   "fields": {
-    "site_name": "ALIENHOUSE",
+    "site_name": "AlienHouse Networks",
     "logo": "",
     "favicon": "",
     "logo_highlight_text": "HOUSE",
-    "address": "Sector V, Salt Lake, Kolkata, West Bengal, India",
-    "email": "contact@alienhousenetworks.com",
-    "phone": "+91 98300 00000",
-    "footer_text": "© 2025 ALIENHOUSE. All Rights Reserved.",
-    "meta_description": "AlienHouse Networks is a technology solutions company delivering AI, cloud, cybersecurity, and enterprise software systems.",
-    "meta_keywords": null,
+    "address": "704, 7th Floor, Palm Court, MG Road, Sector 16, Gurugram, Haryana 122007, India",
+    "email": "connect@alienhousenetworks.com",
+    "phone": "+91 9899922472",
+    "footer_text": "Copyright © 2026 AlienHouse Networks. Empowering Businesses, Elevating Brands.",
+    "meta_description": "AlienHouse Networks builds AI agents, enterprise software and intelligent automation to modernise operations, improve customer experience and support business growth.",
+    "meta_keywords": "AI solutions, AI agents, enterprise software, business automation, digital transformation, custom software development, OctaOS, Dristik, SEO, GEO, AEO, CRO",
     "razorpay_key_id": null,
     "razorpay_key_secret": null
   }
 },
 {
   "model": "core.aboutus",
-  "pk": 3,
+  "pk": 6,
   "fields": {
-    "heading": "Enterprise-Grade Engineering",
-    "subheading": "We build mission-critical web, mobile, and distributed cloud systems designed for 99.99% uptime and effortless scale.",
+    "heading": "Technology with a business purpose",
+    "subheading": "We bring strategy, software engineering and applied AI together to solve operational problems. From intelligent agents and connected business platforms to digital growth intelligence, our work is grounded in the outcomes that matter: better decisions, more efficient workflows and stronger customer experiences.",
     "image": "",
-    "order": 0
+    "order": 1
   }
 },
 {
   "model": "core.aboutus",
-  "pk": 4,
+  "pk": 7,
   "fields": {
-    "heading": "Applied AI & Automation",
-    "subheading": "From custom LLM agents and RAG pipelines to predictive analytics, we turn raw enterprise data into measurable operational speed.",
+    "heading": "From disconnected tools to connected intelligence",
+    "subheading": "Modern businesses often work across fragmented applications, manual processes and disconnected data. AlienHouse Networks helps bring those moving parts into a more coherent operating model through purposeful software, automation and AI-enabled workflows.",
     "image": "",
-    "order": 0
-  }
-},
-{
-  "model": "core.aboutus",
-  "pk": 5,
-  "fields": {
-    "heading": "Security by Design",
-    "subheading": "Every architecture ships with zero-trust access controls, automated compliance checks, and proactive threat monitoring.",
-    "image": "",
-    "order": 0
+    "order": 2
   }
 },
 {
   "model": "core.herosection",
   "pk": 11,
   "fields": {
-    "status_text": "AlienHouse Networks · Enterprise AI & Engineering",
-    "main_heading_line_1": "FUTURE",
-    "main_heading_gradient_text": "ENGINEERED",
-    "sub_text": "We architect resilient AI platforms, cloud infrastructure, and production software for modern enterprises.",
-    "btn_primary_text": "Explore Capabilities",
-    "btn_primary_url": "#services",
-    "btn_secondary_text": "View Services",
-    "coord_text": "COORD: 23.0200° N, 72.5700° E",
-    "mem_text": "MEM: 256TB / 512TB"
+    "status_text": "INTELLIGENT TECHNOLOGY. BUILT FOR BUSINESS.",
+    "main_heading_line_1": "Build a business that",
+    "main_heading_gradient_text": "THINKS. ADAPTS. SCALES.",
+    "sub_text": "AlienHouse Networks designs AI-powered systems, enterprise software and intelligent automation that help organisations modernise operations, deliver better customer experiences and turn technology into practical business progress.",
+    "btn_primary_text": "Discuss Your Requirements",
+    "btn_primary_url": "#contact",
+    "btn_secondary_text": "Explore Our Capabilities",
+    "coord_text": "SYSTEM / NETWORK / INTELLIGENCE",
+    "mem_text": ""
   }
 },
 {
   "model": "core.servicemodule",
-  "pk": 44,
+  "pk": 96,
   "fields": {
-    "sub_service": null,
-    "icon_name": "Software Development",
+    "sub_service": 58,
+    "icon_name": "brain",
     "module_id": "MOD_01",
-    "title": "Software Development",
-    "description": "We build secure, scalable, and high-performance software systems engineered for real-world impact.\r\nOur development process blends modern architecture, clean code principles, and rapid iteration to deliver solutions that grow with your business.\r\nFrom cloud-native applications to enterprise automation, we create digital products that are fast, reliable, and future-ready.",
-    "features_list": "Custom web & mobile application development\r\nScalable backend systems & APIs\r\nCloud-native architecture (AWS / GCP / Azure)\r\nAI-driven automation & intelligent workflows\r\nEnterprise-level security & encryption protocols\r\nAgile development & rapid prototyping\r\nPerformance optimization & load-testing\r\nUI/UX design with user-centric workflow\r\nContinuous integration & deployment (CI/CD)\r\nLong-term maintenance & version upgrades",
-    "order": 0
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 45,
-  "fields": {
-    "sub_service": 37,
-    "icon_name": "settings",
-    "module_id": "MOD_001",
-    "title": "Frontend Engineering",
-    "description": "Module for Web Development: Frontend Engineering",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "title": "Knowledge-Grounded Department Agents",
+    "description": "Agents configured for department-specific tasks and approved knowledge sources.",
+    "features_list": "Role-specific prompts and task boundaries\nApproved knowledge retrieval\nResponse review and escalation\nPermission-aware access",
     "order": 1
   }
 },
 {
   "model": "core.servicemodule",
-  "pk": 46,
+  "pk": 97,
   "fields": {
-    "sub_service": 37,
-    "icon_name": "settings",
-    "module_id": "MOD_002",
-    "title": "Backend Engineering",
-    "description": "Module for Web Development: Backend Engineering",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
+    "sub_service": 59,
+    "icon_name": "workflow",
+    "module_id": "MOD_02",
+    "title": "Coordinated Task Execution",
+    "description": "Break multi-step work into defined tasks, coordinate specialist agents and retain human checkpoints.",
+    "features_list": "Task decomposition and routing\nContext hand-offs between agents\nExecution status and error handling\nHuman approval for consequential actions",
     "order": 2
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 47,
-  "fields": {
-    "sub_service": 37,
-    "icon_name": "settings",
-    "module_id": "MOD_003",
-    "title": "Full Stack Development",
-    "description": "Module for Web Development: Full Stack Development",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 3
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 48,
-  "fields": {
-    "sub_service": 37,
-    "icon_name": "settings",
-    "module_id": "MOD_004",
-    "title": "CMS Development",
-    "description": "Module for Web Development: CMS Development",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 4
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 49,
-  "fields": {
-    "sub_service": 37,
-    "icon_name": "settings",
-    "module_id": "MOD_005",
-    "title": "Performance Optimization",
-    "description": "Module for Web Development: Performance Optimization",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 5
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 50,
-  "fields": {
-    "sub_service": 38,
-    "icon_name": "settings",
-    "module_id": "MOD_006",
-    "title": "Android Apps",
-    "description": "Module for Mobile App Development: Android Apps",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 6
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 51,
-  "fields": {
-    "sub_service": 38,
-    "icon_name": "settings",
-    "module_id": "MOD_007",
-    "title": "iOS Apps",
-    "description": "Module for Mobile App Development: iOS Apps",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 7
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 52,
-  "fields": {
-    "sub_service": 38,
-    "icon_name": "settings",
-    "module_id": "MOD_008",
-    "title": "Flutter Cross Platform",
-    "description": "Module for Mobile App Development: Flutter Cross Platform",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 8
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 53,
-  "fields": {
-    "sub_service": 38,
-    "icon_name": "settings",
-    "module_id": "MOD_009",
-    "title": "Mobile API Integration",
-    "description": "Module for Mobile App Development: Mobile API Integration",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 9
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 54,
-  "fields": {
-    "sub_service": 38,
-    "icon_name": "settings",
-    "module_id": "MOD_010",
-    "title": "App UI/UX Design",
-    "description": "Module for Mobile App Development: App UI/UX Design",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 10
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 55,
-  "fields": {
-    "sub_service": 39,
-    "icon_name": "settings",
-    "module_id": "MOD_011",
-    "title": "REST API Development",
-    "description": "Module for API Development: REST API Development",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 11
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 56,
-  "fields": {
-    "sub_service": 39,
-    "icon_name": "settings",
-    "module_id": "MOD_012",
-    "title": "GraphQL APIs",
-    "description": "Module for API Development: GraphQL APIs",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 12
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 57,
-  "fields": {
-    "sub_service": 39,
-    "icon_name": "settings",
-    "module_id": "MOD_013",
-    "title": "API Security",
-    "description": "Module for API Development: API Security",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 13
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 58,
-  "fields": {
-    "sub_service": 39,
-    "icon_name": "settings",
-    "module_id": "MOD_014",
-    "title": "Third-Party API Integration",
-    "description": "Module for API Development: Third-Party API Integration",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 14
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 59,
-  "fields": {
-    "sub_service": 39,
-    "icon_name": "settings",
-    "module_id": "MOD_015",
-    "title": "Microservices Architecture",
-    "description": "Module for API Development: Microservices Architecture",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 15
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 60,
-  "fields": {
-    "sub_service": 40,
-    "icon_name": "settings",
-    "module_id": "MOD_016",
-    "title": "CI/CD Pipeline Setup",
-    "description": "Module for DevOps & Cloud Engineering: CI/CD Pipeline Setup",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 16
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 61,
-  "fields": {
-    "sub_service": 40,
-    "icon_name": "settings",
-    "module_id": "MOD_017",
-    "title": "Docker & Kubernetes",
-    "description": "Module for DevOps & Cloud Engineering: Docker & Kubernetes",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 17
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 62,
-  "fields": {
-    "sub_service": 40,
-    "icon_name": "settings",
-    "module_id": "MOD_018",
-    "title": "Infrastructure as Code",
-    "description": "Module for DevOps & Cloud Engineering: Infrastructure as Code",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 18
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 63,
-  "fields": {
-    "sub_service": 40,
-    "icon_name": "settings",
-    "module_id": "MOD_019",
-    "title": "Monitoring & Logging",
-    "description": "Module for DevOps & Cloud Engineering: Monitoring & Logging",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 19
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 64,
-  "fields": {
-    "sub_service": 40,
-    "icon_name": "settings",
-    "module_id": "MOD_020",
-    "title": "Cloud Deployment Automation",
-    "description": "Module for DevOps & Cloud Engineering: Cloud Deployment Automation",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 20
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 65,
-  "fields": {
-    "sub_service": 41,
-    "icon_name": "settings",
-    "module_id": "MOD_021",
-    "title": "Manual Testing",
-    "description": "Module for QA & Testing: Manual Testing",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 21
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 66,
-  "fields": {
-    "sub_service": 41,
-    "icon_name": "settings",
-    "module_id": "MOD_022",
-    "title": "Automation Testing",
-    "description": "Module for QA & Testing: Automation Testing",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 22
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 67,
-  "fields": {
-    "sub_service": 41,
-    "icon_name": "settings",
-    "module_id": "MOD_023",
-    "title": "API Testing",
-    "description": "Module for QA & Testing: API Testing",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 23
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 68,
-  "fields": {
-    "sub_service": 41,
-    "icon_name": "settings",
-    "module_id": "MOD_024",
-    "title": "Load Testing",
-    "description": "Module for QA & Testing: Load Testing",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 24
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 69,
-  "fields": {
-    "sub_service": 41,
-    "icon_name": "settings",
-    "module_id": "MOD_025",
-    "title": "Security Testing",
-    "description": "Module for QA & Testing: Security Testing",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 25
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 70,
-  "fields": {
-    "sub_service": 42,
-    "icon_name": "settings",
-    "module_id": "MOD_026",
-    "title": "Server Migration",
-    "description": "Module for Cloud Migration: Server Migration",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 26
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 71,
-  "fields": {
-    "sub_service": 42,
-    "icon_name": "settings",
-    "module_id": "MOD_027",
-    "title": "Database Migration",
-    "description": "Module for Cloud Migration: Database Migration",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 27
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 72,
-  "fields": {
-    "sub_service": 42,
-    "icon_name": "settings",
-    "module_id": "MOD_028",
-    "title": "Legacy System Modernization",
-    "description": "Module for Cloud Migration: Legacy System Modernization",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 28
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 73,
-  "fields": {
-    "sub_service": 42,
-    "icon_name": "settings",
-    "module_id": "MOD_029",
-    "title": "Cloud Compatibility Analysis",
-    "description": "Module for Cloud Migration: Cloud Compatibility Analysis",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 29
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 74,
-  "fields": {
-    "sub_service": 43,
-    "icon_name": "settings",
-    "module_id": "MOD_030",
-    "title": "Cost Optimization",
-    "description": "Module for Cloud Optimization: Cost Optimization",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 30
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 75,
-  "fields": {
-    "sub_service": 43,
-    "icon_name": "settings",
-    "module_id": "MOD_031",
-    "title": "Performance Tuning",
-    "description": "Module for Cloud Optimization: Performance Tuning",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 31
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 76,
-  "fields": {
-    "sub_service": 43,
-    "icon_name": "settings",
-    "module_id": "MOD_032",
-    "title": "Auto Scaling Setup",
-    "description": "Module for Cloud Optimization: Auto Scaling Setup",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 32
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 77,
-  "fields": {
-    "sub_service": 43,
-    "icon_name": "settings",
-    "module_id": "MOD_033",
-    "title": "Resource Monitoring",
-    "description": "Module for Cloud Optimization: Resource Monitoring",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 33
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 78,
-  "fields": {
-    "sub_service": 46,
-    "icon_name": "settings",
-    "module_id": "MOD_034",
-    "title": "Network Scanning",
-    "description": "Module for Vulnerability Assessment: Network Scanning",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 34
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 79,
-  "fields": {
-    "sub_service": 46,
-    "icon_name": "settings",
-    "module_id": "MOD_035",
-    "title": "Application Scanning",
-    "description": "Module for Vulnerability Assessment: Application Scanning",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 35
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 80,
-  "fields": {
-    "sub_service": 46,
-    "icon_name": "settings",
-    "module_id": "MOD_036",
-    "title": "Code Vulnerability Review",
-    "description": "Module for Vulnerability Assessment: Code Vulnerability Review",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 36
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 81,
-  "fields": {
-    "sub_service": 47,
-    "icon_name": "settings",
-    "module_id": "MOD_037",
-    "title": "Web App PenTest",
-    "description": "Module for Penetration Testing: Web App PenTest",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 37
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 82,
-  "fields": {
-    "sub_service": 47,
-    "icon_name": "settings",
-    "module_id": "MOD_038",
-    "title": "Network PenTest",
-    "description": "Module for Penetration Testing: Network PenTest",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 38
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 83,
-  "fields": {
-    "sub_service": 47,
-    "icon_name": "settings",
-    "module_id": "MOD_039",
-    "title": "API PenTest",
-    "description": "Module for Penetration Testing: API PenTest",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 39
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 84,
-  "fields": {
-    "sub_service": 50,
-    "icon_name": "settings",
-    "module_id": "MOD_040",
-    "title": "On Page SEO",
-    "description": "Module for SEO Optimization: On Page SEO",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 40
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 85,
-  "fields": {
-    "sub_service": 50,
-    "icon_name": "settings",
-    "module_id": "MOD_041",
-    "title": "Off Page SEO",
-    "description": "Module for SEO Optimization: Off Page SEO",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 41
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 86,
-  "fields": {
-    "sub_service": 50,
-    "icon_name": "settings",
-    "module_id": "MOD_042",
-    "title": "Technical SEO",
-    "description": "Module for SEO Optimization: Technical SEO",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 42
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 87,
-  "fields": {
-    "sub_service": 50,
-    "icon_name": "settings",
-    "module_id": "MOD_043",
-    "title": "Keyword Research",
-    "description": "Module for SEO Optimization: Keyword Research",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 43
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 88,
-  "fields": {
-    "sub_service": 54,
-    "icon_name": "settings",
-    "module_id": "MOD_044",
-    "title": "Model Development",
-    "description": "Module for Machine Learning: Model Development",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 44
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 89,
-  "fields": {
-    "sub_service": 54,
-    "icon_name": "settings",
-    "module_id": "MOD_045",
-    "title": "Model Training",
-    "description": "Module for Machine Learning: Model Training",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 45
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 90,
-  "fields": {
-    "sub_service": 54,
-    "icon_name": "settings",
-    "module_id": "MOD_046",
-    "title": "Model Optimization",
-    "description": "Module for Machine Learning: Model Optimization",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 46
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 91,
-  "fields": {
-    "sub_service": 54,
-    "icon_name": "settings",
-    "module_id": "MOD_047",
-    "title": "AI Pipeline Automation",
-    "description": "Module for Machine Learning: AI Pipeline Automation",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 47
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 92,
-  "fields": {
-    "sub_service": 55,
-    "icon_name": "settings",
-    "module_id": "MOD_048",
-    "title": "Data Pipeline Setup",
-    "description": "Module for Data Engineering: Data Pipeline Setup",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 48
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 93,
-  "fields": {
-    "sub_service": 55,
-    "icon_name": "settings",
-    "module_id": "MOD_049",
-    "title": "ETL Development",
-    "description": "Module for Data Engineering: ETL Development",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 49
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 94,
-  "fields": {
-    "sub_service": 55,
-    "icon_name": "settings",
-    "module_id": "MOD_050",
-    "title": "Database Modeling",
-    "description": "Module for Data Engineering: Database Modeling",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 50
-  }
-},
-{
-  "model": "core.servicemodule",
-  "pk": 95,
-  "fields": {
-    "sub_service": 55,
-    "icon_name": "settings",
-    "module_id": "MOD_051",
-    "title": "Data Quality Validation",
-    "description": "Module for Data Engineering: Data Quality Validation",
-    "features_list": "Feature 1\nFeature 2\nFeature 3",
-    "order": 51
   }
 },
 {
@@ -799,107 +139,53 @@
   }
 },
 {
-  "model": "core.clientticker",
-  "pk": 46,
-  "fields": {
-    "name": "AI Engineering"
-  }
-},
-{
-  "model": "core.clientticker",
-  "pk": 47,
-  "fields": {
-    "name": "Cloud Architecture"
-  }
-},
-{
-  "model": "core.clientticker",
-  "pk": 48,
-  "fields": {
-    "name": "Zero-Trust Security"
-  }
-},
-{
-  "model": "core.clientticker",
-  "pk": 49,
-  "fields": {
-    "name": "Full-Stack Platforms"
-  }
-},
-{
-  "model": "core.clientticker",
-  "pk": 50,
-  "fields": {
-    "name": "3D WebGL Experiences"
-  }
-},
-{
-  "model": "core.clientticker",
-  "pk": 51,
-  "fields": {
-    "name": "Industry Training"
-  }
-},
-{
   "model": "core.tacticaladvantage",
-  "pk": 39,
-  "fields": {
-    "icon_name": "shield-check",
-    "title": "Zero-Trust Security",
-    "description": "End-to-end encryption, automated audits, and hardened cloud postures built into every sprint."
-  }
-},
-{
-  "model": "core.tacticaladvantage",
-  "pk": 40,
-  "fields": {
-    "icon_name": "cpu",
-    "title": "Production AI Expertise",
-    "description": "Practical machine learning and LLM systems engineered for accuracy, latency, and real ROI."
-  }
-},
-{
-  "model": "core.tacticaladvantage",
-  "pk": 41,
-  "fields": {
-    "icon_name": "layers",
-    "title": "Full-Lifecycle Delivery",
-    "description": "One integrated team from system architecture and UI design to DevOps and 24/7 observability."
-  }
-},
-{
-  "model": "core.labexperiment",
-  "pk": 41,
-  "fields": {
-    "title": "Orion Autonomous Agent",
-    "description": "Multi-agent workflow orchestrator that triages support tickets, queries internal APIs, and drafts verified engineering PRs.",
-    "icon_name": "bot",
-    "progress_percent": 92,
-    "color_class": "text-purple-500",
-    "website_url": "https://alienhousenetworks.com"
-  }
-},
-{
-  "model": "core.labexperiment",
   "pk": 42,
   "fields": {
-    "title": "Nebula 3D WebGL Engine",
-    "description": "Lightweight browser-native 3D visualization framework for interactive product twins and spatial telemetry dashboards.",
-    "icon_name": "orbit",
-    "progress_percent": 84,
-    "color_class": "text-purple-500",
-    "website_url": "https://alienhousenetworks.com"
+    "icon_name": "target",
+    "title": "Business outcomes before technology choices",
+    "description": "We begin with the operational or commercial problem, define what a useful result looks like and select technology accordingly. The goal is not to add another tool; it is to improve how work gets done."
+  }
+},
+{
+  "model": "core.tacticaladvantage",
+  "pk": 43,
+  "fields": {
+    "icon_name": "network",
+    "title": "Connected systems, not isolated deployments",
+    "description": "We consider the people, processes, data and applications around a solution. This helps reduce hand-off friction and creates a clearer path from individual automation to connected business workflows."
+  }
+},
+{
+  "model": "core.tacticaladvantage",
+  "pk": 44,
+  "fields": {
+    "icon_name": "shield-check",
+    "title": "Practical intelligence with human oversight",
+    "description": "AI should make work more capable, not less accountable. We design for clear permissions, review points, traceable outputs and human handover wherever the workflow requires judgement or approval."
   }
 },
 {
   "model": "core.labexperiment",
-  "pk": 43,
+  "pk": 44,
   "fields": {
-    "title": "Vortex Edge Inference",
-    "description": "Quantized on-device vision and speech models running at 60 FPS on consumer hardware with zero cloud round-trips.",
-    "icon_name": "zap",
-    "progress_percent": 76,
-    "color_class": "text-purple-500",
+    "title": "OctaOS — Connected Business Operations",
+    "description": "An AI-first operating platform concept connecting business knowledge, teams, workflows and AI agents. Modules are clearly separated between live capabilities and active roadmap development.",
+    "icon_name": "workflow",
+    "progress_percent": 0,
+    "color_class": "text-alien",
+    "website_url": "https://octaos.org/"
+  }
+},
+{
+  "model": "core.labexperiment",
+  "pk": 45,
+  "fields": {
+    "title": "Dristik — Website Growth Intelligence",
+    "description": "A website audit and growth intelligence platform spanning SEO, GEO, AEO and CRO. Findings distinguish observed evidence, inferred analysis and unavailable measurements.",
+    "icon_name": "scan-search",
+    "progress_percent": 0,
+    "color_class": "text-alien",
     "website_url": ""
   }
 },
@@ -907,13 +193,13 @@
   "model": "core.companyprofile",
   "pk": 7,
   "fields": {
-    "site_name": "AlienHouse Enterprise",
-    "tagline": "Engineering Intelligent Futures",
-    "about": "We deliver world-class AI and automation solutions.",
+    "site_name": "AlienHouse Networks",
+    "tagline": "Empowering Businesses, Elevating Brands.",
+    "about": "We build intelligent systems that help businesses work smarter, operate faster, serve better and grow stronger.",
     "logo": "company/logo/default.png",
     "favicon": "company/favicon/default.ico",
-    "email": "company@alienhouse.com",
-    "phone": "+91 9012345678",
+    "email": "connect@alienhousenetworks.com",
+    "phone": "+91 9899922472",
     "whatsapp": "+91 9090909090",
     "facebook": "https://fb.com/alienhouse",
     "instagram": "https://instagram.com/alienhouse",
@@ -928,7 +214,7 @@
   "fields": {
     "name": "AlienHouse HQ",
     "slug": "alienhouse-hq",
-    "is_active": true,
+    "is_active": false,
     "created_at": "2025-12-04T10:20:33.239Z",
     "updated_at": "2025-12-04T10:20:33.239Z",
     "address": "Rajkot, Gujarat, India",
@@ -943,7 +229,7 @@
   "fields": {
     "name": "Mumbai Office",
     "slug": "mumbai-office",
-    "is_active": true,
+    "is_active": false,
     "created_at": "2025-12-04T10:20:33.239Z",
     "updated_at": "2025-12-04T10:20:33.239Z",
     "address": "Mumbai, Maharashtra, India",
@@ -958,7 +244,7 @@
   "fields": {
     "name": "Delhi Office",
     "slug": "delhi-office",
-    "is_active": true,
+    "is_active": false,
     "created_at": "2025-12-04T10:20:33.240Z",
     "updated_at": "2025-12-04T10:20:33.240Z",
     "address": "Delhi, India",
@@ -968,517 +254,173 @@
   }
 },
 {
-  "model": "core.service",
-  "pk": 13,
+  "model": "core.location",
+  "pk": 12,
   "fields": {
-    "name": "Software Development",
-    "slug": "software-development",
+    "name": "AlienHouse Networks — Gurugram",
+    "slug": "gurugram-hq",
     "is_active": true,
-    "created_at": "2025-12-04T16:26:02.510Z",
-    "updated_at": "2025-12-04T16:26:02.510Z",
-    "order": 0,
-    "icon": null,
-    "service_image": "",
-    "service_video": "",
-    "hero_image": "",
-    "short_description": "",
-    "description": "Service category for Software Development.",
-    "technical_specs": "",
-    "advantage_1": "",
-    "advantage_2": "",
-    "advantage_3": ""
+    "created_at": "2026-12-04T20:55:15.905Z",
+    "updated_at": "2026-12-04T20:55:15.905Z",
+    "address": "704, 7th Floor, Palm Court, MG Road, Sector 16, Gurugram, Haryana 122007, India",
+    "latitude": null,
+    "longitude": null,
+    "google_map_link": null
   }
 },
 {
   "model": "core.service",
-  "pk": 14,
+  "pk": 18,
   "fields": {
-    "name": "Cloud Solutions",
-    "slug": "cloud-solutions",
+    "name": "AI Agents & AI Workforce",
+    "slug": "ai-agents-ai-workforce",
     "is_active": true,
-    "created_at": "2025-12-04T16:26:02.511Z",
-    "updated_at": "2025-12-04T16:26:02.511Z",
-    "order": 0,
-    "icon": null,
+    "created_at": "2026-12-04T20:55:15.911Z",
+    "updated_at": "2026-12-04T20:55:15.911Z",
+    "order": 1,
+    "icon": "bot",
     "service_image": "",
     "service_video": "",
     "hero_image": "",
-    "short_description": "",
-    "description": "Service category for Cloud Solutions.",
-    "technical_specs": "",
-    "advantage_1": "",
-    "advantage_2": "",
-    "advantage_3": ""
+    "short_description": "Design practical AI workers for sales, marketing, customer support and operations. Coordinate agents with human teams, business knowledge and approval steps to automate work without losing oversight.",
+    "description": "AlienHouse Networks designs AI agent systems that support the work your teams already do. Department-specific agents can assist with research, drafting, knowledge retrieval, customer communication, lead qualification and operational coordination. Multi-agent workflows can divide a larger task into defined steps, pass context between specialist agents and route decisions to people when approval, judgement or sensitive action is required.\n\nThe objective is not to replace accountability with automation. It is to give teams a more capable operating layer: repeatable tasks become easier to execute, information becomes easier to retrieve, and human specialists can focus on exceptions, relationships and decisions. Each deployment begins with a scoped workflow, approved knowledge sources, access boundaries, evaluation criteria and clear escalation rules.",
+    "technical_specs": "Python, FastAPI, API integrations, LLM providers, retrieval/knowledge workflows, orchestration and human approval patterns.",
+    "advantage_1": "Role-specific workflow design and task boundaries.",
+    "advantage_2": "Knowledge-grounded assistance with source-aware responses.",
+    "advantage_3": "Human review, escalation and permission controls."
   }
 },
 {
   "model": "core.service",
-  "pk": 15,
+  "pk": 19,
   "fields": {
-    "name": "Cybersecurity",
-    "slug": "cybersecurity",
+    "name": "Enterprise AI Platform — OctaOS",
+    "slug": "octaos",
     "is_active": true,
-    "created_at": "2025-12-04T16:26:02.512Z",
-    "updated_at": "2025-12-04T16:26:02.512Z",
-    "order": 0,
-    "icon": null,
+    "created_at": "2026-12-04T20:55:15.912Z",
+    "updated_at": "2026-12-04T20:55:15.912Z",
+    "order": 2,
+    "icon": "workflow",
     "service_image": "",
     "service_video": "",
     "hero_image": "",
-    "short_description": "",
-    "description": "Service category for Cybersecurity.",
-    "technical_specs": "",
-    "advantage_1": "",
-    "advantage_2": "",
-    "advantage_3": ""
+    "short_description": "Connect teams, knowledge, workflows and AI agents in an AI-first business operating environment. OctaOS is designed to reduce tool fragmentation and make work easier to coordinate.",
+    "description": "OctaOS is an AI-first business operating platform designed to connect teams, operational knowledge, workflows and intelligent agents. Rather than treating each department and application as a separate destination, OctaOS provides a coordinated environment in which work can be assigned, context can be retrieved and activity can move across defined processes.\n\nThe product direction includes AI workforce orchestration; departmental workflows; a Knowledge Hub; a Creation Hub for business assets; Boardroom-style executive intelligence; WorkGraph task orchestration; customer support and communication workflows; human-in-the-loop approvals; integrations and MCP-based connectivity; and enterprise permissions.",
+    "technical_specs": "React, TypeScript, Vite, FastAPI, PostgreSQL, Redis/Celery, API integrations and MCP connectivity.",
+    "advantage_1": "A shared context layer for teams, tasks and business knowledge.",
+    "advantage_2": "Coordinated agent and workflow execution with defined hand-offs.",
+    "advantage_3": "Designed for integration, permissions and human oversight."
   }
 },
 {
   "model": "core.service",
-  "pk": 16,
+  "pk": 20,
   "fields": {
-    "name": "Digital Marketing",
-    "slug": "digital-marketing",
+    "name": "Digital Growth Intelligence — Dristik",
+    "slug": "dristik-digital-growth-intelligence",
     "is_active": true,
-    "created_at": "2025-12-04T16:26:02.513Z",
-    "updated_at": "2025-12-04T16:26:02.513Z",
-    "order": 0,
-    "icon": null,
+    "created_at": "2026-12-04T20:55:15.912Z",
+    "updated_at": "2026-12-04T20:55:15.912Z",
+    "order": 3,
+    "icon": "chart-no-axes-combined",
     "service_image": "",
     "service_video": "",
     "hero_image": "",
-    "short_description": "",
-    "description": "Service category for Digital Marketing.",
-    "technical_specs": "",
-    "advantage_1": "",
-    "advantage_2": "",
-    "advantage_3": ""
+    "short_description": "Audit websites across SEO, GEO, AEO and CRO, then turn evidence-backed findings into prioritised remediation. AI visibility and citation intelligence are reported only when live measurements are executed.",
+    "description": "Dristik is a website audit and growth intelligence platform designed to help organisations understand how their websites perform across search, AI discovery and conversion. Its audit framework brings together five dimensions: SEO, GEO, AEO, CRO, and AI visibility/citation intelligence.\n\nSEO examines technical foundations, crawlability, indexability, page structure and on-page signals. GEO considers how clearly a website communicates expertise and structured information for generative discovery. AEO focuses on answer-ready content, entities and question-led information architecture. CRO evaluates the clarity and effectiveness of the user journey, page messaging and conversion paths.\n\nDristik is built around evidence integrity. Each finding explains what was observed, why it matters, how to address it and what evidence supports it, explicitly distinguishing measured data, inferred analysis and unavailable measurements.",
+    "technical_specs": "Python, FastAPI, Pydantic, React, TypeScript, Vite, Playwright, structured audit records and evidence references.",
+    "advantage_1": "One audit framework connects technical search, generative discovery, answer readiness and conversion experience.",
+    "advantage_2": "Findings carry evidence, context, impact and actionable remediation—not just generic scores.",
+    "advantage_3": "Measured, inferred and unavailable data are explicitly distinguished to protect report integrity."
   }
 },
 {
   "model": "core.service",
-  "pk": 17,
+  "pk": 21,
   "fields": {
-    "name": "Data Science & AI",
-    "slug": "data-science-ai",
+    "name": "Omnichannel AI Customer Support & Automation",
+    "slug": "omnichannel-ai-support-automation",
     "is_active": true,
-    "created_at": "2025-12-04T16:26:02.513Z",
-    "updated_at": "2025-12-04T16:26:02.514Z",
-    "order": 0,
-    "icon": null,
+    "created_at": "2026-12-04T20:55:15.912Z",
+    "updated_at": "2026-12-04T20:55:15.912Z",
+    "order": 4,
+    "icon": "message-square",
     "service_image": "",
     "service_video": "",
     "hero_image": "",
-    "short_description": "",
-    "description": "Service category for Data Science & AI.",
-    "technical_specs": "",
-    "advantage_1": "",
-    "advantage_2": "",
-    "advantage_3": ""
+    "short_description": "Connect website chat, WhatsApp and email support with knowledge-based AI, lead capture, intelligent routing and human handover.",
+    "description": "AlienHouse Networks designs customer support automation that helps businesses manage conversations across supported digital channels with greater consistency. Website chat, WhatsApp and email workflows can be connected to a shared knowledge and routing approach, allowing routine questions to be answered, enquiries to be captured and conversations to be directed to the right team.\n\nA support assistant uses approved business information to respond to common questions, collect relevant context, qualify a lead and trigger an appropriate next step. Routing rules assign enquiries by topic or department, while human handover ensures complex, sensitive or low-confidence conversations reach a person with context intact.",
+    "technical_specs": "Website chat interface, WhatsApp Business Platform, email services, APIs/webhooks, knowledge retrieval, CRM integrations and human handover.",
+    "advantage_1": "Bring supported customer channels into a more consistent service workflow and reduce context loss.",
+    "advantage_2": "Use approved knowledge to handle routine questions and capture useful enquiry details.",
+    "advantage_3": "Escalate complex or sensitive requests to human teams with conversation context preserved."
+  }
+},
+{
+  "model": "core.service",
+  "pk": 22,
+  "fields": {
+    "name": "Custom AI & Technology Solutions",
+    "slug": "custom-ai-technology-solutions",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.912Z",
+    "updated_at": "2026-12-04T20:55:15.912Z",
+    "order": 5,
+    "icon": "code",
+    "service_image": "",
+    "service_video": "",
+    "hero_image": "",
+    "short_description": "Build custom AI applications, business automation, API integrations and enterprise software around your organisation's real workflows.",
+    "description": "AlienHouse Networks builds custom software and AI-enabled systems for organisations whose requirements extend beyond standard off-the-shelf products. The work includes custom AI applications, business process automation, API and MCP integrations, workflow engineering, internal business systems and enterprise software development.\n\nEvery engagement starts with understanding the operating context: business objectives, users and roles, current tools, data sources, security requirements, constraints and acceptance criteria. From there, we define an architecture, integration approach and delivery plan suited to the actual environment.",
+    "technical_specs": "Python/FastAPI, JavaScript/TypeScript, React, REST APIs, webhooks, databases, cloud infrastructure, LLM APIs and MCP connectivity.",
+    "advantage_1": "Solutions are designed around the client's actual processes, systems, users and constraints.",
+    "advantage_2": "Integration-first engineering connects new capabilities with existing business tools where feasible.",
+    "advantage_3": "Defined requirements and acceptance criteria make scope, delivery and handover accountable."
   }
 },
 {
   "model": "core.project",
-  "pk": 41,
-  "fields": {
-    "title": "AetherOS Enterprise Cloud",
-    "tech_stack": "Kubernetes · Go · Terraform · AWS",
-    "description": "Multi-region cloud orchestration platform reducing enterprise deployment times by 68% with automated zero-downtime rollbacks.",
-    "image": "",
-    "color_class": "text-alien",
-    "website_url": "https://alienhousenetworks.com"
-  }
-},
-{
-  "model": "core.project",
-  "pk": 42,
-  "fields": {
-    "title": "SentinelAI Threat Grid",
-    "tech_stack": "Python · PyTorch · Kafka · React",
-    "description": "Real-time anomaly detection and automated SOC response engine processing 1.2M+ security telemetry events per minute.",
-    "image": "",
-    "color_class": "text-alien",
-    "website_url": "https://alienhousenetworks.com"
-  }
-},
-{
-  "model": "core.project",
-  "pk": 43,
-  "fields": {
-    "title": "NovaCommerce Core",
-    "tech_stack": "Django · Next.js · PostgreSQL · Redis",
-    "description": "High-throughput headless commerce engine powering omnichannel retail with sub-80ms global API latency.",
-    "image": "",
-    "color_class": "text-alien",
-    "website_url": "https://alienhousenetworks.com"
-  }
-},
-{
-  "model": "core.project",
-  "pk": 44,
-  "fields": {
-    "title": "PulseAnalytics Studio",
-    "tech_stack": "FastAPI · ClickHouse · TypeScript",
-    "description": "Self-serve executive BI and forecasting suite with natural-language SQL querying for operations teams.",
-    "image": "",
-    "color_class": "text-alien",
-    "website_url": "https://alienhousenetworks.com"
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 37,
-  "fields": {
-    "name": "Web Development",
-    "slug": "web-development",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.514Z",
-    "updated_at": "2025-12-04T16:26:02.514Z",
-    "service": 13,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Software Development.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 38,
-  "fields": {
-    "name": "Mobile App Development",
-    "slug": "mobile-app-development",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.515Z",
-    "updated_at": "2025-12-04T16:26:02.515Z",
-    "service": 13,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Software Development.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 39,
-  "fields": {
-    "name": "API Development",
-    "slug": "api-development",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.516Z",
-    "updated_at": "2025-12-04T16:26:02.516Z",
-    "service": 13,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Software Development.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 40,
-  "fields": {
-    "name": "DevOps & Cloud Engineering",
-    "slug": "devops-cloud-engineering",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.517Z",
-    "updated_at": "2025-12-04T16:26:02.517Z",
-    "service": 13,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Software Development.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 41,
-  "fields": {
-    "name": "QA & Testing",
-    "slug": "qa-testing",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.520Z",
-    "updated_at": "2025-12-04T16:26:02.520Z",
-    "service": 13,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Software Development.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 42,
-  "fields": {
-    "name": "Cloud Migration",
-    "slug": "cloud-migration",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.521Z",
-    "updated_at": "2025-12-04T16:26:02.521Z",
-    "service": 14,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Cloud Solutions.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 43,
-  "fields": {
-    "name": "Cloud Optimization",
-    "slug": "cloud-optimization",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.522Z",
-    "updated_at": "2025-12-04T16:26:02.522Z",
-    "service": 14,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Cloud Solutions.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 44,
-  "fields": {
-    "name": "Cloud Security",
-    "slug": "cloud-security",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.527Z",
-    "updated_at": "2025-12-04T16:26:02.527Z",
-    "service": 14,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Cloud Solutions.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
   "pk": 45,
   "fields": {
-    "name": "Serverless Development",
-    "slug": "serverless-development",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.528Z",
-    "updated_at": "2025-12-04T16:26:02.528Z",
-    "service": 14,
+    "title": "EVWORX — Electric Vehicle Parts Marketplace",
+    "tech_stack": "R&D / Hyper Labs",
+    "description": "A marketplace concept focused on helping businesses and individuals discover electric-vehicle parts with clearer compatibility and product selection.",
     "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Cloud Solutions.",
+    "color_class": "text-alien",
+    "website_url": ""
+  }
+},
+{
+  "model": "core.subservice",
+  "pk": 58,
+  "fields": {
+    "name": "Department-Specific AI Workers",
+    "slug": "department-specific-ai-workers",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.911Z",
+    "updated_at": "2026-12-04T20:55:15.911Z",
+    "service": 18,
+    "image": "",
+    "price_range": "Custom Quote",
+    "delivery_time": "Scoped after discovery",
+    "description": "AI workers configured for defined functions such as sales, marketing, customer support, finance and operations. Scope each agent around approved knowledge, permitted actions and human escalation.",
     "is_popular": false
   }
 },
 {
   "model": "core.subservice",
-  "pk": 46,
+  "pk": 59,
   "fields": {
-    "name": "Vulnerability Assessment",
-    "slug": "vulnerability-assessment",
+    "name": "Multi-Agent Workflow Orchestration",
+    "slug": "multi-agent-workflow-orchestration",
     "is_active": true,
-    "created_at": "2025-12-04T16:26:02.528Z",
-    "updated_at": "2025-12-04T16:26:02.528Z",
-    "service": 15,
+    "created_at": "2026-12-04T20:55:15.911Z",
+    "updated_at": "2026-12-04T20:55:15.911Z",
+    "service": 18,
     "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Cybersecurity.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 47,
-  "fields": {
-    "name": "Penetration Testing",
-    "slug": "penetration-testing",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.529Z",
-    "updated_at": "2025-12-04T16:26:02.529Z",
-    "service": 15,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Cybersecurity.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 48,
-  "fields": {
-    "name": "Security Automation",
-    "slug": "security-automation",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.530Z",
-    "updated_at": "2025-12-04T16:26:02.530Z",
-    "service": 15,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Cybersecurity.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 49,
-  "fields": {
-    "name": "Network Security",
-    "slug": "network-security",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.530Z",
-    "updated_at": "2025-12-04T16:26:02.530Z",
-    "service": 15,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Cybersecurity.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 50,
-  "fields": {
-    "name": "SEO Optimization",
-    "slug": "seo-optimization",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.531Z",
-    "updated_at": "2025-12-04T16:26:02.531Z",
-    "service": 16,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Digital Marketing.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 51,
-  "fields": {
-    "name": "Social Media Marketing",
-    "slug": "social-media-marketing",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.532Z",
-    "updated_at": "2025-12-04T16:26:02.532Z",
-    "service": 16,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Digital Marketing.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 52,
-  "fields": {
-    "name": "Content Strategy",
-    "slug": "content-strategy",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.532Z",
-    "updated_at": "2025-12-04T16:26:02.532Z",
-    "service": 16,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Digital Marketing.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 53,
-  "fields": {
-    "name": "Marketing Automation",
-    "slug": "marketing-automation",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.533Z",
-    "updated_at": "2025-12-04T16:26:02.533Z",
-    "service": 16,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Digital Marketing.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 54,
-  "fields": {
-    "name": "Machine Learning",
-    "slug": "machine-learning",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.534Z",
-    "updated_at": "2025-12-04T16:26:02.534Z",
-    "service": 17,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Data Science & AI.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 55,
-  "fields": {
-    "name": "Data Engineering",
-    "slug": "data-engineering",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.534Z",
-    "updated_at": "2025-12-04T16:26:02.534Z",
-    "service": 17,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Data Science & AI.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 56,
-  "fields": {
-    "name": "Business Intelligence",
-    "slug": "business-intelligence",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.535Z",
-    "updated_at": "2025-12-04T16:26:02.535Z",
-    "service": 17,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Data Science & AI.",
-    "is_popular": false
-  }
-},
-{
-  "model": "core.subservice",
-  "pk": 57,
-  "fields": {
-    "name": "AI Automation",
-    "slug": "ai-automation",
-    "is_active": true,
-    "created_at": "2025-12-04T16:26:02.536Z",
-    "updated_at": "2025-12-04T16:26:02.536Z",
-    "service": 17,
-    "image": "",
-    "price_range": "",
-    "delivery_time": "",
-    "description": "Sub-service under Data Science & AI.",
+    "price_range": "Custom Quote",
+    "delivery_time": "Scoped after discovery",
+    "description": "Coordinate specialist agents across multi-step processes with clear task boundaries, shared context and review points. The exact workflow and integrations are scoped to the client's environment.",
     "is_popular": false
   }
 },
@@ -1528,36 +470,6 @@
     "linkedin": "https://linkedin.com",
     "instagram": "https://instagram.com",
     "order": 5
-  }
-},
-{
-  "model": "core.testimonial",
-  "pk": 21,
-  "fields": {
-    "name": "Arjun Mehta",
-    "content": "AlienHouse re-architected our core settlement pipeline in 10 weeks. Latency dropped by 60% and our team finally deploys with confidence.",
-    "rating": 5,
-    "company": "VP Engineering, FinCore Systems"
-  }
-},
-{
-  "model": "core.testimonial",
-  "pk": 22,
-  "fields": {
-    "name": "Priya Nair",
-    "content": "Their AI and security engineering depth is rare. They delivered a HIPAA-ready clinical assistant that our doctors actually love using.",
-    "rating": 5,
-    "company": "CTO, HealthBridge Labs"
-  }
-},
-{
-  "model": "core.testimonial",
-  "pk": 23,
-  "fields": {
-    "name": "Rohan Sen",
-    "content": "From UX to backend infrastructure, AlienHouse operates like a true product partner rather than a traditional agency.",
-    "rating": 5,
-    "company": "Founder, Veloce Retail"
   }
 },
 {
@@ -1641,24 +553,367 @@
   }
 },
 {
+  "model": "core.footerlink",
+  "pk": 1,
+  "fields": {
+    "title": "AI & Technology Solutions",
+    "url": "https://alienhousenetworks.com/services/",
+    "order": 1,
+    "category": "services",
+    "icon_name": "cpu"
+  }
+},
+{
+  "model": "core.footerlink",
+  "pk": 2,
+  "fields": {
+    "title": "About AlienHouse",
+    "url": "https://alienhousenetworks.com/about-us/",
+    "order": 2,
+    "category": "company",
+    "icon_name": "building-2"
+  }
+},
+{
+  "model": "core.footerlink",
+  "pk": 3,
+  "fields": {
+    "title": "Contact",
+    "url": "https://alienhousenetworks.com/#contact",
+    "order": 3,
+    "category": "company",
+    "icon_name": "mail"
+  }
+},
+{
+  "model": "core.contactinfo",
+  "pk": 1,
+  "fields": {
+    "contact_type": "mail",
+    "display_value": "connect@alienhousenetworks.com",
+    "link": "",
+    "order": 1
+  }
+},
+{
+  "model": "core.contactinfo",
+  "pk": 2,
+  "fields": {
+    "contact_type": "phone",
+    "display_value": "+91 9899922472",
+    "link": "",
+    "order": 2
+  }
+},
+{
+  "model": "core.companypage",
+  "pk": 1,
+  "fields": {
+    "title": "OctaOS",
+    "slug": "octaos",
+    "url": "https://octaos.org/",
+    "is_active": true,
+    "order": 1
+  }
+},
+{
+  "model": "core.companypage",
+  "pk": 2,
+  "fields": {
+    "title": "Dristik",
+    "slug": "dristik",
+    "url": "",
+    "is_active": true,
+    "order": 2
+  }
+},
+{
+  "model": "core.pagesection",
+  "pk": 1,
+  "fields": {
+    "page": 1,
+    "heading": "One operating environment for connected work",
+    "content": "OctaOS is designed to bring business knowledge, teams, workflows and AI agents into a coordinated environment. Its product architecture includes a Knowledge Hub, Creation Hub, executive intelligence/Boardroom, WorkGraph orchestration, customer support workflows, integrations and permissions.",
+    "image": "",
+    "order": 1
+  }
+},
+{
+  "model": "core.pagesection",
+  "pk": 2,
+  "fields": {
+    "page": 2,
+    "heading": "Evidence before recommendations",
+    "content": "Dristik structures website analysis across SEO, GEO, AEO and CRO, with AI visibility/citation intelligence where live checks have been executed. Each finding states what was observed, why it matters, how to address it and what evidence supports it.",
+    "image": "",
+    "order": 1
+  }
+},
+{
+  "model": "core.aboutussection",
+  "pk": 1,
+  "fields": {
+    "title": "overview",
+    "heading": "A technology partner focused on practical progress",
+    "content": "<p>AlienHouse Networks is a technology solutions company working at the intersection of AI, software engineering, automation and digital growth. We help startups, growing businesses and established organisations identify where technology can remove friction, improve service and create stronger operating foundations.</p><p>Our work spans intelligent agents, enterprise platforms, website growth intelligence, omnichannel customer support and custom technology. We approach each engagement with a focus on the business problem, the systems already in place and the people who will use the solution.</p>",
+    "image": "",
+    "order": 1
+  }
+},
+{
+  "model": "core.aboutussection",
+  "pk": 2,
+  "fields": {
+    "title": "mission_vision",
+    "heading": "Make intelligent technology useful in the real world",
+    "content": "<p><strong>Mission:</strong> Help organisations use software, AI and automation to operate more effectively, serve customers better and adapt with confidence.</p><p><strong>Vision:</strong> A business environment where people, knowledge, systems and intelligent agents work together through connected, accountable processes.</p><p>We believe the value of technology is measured by what it enables people and organisations to do—not by the novelty of the tools.</p>",
+    "image": "",
+    "order": 2
+  }
+},
+{
+  "model": "core.aboutussection",
+  "pk": 3,
+  "fields": {
+    "title": "core_values",
+    "heading": "Engineering discipline. Business context. Human accountability.",
+    "content": "<ul><li><strong>Business relevance:</strong> start with the problem and define the intended outcome.</li><li><strong>Clarity:</strong> communicate scope, limitations, assumptions and evidence honestly.</li><li><strong>Engineering discipline:</strong> favour maintainable, secure and scalable foundations over unnecessary complexity.</li><li><strong>Accountability:</strong> keep permissions, review and human escalation where they matter.</li><li><strong>Continuous improvement:</strong> learn from real use, measure what can be measured and refine the system.</li></ul>",
+    "image": "",
+    "order": 3
+  }
+},
+{
+  "model": "core.aboutuspage",
+  "pk": 1,
+  "fields": {
+    "page_title": "About AlienHouse Networks",
+    "hero_image": "",
+    "hero_video": "",
+    "hero_video_url": null,
+    "hero_heading": "Technology should make business more capable.",
+    "hero_subtext": "AlienHouse Networks brings AI, software engineering and intelligent automation together to help organisations modernise the way they operate, serve customers and grow.",
+    "hero_cta_text": "Talk to Our Team",
+    "hero_cta_url": "/#contact",
+    "scroll_video_url": null,
+    "scroll_video_heading": "Built for the next operating model.",
+    "scroll_video_subtext": "We turn complex technology into practical systems that help teams make progress with clarity and control.",
+    "sections": [
+      1,
+      2,
+      3
+    ]
+  }
+},
+{
+  "model": "core.cta",
+  "pk": 1,
+  "fields": {
+    "page": 1,
+    "label": "Discuss OctaOS",
+    "url": "https://octaos.org/",
+    "primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "core.cta",
+  "pk": 2,
+  "fields": {
+    "page": 2,
+    "label": "Request a Dristik walkthrough",
+    "url": "https://alienhousenetworks.com/#contact",
+    "primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "core.jobfield",
+  "pk": 1,
+  "fields": {
+    "slug": "engineering-ai",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.916Z",
+    "updated_at": "2026-12-04T20:55:15.916Z",
+    "name": "Engineering & AI"
+  }
+},
+{
+  "model": "core.jobfield",
+  "pk": 2,
+  "fields": {
+    "slug": "business-growth",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.916Z",
+    "updated_at": "2026-12-04T20:55:15.916Z",
+    "name": "Business & Growth"
+  }
+},
+{
+  "model": "core.jobfield",
+  "pk": 3,
+  "fields": {
+    "slug": "people-operations-support",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.916Z",
+    "updated_at": "2026-12-04T20:55:15.916Z",
+    "name": "People, Operations & Support"
+  }
+},
+{
+  "model": "core.jobpost",
+  "pk": 1,
+  "fields": {
+    "name": "Business Operations & Sales Coordinator",
+    "slug": "business-operations-sales-coordinator",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.916Z",
+    "updated_at": "2026-12-04T20:55:15.916Z",
+    "title": "Business Operations & Sales Coordinator",
+    "field": 2,
+    "location": "Kolkata, India (Primarily Remote)",
+    "job_type": "FULL_TIME",
+    "salary_range": "₹10,000–₹15,000 per month",
+    "description": "<p>Support business execution, sales coordination, market research and operational follow-through. The role requires ownership, accurate tracking, professional stakeholder communication and the ability to move assigned work toward completion.</p><h4>Responsibilities</h4><ul><li>Coordinate sales activities and follow-ups</li><li>Maintain lead, task and performance trackers</li><li>Conduct market and competitor research</li><li>Prepare proposals, presentations and reports</li><li>Coordinate with internal teams and stakeholders</li></ul><h4>Required Qualifications</h4><ul><li>Strong written and verbal communication</li><li>Good organisation and follow-through</li><li>Working knowledge of spreadsheets</li><li>Ability to research independently and maintain accurate records</li><li>Comfort working in a remote, fast-moving environment</li></ul><h4>Nice-to-Have</h4><ul><li>Experience in business operations, sales coordination or business development</li><li>Familiarity with CRM, MIS reporting or project tracking</li><li>Exposure to startup research or Founder’s Office work</li></ul>",
+    "external_apply_url": null,
+    "posted_at": "2026-12-04T20:55:15.917Z"
+  }
+},
+{
   "model": "core.trainingintrosection",
   "pk": 1,
   "fields": {
-    "badge_text": "// SKILL_UPGRADE_PROTOCOL",
-    "heading_main": "Industry",
-    "heading_highlight": "Training",
-    "description": "Hands-on engineering cohorts designed with senior architects to turn ambitious learners into production-ready developers.",
-    "feature_1_title": "Production Codebases",
-    "feature_1_desc": "Ship real features with code reviews, CI/CD pipelines, and cloud deployments.",
-    "feature_1_icon": "layout-dashboard",
-    "feature_2_title": "Verified Certification",
-    "feature_2_desc": "Graduate with a portfolio of deployed systems and industry-recognized credentials.",
-    "feature_2_icon": "shield-check",
+    "badge_text": "// PRACTICAL_SKILLS. REAL_WORLD_APPLICATION.",
+    "heading_main": "Build skills for the technology",
+    "heading_highlight": "businesses are building now.",
+    "description": "AlienHouse Networks' industry training initiative connects learning with practical technology work, structured around guided exercises, real projects and clear learning objectives.",
+    "feature_1_title": "Learn by building",
+    "feature_1_desc": "Structure learning around guided exercises and practical projects, with clear learning objectives and review criteria.",
+    "feature_1_icon": "laptop",
+    "feature_2_title": "Develop job-relevant capability",
+    "feature_2_desc": "Explore focused learning paths across software, AI and business technology.",
+    "feature_2_icon": "graduation-cap",
     "image": "",
     "video": "",
-    "status_text": "SYSTEM_ONLINE // WAITING_FOR_UPLINK",
-    "status_icon": "zap",
+    "status_text": "INDUSTRY-ALIGNED LEARNING",
+    "status_icon": "book-open-check",
     "cta_text": "Explore Training Programs"
+  }
+},
+{
+  "model": "core.trainingfield",
+  "pk": 1,
+  "fields": {
+    "name": "Artificial Intelligence & Applied Automation",
+    "slug": "artificial-intelligence-applied-automation",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.919Z",
+    "updated_at": "2026-12-04T20:55:15.919Z",
+    "icon": "brain-circuit",
+    "description": "Explore practical AI concepts, machine learning foundations, generative AI and workflow automation.",
+    "image": ""
+  }
+},
+{
+  "model": "core.trainingfield",
+  "pk": 2,
+  "fields": {
+    "name": "Software Engineering & Web Development",
+    "slug": "software-engineering-web-development",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.919Z",
+    "updated_at": "2026-12-04T20:55:15.919Z",
+    "icon": "code",
+    "description": "Build foundations in programming, backend and frontend development, APIs, databases and software delivery through a structured learning path.",
+    "image": ""
+  }
+},
+{
+  "model": "core.trainingfield",
+  "pk": 3,
+  "fields": {
+    "name": "Digital Growth & Business Technology",
+    "slug": "digital-growth-business-technology",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.919Z",
+    "updated_at": "2026-12-04T20:55:15.919Z",
+    "icon": "chart-no-axes-combined",
+    "description": "Understand how websites, search, content, analytics and digital channels contribute to business growth.",
+    "image": ""
+  }
+},
+{
+  "model": "core.trainingsubfield",
+  "pk": 1,
+  "fields": {
+    "name": "Generative AI & AI Agents",
+    "slug": "generative-ai-ai-agents",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.919Z",
+    "updated_at": "2026-12-04T20:55:15.919Z",
+    "field": 1,
+    "description": "Learn the foundations of generative AI, prompt design, retrieval and agent workflows through practical exercises.",
+    "image": ""
+  }
+},
+{
+  "model": "core.trainingsubfield",
+  "pk": 2,
+  "fields": {
+    "name": "Full-Stack Web Application Development",
+    "slug": "full-stack-web-application-development",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.919Z",
+    "updated_at": "2026-12-04T20:55:15.919Z",
+    "field": 2,
+    "description": "Study frontend, backend, APIs, databases and deployment through a structured application project.",
+    "image": ""
+  }
+},
+{
+  "model": "core.trainingsubfield",
+  "pk": 3,
+  "fields": {
+    "name": "SEO, Analytics & Digital Growth",
+    "slug": "seo-analytics-digital-growth",
+    "is_active": true,
+    "created_at": "2026-12-04T20:55:15.919Z",
+    "updated_at": "2026-12-04T20:55:15.919Z",
+    "field": 3,
+    "description": "Explore technical SEO, content strategy, website measurement and conversion fundamentals.",
+    "image": ""
+  }
+},
+{
+  "model": "core.trainingpackage",
+  "pk": 1,
+  "fields": {
+    "sub_field": 1,
+    "name": "Foundation",
+    "price": "0.00",
+    "duration": "TBD",
+    "features": "Published curriculum and learning objectives\nDefined instructor/support access\nPractical exercises and project scope\nAssessment and completion criteria"
+  }
+},
+{
+  "model": "core.trainingpackage",
+  "pk": 2,
+  "fields": {
+    "sub_field": 1,
+    "name": "Applied",
+    "price": "0.00",
+    "duration": "TBD",
+    "features": "Published curriculum and learning objectives\nDefined instructor/support access\nPractical exercises and project scope\nAssessment and completion criteria"
+  }
+},
+{
+  "model": "core.trainingpackage",
+  "pk": 3,
+  "fields": {
+    "sub_field": 1,
+    "name": "Advanced",
+    "price": "0.00",
+    "duration": "TBD",
+    "features": "Published curriculum and learning objectives\nDefined instructor/support access\nPractical exercises and project scope\nAssessment and completion criteria"
   }
 }
 ]

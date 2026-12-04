@@ -4,223 +4,814 @@
 {% block title %}{{ service.name }} | AlienHouse Networks{% endblock %}
 
 {% block content %}
-<div id="three-container" class="fixed inset-0 z-0 opacity-60 pointer-events-none"></div>
 
-<div class="relative z-10 min-h-screen bg-gradient-to-b from-[#030303]/60 via-[#030303]/80 to-[#030303] text-zinc-200">
+<!-- BACKGROUND -->
+<div id="three-container" class="fixed inset-0 z-0 opacity-40 pointer-events-none"></div>
 
-    <!-- ========================= CINEMA HERO ======================== -->
-    <header class="min-h-[82vh] flex flex-col justify-end pt-36 pb-16 md:pb-24 border-b border-white/10">
-        <div class="max-w-7xl mx-auto w-full px-6 md:px-12">
-            <div class="flex items-center gap-3 text-xs font-medium text-zinc-400 uppercase tracking-[0.2em] mb-8">
-                <a href="{% url 'index' %}#services" class="hover:text-alien transition-colors inline-flex items-center gap-2">
-                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                    <span>Services</span>
-                </a>
-                <span class="text-zinc-600">/</span>
-                <span class="text-alien">{{ service.name }}</span>
-            </div>
+<div class="relative z-10 min-h-screen bg-[#050505] text-white overflow-hidden">
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-                <div class="lg:col-span-8">
-                    <h1 class="word-reveal text-5xl sm:text-7xl md:text-8xl font-light text-white tracking-tight leading-[0.96]" data-word-reveal>
-                        {{ service.name }}
-                    </h1>
+    <!-- AMBIENT BACKGROUND -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-[600px] h-[600px]
+                    rounded-full bg-alien/[0.07] blur-[150px]"></div>
+        <div class="absolute top-[45%] -left-60 w-[500px] h-[500px]
+                    rounded-full bg-cyan-500/[0.035] blur-[150px]"></div>
+
+        <div class="absolute inset-0 opacity-[0.035]"
+            style="background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:80px 80px;">
+        </div>
+    </div>
+
+    <!-- ================= NAVIGATION / BREADCRUMB ================= -->
+
+    <div class="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 pt-28">
+
+        <div class="flex items-center justify-between border-b border-white/10 pb-6">
+
+            <a href="{% url 'index' %}#services"
+                class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-zinc-400 hover:text-alien transition">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                All Services
+            </a>
+
+            <span class="text-[10px] font-mono tracking-[0.25em] text-zinc-600">
+                AHN / SERVICE / {{ service.name|upper }}
+            </span>
+
+        </div>
+    </div>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12
+                    pt-20 md:pt-32 pb-24 md:pb-32">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+
+            <!-- LEFT CONTENT -->
+
+            <div class="lg:col-span-8">
+
+                <div class="flex items-center gap-3 mb-10">
+
+                    <span
+                        class="w-2 h-2 rounded-full bg-alien shadow-[0_0_12px_var(--tw-shadow-color)] shadow-alien"></span>
+
+                    <span class="text-xs uppercase tracking-[0.3em] text-alien font-medium">
+                        Engineering & Innovation
+                    </span>
+
+                    <span class="h-px w-12 bg-white/20"></span>
+
+                    <span class="text-xs text-zinc-500 font-mono">
+                        SERVICE / 001
+                    </span>
+
                 </div>
-                <div class="lg:col-span-4 lg:pb-2">
-                    <p class="text-base md:text-lg text-zinc-300 font-light leading-relaxed mb-8">
-                        {{ service.short_description|default:service.description|striptags|truncatewords:26 }}
+
+                <h1 class="text-5xl sm:text-7xl lg:text-[105px]
+                           leading-[0.95] tracking-[-0.065em]
+                           font-light text-white max-w-5xl" data-word-reveal>
+
+                    {{ service.name }}
+
+                </h1>
+
+                <div class="mt-10 flex items-center gap-4">
+
+                    <span class="w-12 h-px bg-alien"></span>
+
+                    <p class="text-sm md:text-base text-zinc-400 tracking-wide">
+                        Built around your vision. Engineered for what's next.
                     </p>
-                    <div class="flex flex-wrap items-center gap-4">
-                        <button type="button" onclick="toggleContactModal(true)"
-                            class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-alien text-black font-semibold text-sm hover:bg-white transition-colors">
-                            <span>Start a Project</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5"></i>
-                        </button>
-                        <a href="#capabilities"
-                            class="inline-flex items-center gap-2 text-sm text-zinc-300 hover:text-alien transition-colors">
-                            <span>Explore Modules</span>
-                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
 
-    <!-- ========================= OPTIONAL WIDESCREEN MEDIA ======================== -->
-    {% if service.service_video or service.service_image %}
-    <section class="py-16 md:py-24">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <div class="aspect-[21/9] rounded-3xl overflow-hidden bg-zinc-950">
-                {% if service.service_video %}
-                <video autoplay loop muted playsinline class="w-full h-full object-cover">
-                    <source src="{{ service.service_video.url }}" type="video/mp4">
-                </video>
-                {% elif service.service_image %}
-                <img src="{{ service.service_image.url }}" alt="{{ service.name }}" class="w-full h-full object-cover">
-                {% endif %}
+                </div>
+
             </div>
+
+
+            <!-- RIGHT CONTENT -->
+
+            <div class="lg:col-span-4 lg:pb-3">
+
+                <p class="text-base md:text-lg text-zinc-300
+                          font-light leading-[1.8] mb-9">
+                    {{ service.short_description|default:service.description|striptags|truncatewords:35 }}
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+
+                    <button type="button" onclick="toggleContactModal(true)" class="group flex items-center justify-center gap-4
+                                   bg-alien text-black px-7 py-4 rounded-full
+                                   font-semibold text-sm hover:bg-white
+                                   transition-all duration-300">
+
+                        Start a Project
+
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-1
+                                  group-hover:-translate-y-1 transition-transform"></i>
+
+                    </button>
+
+                    <a href="#capabilities" class="flex items-center justify-center gap-3
+                              px-6 py-4 rounded-full border border-white/15
+                              text-sm text-white hover:bg-white/5 transition">
+
+                        Explore Services
+
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
+
+
+        <!-- HERO BOTTOM INDICATORS -->
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-8
+                    mt-24 pt-8 border-t border-white/10">
+
+            <div>
+                <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-600 mb-3">
+                    Service
+                </p>
+                <p class="text-sm text-zinc-300">{{ service.name }}</p>
+            </div>
+
+            <div>
+                <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-600 mb-3">
+                    Capabilities
+                </p>
+                <p class="text-sm text-zinc-300">
+                    {{ sub_services|length }} Specialized Tracks
+                </p>
+            </div>
+
+            <div class="hidden md:block">
+                <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-600 mb-3">
+                    Approach
+                </p>
+                <p class="text-sm text-zinc-300">
+                    Strategy / Design / Engineering
+                </p>
+            </div>
+
+        </div>
+
     </section>
+
+
+    <!-- ================= FEATURE MEDIA ================= -->
+
+    {% if service.service_video or service.service_image %}
+
+    <section class="relative z-10 px-6 md:px-12 pb-28">
+
+        <div class="max-w-[1440px] mx-auto">
+
+            <div class="relative aspect-[16/9] md:aspect-[21/8]
+                        rounded-2xl md:rounded-[28px] overflow-hidden
+                        border border-white/10 bg-zinc-950 group">
+
+                {% if service.service_video %}
+
+                <video autoplay loop muted playsinline class="w-full h-full object-cover
+                              transition-transform duration-1000
+                              group-hover:scale-[1.02]">
+
+                    <source src="{{ service.service_video.url }}" type="video/mp4">
+
+                </video>
+
+                {% elif service.service_image %}
+
+                <img src="{{ service.service_image.url }}" alt="{{ service.name }}" class="w-full h-full object-cover
+                            transition-transform duration-1000
+                            group-hover:scale-[1.02]">
+
+                {% endif %}
+
+                <div class="absolute inset-0 bg-gradient-to-t
+                            from-black/70 via-transparent to-black/10">
+                </div>
+
+                <div class="absolute bottom-6 left-6 md:bottom-10 md:left-10">
+
+                    <span class="text-[10px] uppercase tracking-[0.3em]
+                                 text-alien mb-3 block">
+                        AlienHouse Networks
+                    </span>
+
+                    <p class="text-xl md:text-3xl font-light tracking-tight">
+                        Engineering beyond expectations.
+                    </p>
+
+                </div>
+
+                <div class="absolute top-6 right-6
+                            border border-white/20 rounded-full
+                            px-4 py-2 backdrop-blur-md">
+
+                    <span class="text-[10px] font-mono tracking-widest text-white/80">
+                        FEATURE / 001
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
     {% endif %}
 
-    <!-- ========================= EDITORIAL OVERVIEW & ADVANTAGES ======================== -->
-    <section class="py-24 md:py-32 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+
+    <!-- ================= OVERVIEW ================= -->
+
+    <section class="relative z-10 py-28 md:py-36 border-t border-white/10">
+
+        <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+
+                <!-- SECTION TITLE -->
+
                 <div class="lg:col-span-4">
-                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Overview</span>
-                    <div class="h-[2px] w-16 bg-alien/70 mb-8"></div>
-                    <p class="text-sm text-zinc-400 leading-relaxed max-w-xs">
-                        Tailored architecture, production engineering, and dedicated support from our senior team.
-                    </p>
-                </div>
 
-                <div class="lg:col-span-8 space-y-14">
-                    <div class="prose prose-invert prose-xl max-w-none text-zinc-200 font-light leading-relaxed">
-                        {{ service.description|linebreaks }}
-                    </div>
+                    <div class="sticky top-32">
 
-                    {% if service.advantage_1 or service.advantage_2 %}
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 pt-10 border-t border-white/10">
-                        {% if service.advantage_1 %}
-                        <div>
-                            <span class="text-xs font-mono text-alien block mb-3">01 · Advantage</span>
-                            <div class="text-2xl font-light text-white">{{ service.advantage_1 }}</div>
-                        </div>
-                        {% endif %}
-                        {% if service.advantage_2 %}
-                        <div>
-                            <span class="text-xs font-mono text-alien block mb-3">02 · Advantage</span>
-                            <div class="text-2xl font-light text-white">{{ service.advantage_2 }}</div>
-                        </div>
-                        {% endif %}
-                    </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-    </section>
+                        <span class="text-xs text-alien uppercase
+                                     tracking-[0.3em] font-medium">
+                            01 / Introduction
+                        </span>
 
-    <!-- ========================= INTERACTIVE CAPABILITIES / SUB-SERVICES ======================== -->
-    <section id="capabilities" class="py-24 md:py-36 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-                <div>
-                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">What's Included</span>
-                    <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
-                        Capabilities &amp; Modules
-                    </h2>
-                </div>
-                <span class="text-xs font-mono text-zinc-500">{{ sub_services|length }} specialized tracks</span>
-            </div>
+                        <h2 class="text-4xl md:text-5xl font-light
+                                   tracking-tight mt-7 leading-tight">
+                            More than just a service.
+                        </h2>
 
-            <div class="border-t border-white/15" id="svc-sub-list">
-                {% for sub in sub_services %}
-                <div class="svc-sub-row group relative py-8 md:py-11 border-b border-white/10 cursor-pointer transition-all duration-500"
-                     onmouseenter="activateSubService(this)" onclick="activateSubService(this)">
-                    <div class="svc-sub-line absolute bottom-0 left-0 h-[1px] bg-alien transition-all duration-500 {% if forloop.first %}w-full{% else %}w-0{% endif %}"></div>
-
-                    <div class="flex items-center justify-between gap-6">
-                        <div class="flex items-baseline gap-6 md:gap-10">
-                            <span class="svc-sub-num text-xs font-mono transition-colors duration-300 {% if forloop.first %}text-alien{% else %}text-zinc-500{% endif %}">
-                                0{{ forloop.counter }}
-                            </span>
-                            <h3 class="svc-sub-title text-2xl sm:text-4xl font-light tracking-tight transition-all duration-300 {% if forloop.first %}text-alien translate-x-2{% else %}text-white/80{% endif %}">
-                                {{ sub.name }}
-                            </h3>
-                        </div>
-
-                        <div class="flex items-center gap-4 shrink-0">
-                            {% if sub.delivery_time %}
-                            <span class="hidden sm:inline text-xs font-mono text-zinc-500">{{ sub.delivery_time }}</span>
-                            {% endif %}
-                            <span class="svc-sub-icon w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 {% if forloop.first %}bg-alien text-black border-alien{% else %}border-white/15 text-white{% endif %}">
-                                <i data-lucide="plus" class="w-4 h-4"></i>
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="svc-sub-body overflow-hidden transition-all duration-500 pl-10 md:pl-16 {% if forloop.first %}max-h-96 opacity-100{% else %}max-h-0 opacity-0{% endif %}">
-                        <p class="text-sm md:text-base text-zinc-300 max-w-2xl leading-relaxed pt-4">
-                            {{ sub.description }}
+                        <p class="text-sm text-zinc-500 mt-6
+                                  leading-relaxed max-w-sm">
+                            A complete engineering approach designed to
+                            transform complex challenges into meaningful
+                            digital solutions.
                         </p>
 
-                        {% if sub.modules.all %}
-                        <div class="flex flex-wrap gap-2 pt-5">
-                            {% for mod in sub.modules.all %}
-                            <span class="text-[11px] font-mono text-alien/90 border border-alien/25 bg-alien/5 px-3 py-1 rounded-full">
-                                {{ mod.name }}
+                        <div class="w-16 h-px bg-alien mt-10"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="lg:col-span-8">
+
+                    <div class="text-xl md:text-3xl lg:text-[38px]
+                                font-light leading-[1.55] text-zinc-200
+                                tracking-tight">
+
+                        {{ service.description|linebreaks }}
+
+                    </div>
+
+
+                    <!-- ADVANTAGES -->
+
+                    {% if service.advantage_1 or service.advantage_2 %}
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2
+                                gap-6 mt-20">
+
+                        {% if service.advantage_1 %}
+
+                        <div class="group p-8 rounded-2xl
+                                    border border-white/10 bg-white/[0.025]
+                                    hover:border-alien/40
+                                    transition-all duration-500">
+
+                            <span class="text-xs font-mono text-alien">
+                                ADVANTAGE / 01
                             </span>
-                            {% endfor %}
+
+                            <h3 class="text-2xl font-light mt-8
+                                       text-white leading-snug">
+                                {{ service.advantage_1 }}
+                            </h3>
+
+                            <div class="mt-10 w-10 h-px bg-alien
+                                        group-hover:w-full transition-all duration-500">
+                            </div>
+
                         </div>
+
                         {% endif %}
 
-                        <div class="flex flex-wrap items-center justify-between gap-4 pt-6">
-                            <span class="text-xs font-mono text-zinc-400">{{ sub.price_range }}</span>
-                            <button type="button" onclick="event.stopPropagation(); toggleContactModal(true)"
-                                class="inline-flex items-center gap-2 text-xs font-medium text-alien hover:text-white uppercase tracking-[0.2em] transition-colors">
-                                <span>Inquire about {{ sub.name }}</span>
-                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                            </button>
+
+                        {% if service.advantage_2 %}
+
+                        <div class="group p-8 rounded-2xl
+                                    border border-white/10 bg-white/[0.025]
+                                    hover:border-alien/40
+                                    transition-all duration-500">
+
+                            <span class="text-xs font-mono text-alien">
+                                ADVANTAGE / 02
+                            </span>
+
+                            <h3 class="text-2xl font-light mt-8
+                                       text-white leading-snug">
+                                {{ service.advantage_2 }}
+                            </h3>
+
+                            <div class="mt-10 w-10 h-px bg-alien
+                                        group-hover:w-full transition-all duration-500">
+                            </div>
+
                         </div>
+
+                        {% endif %}
+
                     </div>
+
+                    {% endif %}
+
                 </div>
-                {% empty %}
-                <p class="py-12 text-zinc-500 text-sm">Contact our team for custom deliverables in this discipline.</p>
-                {% endfor %}
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- ========================= CLOSING CTA ======================== -->
-    <section class="py-24 md:py-32">
-        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-10">
-            <div>
-                <p class="text-xs font-medium text-alien uppercase tracking-[0.25em] mb-3">Next Step</p>
-                <h2 class="text-3xl md:text-5xl font-light text-white tracking-tight">
-                    Ready to build with {{ service.name }}?
-                </h2>
+
+    <!-- ================= CAPABILITIES ================= -->
+
+    <section id="capabilities" class="relative z-10 py-28 md:py-36
+                    border-t border-white/10">
+
+        <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+
+            <!-- HEADER -->
+
+            <div class="flex flex-col md:flex-row
+                        md:items-end justify-between gap-10 mb-20">
+
+                <div>
+
+                    <span class="text-xs text-alien uppercase
+                                 tracking-[0.3em] font-medium">
+                        02 / What We Deliver
+                    </span>
+
+                    <h2 class="text-4xl sm:text-6xl md:text-7xl
+                               font-light tracking-[-0.05em]
+                               mt-7 leading-none">
+
+                        Capabilities<span class="text-alien">.</span>
+
+                    </h2>
+
+                    <p class="text-sm md:text-base text-zinc-500 mt-6 max-w-lg">
+                        Explore the specialized disciplines and technical
+                        modules that make up our {{ service.name }} offering.
+                    </p>
+
+                </div>
+
+
+                <div class="flex items-center gap-4">
+
+                    <span class="text-5xl font-light text-white
+                                 tracking-tight tabular-nums">
+                        {{ sub_services|length|stringformat:"02d" }}
+                    </span>
+
+                    <div class="text-[10px] uppercase tracking-[0.2em]
+                                text-zinc-500 leading-relaxed">
+                        Specialized<br>Capabilities
+                    </div>
+
+                </div>
+
             </div>
-            <button type="button" onclick="toggleContactModal(true)"
-                class="inline-flex items-center gap-3 px-9 py-4 rounded-full bg-alien text-black font-semibold text-sm hover:bg-white transition-colors shrink-0">
-                <span>Schedule a Consultation</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
+
+
+            <!-- ACCORDION -->
+
+            <div id="svc-sub-list" class="border-t border-white/15">
+
+                {% for sub in sub_services %}
+
+                <article class="svc-sub-row border-b border-white/10
+                                transition-colors duration-300
+                                {% if forloop.first %}is-active{% endif %}">
+
+                    <!-- ROW HEADER -->
+
+                    <button type="button" class="svc-sub-trigger w-full text-left
+                                   py-8 md:py-11
+                                   flex items-center justify-between gap-6
+                                   group" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                        aria-controls="svc-body-{{ forloop.counter }}"
+                        onclick="activateSubService(this.closest('.svc-sub-row'))">
+
+                        <div class="flex items-center gap-6 md:gap-12">
+
+                            <span class="svc-sub-num text-xs font-mono
+                                         text-zinc-600 transition-colors">
+                                / {{ forloop.counter|stringformat:"02d" }}
+                            </span>
+
+                            <h3 class="svc-sub-title text-xl sm:text-3xl
+                                       md:text-4xl font-light
+                                       tracking-tight text-zinc-300
+                                       group-hover:text-white transition-colors">
+
+                                {{ sub.name }}
+
+                            </h3>
+
+                        </div>
+
+
+                        <div class="flex items-center gap-6 shrink-0">
+
+                            {% if sub.delivery_time %}
+
+                            <span class="hidden md:block text-xs
+                                         font-mono text-zinc-600">
+                                {{ sub.delivery_time }}
+                            </span>
+
+                            {% endif %}
+
+                            <span class="svc-sub-icon w-11 h-11
+                                         rounded-full border border-white/15
+                                         flex items-center justify-center
+                                         text-zinc-400 transition-all duration-300">
+
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+
+                            </span>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- ACCORDION CONTENT -->
+
+                    <div id="svc-body-{{ forloop.counter }}"
+                        class="svc-sub-body grid transition-all duration-500
+                                {% if forloop.first %}grid-rows-[1fr] opacity-100{% else %}grid-rows-[0fr] opacity-0{% endif %}">
+
+                        <div class="overflow-hidden">
+
+                            <div class="pl-0 md:pl-[calc(3rem+3rem)]
+                                        pb-10 md:pb-14">
+
+                                <div class="max-w-3xl">
+
+                                    <p class="text-base md:text-lg
+                                              text-zinc-400 font-light
+                                              leading-[1.9]">
+                                        {{ sub.description }}
+                                    </p>
+
+
+                                    <!-- MODULES -->
+
+                                    {% if sub.modules.all %}
+
+                                    <div class="mt-8">
+
+                                        <span class="text-[10px]
+                                                     uppercase tracking-[0.25em]
+                                                     text-zinc-600 block mb-4">
+                                            Included Modules
+                                        </span>
+
+                                        <div class="flex flex-wrap gap-2">
+
+                                            {% for mod in sub.modules.all %}
+
+                                            <span class="px-4 py-2
+                                                         rounded-full
+                                                         border border-white/10
+                                                         bg-white/[0.025]
+                                                         text-xs font-mono
+                                                         text-zinc-300
+                                                         hover:border-alien/50
+                                                         hover:text-alien
+                                                         transition">
+
+                                                {{ mod.name }}
+
+                                            </span>
+
+                                            {% endfor %}
+
+                                        </div>
+
+                                    </div>
+
+                                    {% endif %}
+
+
+                                    <!-- PRICE / INQUIRY -->
+
+                                    <div class="flex flex-col sm:flex-row
+                                                sm:items-center justify-between
+                                                gap-6 mt-10 pt-7
+                                                border-t border-white/10">
+
+                                        <div>
+
+                                            <span class="text-[10px]
+                                                         uppercase tracking-[0.2em]
+                                                         text-zinc-600 block mb-2">
+                                                Investment
+                                            </span>
+
+                                            <span class="text-sm
+                                                         font-mono text-zinc-300">
+                                                {{ sub.price_range|default:"Custom Quote" }}
+                                            </span>
+
+                                        </div>
+
+
+                                        <button type="button"
+                                            onclick="event.stopPropagation(); toggleContactModal(true)" class="group inline-flex items-center
+                                                       justify-center gap-3
+                                                       px-6 py-3 rounded-full
+                                                       border border-alien/30
+                                                       text-alien text-xs
+                                                       uppercase tracking-[0.15em]
+                                                       hover:bg-alien hover:text-black
+                                                       transition-all duration-300">
+
+                                            Inquire About This
+
+                                            <i data-lucide="arrow-up-right" class="w-4 h-4
+                                                      group-hover:translate-x-1
+                                                      group-hover:-translate-y-1
+                                                      transition-transform"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% empty %}
+
+                <div class="py-20 text-center">
+
+                    <i data-lucide="layers" class="w-8 h-8 text-zinc-600 mx-auto mb-5"></i>
+
+                    <p class="text-zinc-400 text-sm">
+                        Contact our team for custom deliverables in this discipline.
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
         </div>
+
     </section>
+
+
+    <!-- ================= FINAL CTA ================= -->
+
+    <section class="relative z-10 py-28 md:py-40 border-t border-white/10">
+
+        <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+
+            <div class="relative overflow-hidden rounded-[28px]
+                        border border-white/10
+                        bg-gradient-to-br from-[#111b16]
+                        via-[#0b0e0c] to-[#080808]
+                        p-9 md:p-20">
+
+                <!-- GLOW -->
+
+                <div class="absolute -right-20 -top-40
+                            w-[500px] h-[500px]
+                            rounded-full bg-alien/[0.09]
+                            blur-[120px] pointer-events-none">
+                </div>
+
+
+                <div class="relative z-10 grid grid-cols-1
+                            lg:grid-cols-12 gap-12 items-end">
+
+                    <div class="lg:col-span-8">
+
+                        <span class="text-xs uppercase
+                                     tracking-[0.3em] text-alien">
+                            03 / Let's Build Something
+                        </span>
+
+                        <h2 class="text-4xl md:text-6xl lg:text-7xl
+                                   font-light tracking-[-0.055em]
+                                   leading-[1.05] mt-8">
+
+                            Have an idea?
+                            <br>
+
+                            <span class="text-zinc-500">
+                                Let's engineer it.
+                            </span>
+
+                        </h2>
+
+                        <p class="text-sm md:text-base text-zinc-400
+                                  mt-8 max-w-lg leading-relaxed">
+
+                            Tell us what you're trying to build.
+                            Our team will help you explore the right
+                            technical approach.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="lg:col-span-4 lg:flex lg:justify-end">
+
+                        <button type="button" onclick="toggleContactModal(true)" class="group w-full sm:w-auto
+                                       inline-flex items-center
+                                       justify-center gap-5
+                                       bg-alien text-black
+                                       px-8 py-5 rounded-full
+                                       font-semibold text-sm
+                                       hover:bg-white
+                                       transition-all duration-300">
+
+                            Start a Conversation
+
+                            <i data-lucide="arrow-up-right" class="w-5 h-5
+                                      group-hover:translate-x-1
+                                      group-hover:-translate-y-1
+                                      transition-transform"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
 </div>
 
+
+<!-- ================= INTERACTIONS ================= -->
+
 <script>
+
     function activateSubService(activeRow) {
-        document.querySelectorAll('.svc-sub-row').forEach(row => {
-            const isAct = row === activeRow;
-            const line = row.querySelector('.svc-sub-line');
-            const num = row.querySelector('.svc-sub-num');
-            const title = row.querySelector('.svc-sub-title');
-            const icon = row.querySelector('.svc-sub-icon');
+
+        if (!activeRow) return;
+
+        const rows = document.querySelectorAll('.svc-sub-row');
+
+        rows.forEach(row => {
+
+            const isActive = row === activeRow;
+
+            const trigger = row.querySelector('.svc-sub-trigger');
             const body = row.querySelector('.svc-sub-body');
-            if (line) { line.classList.toggle('w-full', isAct); line.classList.toggle('w-0', !isAct); }
-            if (num) { num.classList.toggle('text-alien', isAct); num.classList.toggle('text-zinc-500', !isAct); }
-            if (title) {
-                title.classList.toggle('text-alien', isAct);
-                title.classList.toggle('translate-x-2', isAct);
-                title.classList.toggle('text-white/80', !isAct);
+            const title = row.querySelector('.svc-sub-title');
+            const number = row.querySelector('.svc-sub-num');
+            const icon = row.querySelector('.svc-sub-icon');
+
+            if (trigger) {
+                trigger.setAttribute(
+                    'aria-expanded',
+                    isActive ? 'true' : 'false'
+                );
             }
-            if (icon) {
-                icon.classList.toggle('bg-alien', isAct);
-                icon.classList.toggle('text-black', isAct);
-                icon.classList.toggle('border-alien', isAct);
-                icon.classList.toggle('border-white/15', !isAct);
-                icon.classList.toggle('text-white', !isAct);
-            }
+
             if (body) {
-                body.classList.toggle('max-h-96', isAct);
-                body.classList.toggle('opacity-100', isAct);
-                body.classList.toggle('max-h-0', !isAct);
-                body.classList.toggle('opacity-0', !isAct);
+                body.classList.toggle(
+                    'grid-rows-[1fr]',
+                    isActive
+                );
+
+                body.classList.toggle(
+                    'grid-rows-[0fr]',
+                    !isActive
+                );
+
+                body.classList.toggle(
+                    'opacity-100',
+                    isActive
+                );
+
+                body.classList.toggle(
+                    'opacity-0',
+                    !isActive
+                );
             }
+
+            if (title) {
+                title.classList.toggle(
+                    'text-white',
+                    isActive
+                );
+
+                title.classList.toggle(
+                    'text-zinc-300',
+                    !isActive
+                );
+
+                title.classList.toggle(
+                    'text-alien',
+                    isActive
+                );
+            }
+
+            if (number) {
+                number.classList.toggle(
+                    'text-alien',
+                    isActive
+                );
+
+                number.classList.toggle(
+                    'text-zinc-600',
+                    !isActive
+                );
+            }
+
+            if (icon) {
+                icon.classList.toggle(
+                    'bg-alien',
+                    isActive
+                );
+
+                icon.classList.toggle(
+                    'border-alien',
+                    isActive
+                );
+
+                icon.classList.toggle(
+                    'text-black',
+                    isActive
+                );
+
+                icon.classList.toggle(
+                    'border-white/15',
+                    !isActive
+                );
+
+                icon.classList.toggle(
+                    'text-zinc-400',
+                    !isActive
+                );
+
+                icon.innerHTML = isActive
+                    ? '<i data-lucide="minus" class="w-4 h-4"></i>'
+                    : '<i data-lucide="plus" class="w-4 h-4"></i>';
+            }
+
+            row.classList.toggle(
+                'is-active',
+                isActive
+            );
+
         });
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
     }
+
 </script>
+
 {% endblock %}
