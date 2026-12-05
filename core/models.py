@@ -95,6 +95,21 @@ class AboutUs(models.Model):
         return self.heading
 
 
+class HomeManifesto(models.Model):
+    title = models.CharField(max_length=100, default="Who We Are", help_text="Small label on the left (e.g. 'Who We Are').")
+    statement = models.TextField(help_text="Large manifesto heading displayed on the right.")
+    is_active = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+        verbose_name = "Home Manifesto / Intro"
+        verbose_name_plural = "Home Manifestos / Intros"
+
+    def __str__(self):
+        return f"{self.title}: {self.statement[:50]}"
+
+
 # -------------------------
 # HERO SLIDER SECTION
 # -------------------------        

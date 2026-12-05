@@ -94,19 +94,35 @@
 <!-- ========================= ABOUT (Interactive Scroll-Scrubbed Manifesto & Pillars) ======================== -->
 <section id="about-interactive" class="relative py-28 md:py-40 bg-gradient-to-b from-[#030303]/85 via-[#030303]/60 to-[#030303]/85">
     <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+        {% for item in manifestos %}
+        <div class="manifesto-block grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
             <div class="lg:col-span-4">
-                <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Who We Are</span>
+                <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">{{ item.title }}</span>
                 <div class="h-[2px] w-16 bg-white/10 overflow-hidden">
-                    <div id="about-scroll-bar" class="h-full bg-alien origin-left scale-x-0 transition-transform duration-150"></div>
+                    <div class="about-scroll-bar h-full bg-alien origin-left scale-x-0 transition-transform duration-150"></div>
                 </div>
             </div>
             <div class="lg:col-span-8">
-                <h2 id="scrub-manifesto" class="text-3xl sm:text-5xl md:text-6xl font-light text-white leading-[1.12] tracking-tight">
+                <h2 class="scrub-manifesto text-3xl sm:text-5xl md:text-6xl font-light text-white leading-[1.12] tracking-tight">
+                    {{ item.statement }}
+                </h2>
+            </div>
+        </div>
+        {% empty %}
+        <div class="manifesto-block grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+            <div class="lg:col-span-4">
+                <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Who We Are</span>
+                <div class="h-[2px] w-16 bg-white/10 overflow-hidden">
+                    <div class="about-scroll-bar h-full bg-alien origin-left scale-x-0 transition-transform duration-150"></div>
+                </div>
+            </div>
+            <div class="lg:col-span-8">
+                <h2 class="scrub-manifesto text-3xl sm:text-5xl md:text-6xl font-light text-white leading-[1.12] tracking-tight">
                     We design and engineer resilient software, AI, and cloud platforms for ambitious teams.
                 </h2>
             </div>
         </div>
+        {% endfor %}
 
         <div class="border-t border-white/10" id="about-pillars">
             {% for about in about_us %}
@@ -172,34 +188,40 @@
         });
     }
 
-    // Scroll-Scrubbed Word-by-Word Manifesto Illumination
+    // Scroll-Scrubbed Word-by-Word Manifesto Illumination (supports multiple blocks)
     (function() {
-        const heading = document.getElementById('scrub-manifesto');
-        const bar = document.getElementById('about-scroll-bar');
-        const sec = document.getElementById('about-interactive');
-        if (!heading || !sec) return;
+        const blocks = Array.from(document.querySelectorAll('.manifesto-block'));
+        if (!blocks.length) return;
 
-        const words = (heading.textContent || '').trim().split(/\s+/);
-        heading.textContent = '';
-        const spans = words.map((w, i) => {
-            const s = document.createElement('span');
-            s.textContent = w + (i < words.length - 1 ? ' ' : '');
-            s.style.opacity = '0.22';
-            s.style.transition = 'opacity 0.25s ease';
-            heading.appendChild(s);
-            return s;
-        });
+        const items = blocks.map(block => {
+            const heading = block.querySelector('.scrub-manifesto');
+            const bar = block.querySelector('.about-scroll-bar');
+            if (!heading) return null;
+            const words = (heading.textContent || '').trim().split(/\s+/);
+            heading.textContent = '';
+            const spans = words.map((w, i) => {
+                const s = document.createElement('span');
+                s.textContent = w + (i < words.length - 1 ? ' ' : '');
+                s.style.opacity = '0.22';
+                s.style.transition = 'opacity 0.25s ease';
+                heading.appendChild(s);
+                return s;
+            });
+            return { heading, bar, spans };
+        }).filter(Boolean);
 
         let raf = null;
         function updateScrub() {
             raf = null;
-            const rect = heading.getBoundingClientRect();
             const vh = window.innerHeight;
-            const p = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.55)));
-            if (bar) bar.style.transform = `scaleX(${p.toFixed(3)})`;
-            const litCount = Math.floor(p * spans.length);
-            spans.forEach((s, i) => {
-                s.style.opacity = i <= litCount ? '1' : '0.22';
+            items.forEach(({ heading, bar, spans }) => {
+                const rect = heading.getBoundingClientRect();
+                const p = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.55)));
+                if (bar) bar.style.transform = `scaleX(${p.toFixed(3)})`;
+                const litCount = Math.floor(p * spans.length);
+                spans.forEach((s, i) => {
+                    s.style.opacity = i <= litCount ? '1' : '0.22';
+                });
             });
         }
         window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(updateScrub); }, { passive: true });

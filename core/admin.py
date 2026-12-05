@@ -7,7 +7,7 @@ from .models import (
     Project, LabExperiment,
     Service, SubService, BusinessTeamMember, Testimonial,
     Location, ContactMessage, ContactInfo,
-    ClientLogo, AboutUs,
+    ClientLogo, AboutUs, HomeManifesto,
     CompanyPage, PageSection, CTA,
     AboutUsPage, AboutUsSection, AboutUsGalleryImage,
     WhatsNewItem, CustomerStory, EventItem,
@@ -500,6 +500,19 @@ class AboutUsAdmin(admin.ModelAdmin):
         (None, {
             'fields': ('heading', 'subheading', 'image', 'order'),
              'description': "<strong>Impacts:</strong> The 'About Us' summary section on the Home Page."
+        }),
+    )
+
+
+@admin.register(HomeManifesto)
+class HomeManifestoAdmin(admin.ModelAdmin):
+    list_display = ("title", "statement", "is_active", "order")
+    list_editable = ("is_active", "order")
+    list_filter = ("is_active",)
+    fieldsets = (
+        (None, {
+            'fields': ('title', 'statement', 'is_active', 'order'),
+            'description': "<strong>Impacts:</strong> The 'Who We Are' manifesto block(s) above the About pillars on the Home Page. Add multiple entries to display more than one."
         }),
     )
     

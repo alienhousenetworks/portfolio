@@ -3,7 +3,7 @@ import json
 from .models import (
     SiteConfiguration, HeroSection, ServiceModule, 
     BusinessTeamMember, ClientTicker, TacticalAdvantage, 
-    Project, LabExperiment, AboutUs, ClientLogo, Testimonial,
+    Project, LabExperiment, AboutUs, HomeManifesto, ClientLogo, Testimonial,
     TrainingIntroSection, Location, JobField
 )
 
@@ -20,6 +20,7 @@ def index(request):
     # Note: 'config' and 'all_services' are now handled by the context processor!
     # You only need to fetch data specific to the BODY of the index page.
     about_us = AboutUs.objects.all()
+    manifestos = HomeManifesto.objects.filter(is_active=True)
     site_config = SiteConfiguration.objects.first()
     services = Service.objects.filter(is_active=True).prefetch_related('sub_services')
     hero = HeroSection.objects.first()
@@ -45,6 +46,7 @@ def index(request):
         'config': site_config,
         'services': services,
         "about_us" : about_us,
+        "manifestos": manifestos,
         "client_logos" : clients_logo,
         "testimonials": testimonials,
         "training_section": training_section,
