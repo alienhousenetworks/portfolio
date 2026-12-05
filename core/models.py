@@ -208,6 +208,22 @@ class TacticalAdvantage(models.Model):
         return self.title
 
 
+class ProcessStep(models.Model):
+    title = models.CharField(max_length=100, help_text="Step title (e.g. 'Discovery').")
+    description = models.TextField(help_text="Description of this step.")
+    icon_name = models.CharField(max_length=50, default="compass", blank=True, help_text="Lucide icon name (e.g. 'compass', 'layers', 'code-2', 'rocket').")
+    is_active = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'id']
+        verbose_name = "Process Step"
+        verbose_name_plural = "Process Steps"
+
+    def __str__(self):
+        return f"{self.order:02d} - {self.title}"
+
+
 
 
 

@@ -3,7 +3,7 @@ import json
 from .models import (
     SiteConfiguration, HeroSection, ServiceModule, 
     BusinessTeamMember, ClientTicker, TacticalAdvantage, 
-    Project, LabExperiment, AboutUs, HomeManifesto, ClientLogo, Testimonial,
+    Project, LabExperiment, AboutUs, HomeManifesto, ProcessStep, ClientLogo, Testimonial,
     TrainingIntroSection, Location, JobField
 )
 
@@ -27,6 +27,7 @@ def index(request):
     team = BusinessTeamMember.objects.all()
     ticker_items = ClientTicker.objects.all()
     tactics = TacticalAdvantage.objects.all()
+    process_steps = ProcessStep.objects.filter(is_active=True)
     projects = Project.objects.all()
     experiments = LabExperiment.objects.all()
     experiments = LabExperiment.objects.all()
@@ -41,6 +42,7 @@ def index(request):
         'team': team,
         'ticker_items': ticker_items,
         'tactics': tactics,
+        'process_steps': process_steps,
         'projects': projects,
         'experiments': experiments,
         'config': site_config,

@@ -7,7 +7,7 @@ from .models import (
     Project, LabExperiment,
     Service, SubService, BusinessTeamMember, Testimonial,
     Location, ContactMessage, ContactInfo,
-    ClientLogo, AboutUs, HomeManifesto,
+    ClientLogo, AboutUs, HomeManifesto, ProcessStep,
     CompanyPage, PageSection, CTA,
     AboutUsPage, AboutUsSection, AboutUsGalleryImage,
     WhatsNewItem, CustomerStory, EventItem,
@@ -513,6 +513,19 @@ class HomeManifestoAdmin(admin.ModelAdmin):
         (None, {
             'fields': ('title', 'statement', 'is_active', 'order'),
             'description': "<strong>Impacts:</strong> The 'Who We Are' manifesto block(s) above the About pillars on the Home Page. Add multiple entries to display more than one."
+        }),
+    )
+
+
+@admin.register(ProcessStep)
+class ProcessStepAdmin(admin.ModelAdmin):
+    list_display = ("title", "icon_name", "is_active", "order")
+    list_editable = ("is_active", "order")
+    list_filter = ("is_active",)
+    fieldsets = (
+        (None, {
+            'fields': ('title', 'description', 'icon_name', 'is_active', 'order'),
+            'description': "<strong>Impacts:</strong> The 'How We Work / Process' steps on the Home Page."
         }),
     )
     

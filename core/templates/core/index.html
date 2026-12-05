@@ -399,61 +399,288 @@
 
 <!-- ========================= WHY ALIENHOUSE (TACTICAL ADVANTAGES) ======================== -->
 {% if tactics %}
-<section class="relative py-28 md:py-36 bg-[#030303]/75 border-t border-white/10">
+<section id="why-alienhouse" class="relative py-28 md:py-36 bg-[#030303]/80 border-t border-white/10 overflow-hidden">
+    <style>
+        .tactic-card {
+            position: relative;
+            background: rgba(10, 12, 11, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.45s ease,
+                        opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tactic-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                420px circle at var(--mx, 50%) var(--my, 50%),
+                rgba(0, 255, 65, 0.14),
+                transparent 65%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .tactic-card:hover::before {
+            opacity: 1;
+        }
+        .tactic-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 255, 65, 0.4);
+            box-shadow: 0 24px 60px -20px rgba(0, 255, 65, 0.14);
+        }
+        .tactic-card.is-hidden-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+    </style>
+
     <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div class="mb-16">
-            <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Why AlienHouse</span>
-            <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
-                Built for speed, security, and scale.
-            </h2>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div>
+                <div class="inline-flex items-center gap-2.5 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span>
+                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em]">Why AlienHouse</span>
+                </div>
+                <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                    Built for speed, security, and scale.
+                </h2>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-mono text-zinc-400 uppercase tracking-[0.2em] border border-white/10 bg-white/[0.02] px-4 py-2 rounded-full self-start md:self-auto">
+                <span class="text-alien">{{ tactics|length|stringformat:"02d" }}</span>
+                <span>Core Capabilities</span>
+            </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pt-10 border-t border-white/10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="tactics-grid">
             {% for tactic in tactics %}
-            <div>
-                <i data-lucide="{{ tactic.icon_name|default:'zap' }}" class="w-6 h-6 text-alien mb-5"></i>
-                <h3 class="text-xl font-medium text-white mb-3">{{ tactic.title }}</h3>
-                <p class="text-zinc-400 text-sm md:text-base leading-relaxed">{{ tactic.description }}</p>
-            </div>
+            <article class="tactic-card is-hidden-reveal group rounded-2xl border border-white/10 p-8 flex flex-col justify-between overflow-hidden"
+                     style="transition-delay: {{ forloop.counter0 }}00ms;">
+                <div>
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="w-12 h-12 rounded-xl bg-alien/10 border border-alien/25 flex items-center justify-center text-alien group-hover:bg-alien group-hover:text-black group-hover:scale-105 transition-all duration-300">
+                            <i data-lucide="{{ tactic.icon_name|default:'zap' }}" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-xs font-mono text-zinc-500 group-hover:text-alien transition-colors duration-300">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+                    </div>
+
+                    <h3 class="text-xl md:text-2xl font-medium text-white mb-3 tracking-tight group-hover:text-alien transition-colors duration-300">
+                        {{ tactic.title }}
+                    </h3>
+                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed group-hover:text-zinc-300 transition-colors duration-300">
+                        {{ tactic.description }}
+                    </p>
+                </div>
+
+                <!-- Animated bottom hairline -->
+                <div class="mt-8 pt-4 border-t border-white/5 relative">
+                    <div class="absolute top-0 left-0 h-[1px] w-0 bg-gradient-to-r from-alien via-alien/60 to-transparent group-hover:w-full transition-all duration-500"></div>
+                    <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 group-hover:text-alien/90 transition-colors duration-300">
+                        Enterprise Standard
+                    </span>
+                </div>
+            </article>
             {% endfor %}
         </div>
     </div>
+
+    <script>
+        (function() {
+            const cards = document.querySelectorAll('#tactics-grid .tactic-card');
+            if (!cards.length) return;
+
+            // Cursor-tracking radial spotlight per card
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                });
+            });
+
+            // Staggered scroll reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('is-hidden-reveal');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            cards.forEach(card => observer.observe(card));
+        })();
+    </script>
 </section>
 {% endif %}
 
-<!-- ========================= HOW WE WORK (PROCESS) ======================== -->
-<section class="relative py-28 md:py-36 bg-[#030303]/80 border-t border-white/10">
+<!-- ========================= HOW WE WORK (INTERACTIVE ENTERPRISE PROCESS PIPELINE) ======================== -->
+<section id="process" class="relative py-28 md:py-36 bg-[#030303]/85 border-t border-white/10 overflow-hidden">
+    <style>
+        .process-step-card {
+            position: relative;
+            background: rgba(10, 12, 11, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.45s ease,
+                        opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .process-step-card.is-active,
+        .process-step-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 255, 65, 0.45);
+            box-shadow: 0 24px 60px -20px rgba(0, 255, 65, 0.16);
+        }
+        .process-step-card.is-hidden-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+    </style>
+
     <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div class="mb-16">
-            <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Process</span>
-            <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
-                From idea to production.
-            </h2>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div>
+                <div class="inline-flex items-center gap-2.5 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span>
+                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em]">Process</span>
+                </div>
+                <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                    From idea to production.
+                </h2>
+            </div>
+            <div class="text-xs font-mono text-zinc-400 uppercase tracking-[0.2em] border border-white/10 bg-white/[0.02] px-4 py-2 rounded-full self-start md:self-auto">
+                Step <span id="process-active-num" class="text-alien">01</span> /
+                <span>{% if process_steps %}{{ process_steps|length|stringformat:"02d" }}{% else %}04{% endif %}</span>
+            </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pt-10 border-t border-white/10">
-            <div>
-                <span class="text-xs font-mono text-alien block mb-4">01</span>
-                <h3 class="text-xl font-medium text-white mb-2">Discovery</h3>
-                <p class="text-zinc-400 text-sm leading-relaxed">We align on business goals, technical constraints, and user needs before writing code.</p>
-            </div>
-            <div>
-                <span class="text-xs font-mono text-alien block mb-4">02</span>
-                <h3 class="text-xl font-medium text-white mb-2">Architecture</h3>
-                <p class="text-zinc-400 text-sm leading-relaxed">Clean system design, scalable data models, and security-first infrastructure blueprints.</p>
-            </div>
-            <div>
-                <span class="text-xs font-mono text-alien block mb-4">03</span>
-                <h3 class="text-xl font-medium text-white mb-2">Engineering</h3>
-                <p class="text-zinc-400 text-sm leading-relaxed">Iterative sprints with weekly demos, automated testing, and production-grade code.</p>
-            </div>
-            <div>
-                <span class="text-xs font-mono text-alien block mb-4">04</span>
-                <h3 class="text-xl font-medium text-white mb-2">Launch &amp; Scale</h3>
-                <p class="text-zinc-400 text-sm leading-relaxed">Zero-downtime deployment, observability, and continuous optimization as you grow.</p>
-            </div>
+        <!-- Connected horizontal progress track (desktop) -->
+        <div class="hidden lg:block relative h-[2px] w-full bg-white/10 mb-10 overflow-hidden rounded-full">
+            <div id="process-progress-fill" class="h-full bg-gradient-to-r from-alien/60 via-alien to-alien transition-all duration-500 ease-out" style="width: 25%;"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="process-grid">
+            {% for step in process_steps %}
+            <article class="process-step-card is-hidden-reveal {% if forloop.first %}is-active{% endif %} group cursor-pointer rounded-2xl border border-white/10 p-7 flex flex-col justify-between"
+                     data-step-index="{{ forloop.counter }}"
+                     style="transition-delay: {{ forloop.counter0 }}00ms;"
+                     onmouseenter="activateProcessStep(this)" onclick="activateProcessStep(this)">
+                <div>
+                    <div class="flex items-center justify-between mb-7">
+                        <span class="process-step-badge inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-mono border transition-all duration-300 {% if forloop.first %}bg-alien text-black border-alien font-semibold{% else %}bg-white/5 text-alien border-white/10{% endif %}">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-zinc-400 group-hover:text-alien group-hover:border-alien/35 transition-all duration-300">
+                            <i data-lucide="{{ step.icon_name|default:'compass' }}" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl md:text-2xl font-medium text-white mb-3 tracking-tight group-hover:text-alien transition-colors duration-300">
+                        {{ step.title }}
+                    </h3>
+                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed group-hover:text-zinc-300 transition-colors duration-300">
+                        {{ step.description }}
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500">
+                    <span>Phase {{ forloop.counter|stringformat:"02d" }}</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-alien opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></i>
+                </div>
+            </article>
+            {% empty %}
+            <article class="process-step-card is-hidden-reveal is-active group cursor-pointer rounded-2xl border border-white/10 p-7 flex flex-col justify-between" data-step-index="1" onmouseenter="activateProcessStep(this)" onclick="activateProcessStep(this)">
+                <div>
+                    <div class="flex items-center justify-between mb-7">
+                        <span class="process-step-badge inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-mono border bg-alien text-black border-alien font-semibold">01</span>
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-zinc-400 group-hover:text-alien"><i data-lucide="compass" class="w-4 h-4"></i></div>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-white mb-3 tracking-tight">Discovery</h3>
+                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed">We align on business goals, technical constraints, and user needs before writing code.</p>
+                </div>
+            </article>
+            <article class="process-step-card is-hidden-reveal group cursor-pointer rounded-2xl border border-white/10 p-7 flex flex-col justify-between" data-step-index="2" onmouseenter="activateProcessStep(this)" onclick="activateProcessStep(this)">
+                <div>
+                    <div class="flex items-center justify-between mb-7">
+                        <span class="process-step-badge inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-mono border bg-white/5 text-alien border-white/10">02</span>
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-zinc-400 group-hover:text-alien"><i data-lucide="layers" class="w-4 h-4"></i></div>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-white mb-3 tracking-tight">Architecture</h3>
+                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed">Clean system design, scalable data models, and security-first infrastructure blueprints.</p>
+                </div>
+            </article>
+            <article class="process-step-card is-hidden-reveal group cursor-pointer rounded-2xl border border-white/10 p-7 flex flex-col justify-between" data-step-index="3" onmouseenter="activateProcessStep(this)" onclick="activateProcessStep(this)">
+                <div>
+                    <div class="flex items-center justify-between mb-7">
+                        <span class="process-step-badge inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-mono border bg-white/5 text-alien border-white/10">03</span>
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-zinc-400 group-hover:text-alien"><i data-lucide="code-2" class="w-4 h-4"></i></div>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-white mb-3 tracking-tight">Engineering</h3>
+                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed">Iterative sprints with weekly demos, automated testing, and production-grade code.</p>
+                </div>
+            </article>
+            <article class="process-step-card is-hidden-reveal group cursor-pointer rounded-2xl border border-white/10 p-7 flex flex-col justify-between" data-step-index="4" onmouseenter="activateProcessStep(this)" onclick="activateProcessStep(this)">
+                <div>
+                    <div class="flex items-center justify-between mb-7">
+                        <span class="process-step-badge inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-mono border bg-white/5 text-alien border-white/10">04</span>
+                        <div class="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-zinc-400 group-hover:text-alien"><i data-lucide="rocket" class="w-4 h-4"></i></div>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-medium text-white mb-3 tracking-tight">Launch &amp; Scale</h3>
+                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed">Zero-downtime deployment, observability, and continuous optimization as you grow.</p>
+                </div>
+            </article>
+            {% endfor %}
         </div>
     </div>
+
+    <script>
+        function activateProcessStep(activeCard) {
+            const cards = Array.from(document.querySelectorAll('#process-grid .process-step-card'));
+            const fill = document.getElementById('process-progress-fill');
+            const num = document.getElementById('process-active-num');
+            const idx = Math.max(1, parseInt(activeCard.dataset.stepIndex || '1', 10));
+
+            cards.forEach(card => {
+                const isAct = card === activeCard;
+                card.classList.toggle('is-active', isAct);
+                const badge = card.querySelector('.process-step-badge');
+                if (badge) {
+                    badge.classList.toggle('bg-alien', isAct);
+                    badge.classList.toggle('text-black', isAct);
+                    badge.classList.toggle('border-alien', isAct);
+                    badge.classList.toggle('font-semibold', isAct);
+                    badge.classList.toggle('bg-white/5', !isAct);
+                    badge.classList.toggle('text-alien', !isAct);
+                    badge.classList.toggle('border-white/10', !isAct);
+                }
+            });
+
+            if (fill && cards.length) fill.style.width = `${(idx / cards.length) * 100}%`;
+            if (num) num.textContent = String(idx).padStart(2, '0');
+        }
+
+        (function() {
+            const cards = document.querySelectorAll('#process-grid .process-step-card');
+            if (!cards.length) return;
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('is-hidden-reveal');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            cards.forEach(c => observer.observe(c));
+        })();
+    </script>
 </section>
 
 <!-- ========================= INDUSTRY TRAINING (Open Split Cinema Band) ======================== -->
