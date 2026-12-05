@@ -383,124 +383,181 @@
 </section>
 {% endif %}
 
-<!-- ========================= WHY ALIENHOUSE (TACTICAL ADVANTAGES) ======================== -->
+<!-- ========================= WHY ALIENHOUSE (INTERACTIVE SPLIT COMMAND SHOWCASE) ======================== -->
 {% if tactics %}
 <section id="why-alienhouse" class="relative py-28 md:py-36 bg-[#030303]/80 border-t border-white/10 overflow-hidden">
     <style>
-        .tactic-card {
-            position: relative;
-            background: rgba(10, 12, 11, 0.72);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                        border-color 0.35s ease,
-                        box-shadow 0.45s ease,
-                        opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        .why-rail-item {
+            transition: background-color 0.3s ease, padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
         }
-        .tactic-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(
-                420px circle at var(--mx, 50%) var(--my, 50%),
-                rgba(0, 255, 65, 0.14),
-                transparent 65%
-            );
-            opacity: 0;
-            transition: opacity 0.35s ease;
-            pointer-events: none;
+        .why-rail-item.is-active {
+            background: linear-gradient(90deg, rgba(0, 255, 65, 0.08), transparent 85%);
+            padding-left: 1.5rem;
         }
-        .tactic-card:hover::before {
-            opacity: 1;
+        .why-stage-panel {
+            animation: whyStageFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .tactic-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(0, 255, 65, 0.4);
-            box-shadow: 0 24px 60px -20px rgba(0, 255, 65, 0.14);
+        @keyframes whyStageFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .tactic-card.is-hidden-reveal {
-            opacity: 0;
-            transform: translateY(24px);
+        @keyframes whyOrbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .why-orbit-ring {
+            animation: whyOrbit 18s linear infinite;
         }
     </style>
 
     <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-            <div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <!-- Left: Editorial Header + Active Spotlight Stage -->
+            <div class="lg:col-span-5 lg:sticky lg:top-28">
                 <div class="inline-flex items-center gap-2.5 mb-4">
                     <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span>
                     <span class="text-xs font-medium text-alien uppercase tracking-[0.25em]">Why AlienHouse</span>
                 </div>
-                <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
+                <h2 class="word-reveal text-4xl md:text-5xl font-light text-white tracking-tight leading-[1.08] mb-10" data-word-reveal>
                     Built for speed, security, and scale.
                 </h2>
-            </div>
-            <div class="flex items-center gap-3 text-xs font-mono text-zinc-400 uppercase tracking-[0.2em] border border-white/10 bg-white/[0.02] px-4 py-2 rounded-full self-start md:self-auto">
-                <span class="text-alien">{{ tactics|length|stringformat:"02d" }}</span>
-                <span>Core Capabilities</span>
-            </div>
-        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="tactics-grid">
-            {% for tactic in tactics %}
-            <article class="tactic-card is-hidden-reveal group rounded-2xl border border-white/10 p-8 flex flex-col justify-between overflow-hidden"
-                     style="transition-delay: {{ forloop.counter0 }}00ms;">
-                <div>
-                    <div class="flex items-center justify-between mb-8">
-                        <div class="w-12 h-12 rounded-xl bg-alien/10 border border-alien/25 flex items-center justify-center text-alien group-hover:bg-alien group-hover:text-black group-hover:scale-105 transition-all duration-300">
-                            <i data-lucide="{{ tactic.icon_name|default:'zap' }}" class="w-5 h-5"></i>
+                <!-- Active Spotlight Stage -->
+                <div class="relative rounded-3xl border border-white/10 bg-[#070908]/85 backdrop-blur-xl p-8 md:p-10 overflow-hidden">
+                    <!-- Subtle ambient glow -->
+                    <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-alien/10 blur-3xl pointer-events-none"></div>
+
+                    {% for tactic in tactics %}
+                    <div class="why-stage-panel {% if not forloop.first %}hidden{% endif %}" data-why-panel="{{ forloop.counter0 }}">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="relative w-14 h-14 flex items-center justify-center">
+                                <div class="why-orbit-ring absolute inset-0 rounded-full border border-dashed border-alien/40"></div>
+                                <div class="w-11 h-11 rounded-full bg-alien/15 border border-alien/40 flex items-center justify-center text-alien">
+                                    <i data-lucide="{{ tactic.icon_name|default:'zap' }}" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <span class="font-orbitron text-4xl font-bold text-white/10 select-none">
+                                {{ forloop.counter|stringformat:"02d" }}
+                            </span>
                         </div>
-                        <span class="text-xs font-mono text-zinc-500 group-hover:text-alien transition-colors duration-300">
+
+                        <h3 class="text-2xl md:text-3xl font-medium text-white tracking-tight mb-4">
+                            {{ tactic.title }}
+                        </h3>
+                        <p class="text-zinc-300 text-base leading-relaxed min-h-[4.5rem]">
+                            {{ tactic.description }}
+                        </p>
+                    </div>
+                    {% endfor %}
+
+                    <!-- Stage Controls + Progress -->
+                    <div class="mt-8 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-2 text-xs font-mono text-zinc-400">
+                            <span id="why-stage-counter" class="text-alien">01</span>
+                            <span>/</span>
+                            <span>{{ tactics|length|stringformat:"02d" }}</span>
+                        </div>
+                        <div class="flex-1 h-[2px] bg-white/10 overflow-hidden rounded-full mx-2">
+                            <div id="why-stage-progress" class="h-full bg-alien transition-all duration-500" style="width: {% widthratio 1 tactics|length 100 %}%;"></div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="stepWhyShowcase(-1)" aria-label="Previous capability"
+                                class="w-9 h-9 rounded-full border border-white/15 text-zinc-300 hover:border-alien hover:text-alien flex items-center justify-center transition-colors">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="stepWhyShowcase(1)" aria-label="Next capability"
+                                class="w-9 h-9 rounded-full border border-white/15 text-zinc-300 hover:border-alien hover:text-alien flex items-center justify-center transition-colors">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Index Rail -->
+            <div class="lg:col-span-7 border-t border-white/10 divide-y divide-white/10" id="why-rail">
+                {% for tactic in tactics %}
+                <button type="button"
+                    class="why-rail-item {% if forloop.first %}is-active{% endif %} group relative w-full text-left py-6 px-4 flex items-start justify-between gap-6"
+                    data-why-trigger="{{ forloop.counter0 }}"
+                    onmouseenter="selectWhyShowcase({{ forloop.counter0 }})"
+                    onclick="selectWhyShowcase({{ forloop.counter0 }})">
+                    <!-- Active vertical left bar -->
+                    <span class="why-rail-bar absolute left-0 top-0 bottom-0 w-[2px] transition-all duration-300 {% if forloop.first %}bg-alien{% else %}bg-transparent group-hover:bg-alien/40{% endif %}"></span>
+
+                    <div class="flex items-start gap-5">
+                        <span class="why-rail-num text-xs font-mono pt-1.5 transition-colors {% if forloop.first %}text-alien{% else %}text-zinc-500{% endif %}">
                             {{ forloop.counter|stringformat:"02d" }}
                         </span>
+                        <div>
+                            <h4 class="why-rail-title text-xl md:text-2xl font-light tracking-tight transition-colors {% if forloop.first %}text-white font-normal{% else %}text-zinc-400 group-hover:text-white{% endif %}">
+                                {{ tactic.title }}
+                            </h4>
+                            <p class="why-rail-desc text-sm text-zinc-500 mt-1.5 line-clamp-2 transition-colors {% if forloop.first %}text-zinc-300{% endif %}">
+                                {{ tactic.description }}
+                            </p>
+                        </div>
                     </div>
 
-                    <h3 class="text-xl md:text-2xl font-medium text-white mb-3 tracking-tight group-hover:text-alien transition-colors duration-300">
-                        {{ tactic.title }}
-                    </h3>
-                    <p class="text-zinc-400 text-sm md:text-base leading-relaxed group-hover:text-zinc-300 transition-colors duration-300">
-                        {{ tactic.description }}
-                    </p>
-                </div>
-
-                <!-- Animated bottom hairline -->
-                <div class="mt-8 pt-4 border-t border-white/5 relative">
-                    <div class="absolute top-0 left-0 h-[1px] w-0 bg-gradient-to-r from-alien via-alien/60 to-transparent group-hover:w-full transition-all duration-500"></div>
-                    <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-500 group-hover:text-alien/90 transition-colors duration-300">
-                        Enterprise Standard
+                    <span class="why-rail-arrow w-9 h-9 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all duration-300 {% if forloop.first %}border-alien bg-alien text-black{% else %}border-white/10 text-zinc-500 group-hover:border-white/30 group-hover:text-white{% endif %}">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                     </span>
-                </div>
-            </article>
-            {% endfor %}
+                </button>
+                {% endfor %}
+            </div>
         </div>
     </div>
 
     <script>
         (function() {
-            const cards = document.querySelectorAll('#tactics-grid .tactic-card');
-            if (!cards.length) return;
+            const triggers = Array.from(document.querySelectorAll('[data-why-trigger]'));
+            const panels = Array.from(document.querySelectorAll('[data-why-panel]'));
+            const counter = document.getElementById('why-stage-counter');
+            const progress = document.getElementById('why-stage-progress');
+            if (!triggers.length) return;
 
-            // Cursor-tracking radial spotlight per card
-            cards.forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-                    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            let currentIdx = 0;
+
+            window.selectWhyShowcase = function(idx) {
+                currentIdx = (idx + triggers.length) % triggers.length;
+
+                panels.forEach((panel, i) => {
+                    panel.classList.toggle('hidden', i !== currentIdx);
                 });
-            });
 
-            // Staggered scroll reveal
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.remove('is-hidden-reveal');
-                        observer.unobserve(entry.target);
+                triggers.forEach((btn, i) => {
+                    const isAct = i === currentIdx;
+                    btn.classList.toggle('is-active', isAct);
+                    const bar = btn.querySelector('.why-rail-bar');
+                    const num = btn.querySelector('.why-rail-num');
+                    const title = btn.querySelector('.why-rail-title');
+                    const desc = btn.querySelector('.why-rail-desc');
+                    const arrow = btn.querySelector('.why-rail-arrow');
+
+                    if (bar) { bar.classList.toggle('bg-alien', isAct); bar.classList.toggle('bg-transparent', !isAct); }
+                    if (num) { num.classList.toggle('text-alien', isAct); num.classList.toggle('text-zinc-500', !isAct); }
+                    if (title) {
+                        title.classList.toggle('text-white', isAct);
+                        title.classList.toggle('font-normal', isAct);
+                        title.classList.toggle('text-zinc-400', !isAct);
+                    }
+                    if (desc) { desc.classList.toggle('text-zinc-300', isAct); desc.classList.toggle('text-zinc-500', !isAct); }
+                    if (arrow) {
+                        arrow.classList.toggle('border-alien', isAct);
+                        arrow.classList.toggle('bg-alien', isAct);
+                        arrow.classList.toggle('text-black', isAct);
+                        arrow.classList.toggle('border-white/10', !isAct);
+                        arrow.classList.toggle('text-zinc-500', !isAct);
                     }
                 });
-            }, { threshold: 0.12 });
 
-            cards.forEach(card => observer.observe(card));
+                if (counter) counter.textContent = String(currentIdx + 1).padStart(2, '0');
+                if (progress) progress.style.width = `${((currentIdx + 1) / triggers.length) * 100}%`;
+            };
+
+            window.stepWhyShowcase = function(delta) {
+                window.selectWhyShowcase(currentIdx + delta);
+            };
         })();
     </script>
 </section>
