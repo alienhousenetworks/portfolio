@@ -602,12 +602,12 @@
     <div class="fixed inset-0 bg-grid-pattern sci-grid z-[-1] opacity-20"></div>
 
     <nav class="fixed w-full z-50 top-0 px-4 sm:px-6 pt-3.5 pointer-events-none">
-        <div class="max-w-7xl mx-auto pointer-events-auto rounded-2xl bg-[#070908]/80 backdrop-blur-2xl border border-white/10 shadow-[0_16px_50px_rgba(0,0,0,0.55)] px-5 sm:px-7">
+        <div class="max-w-5xl mx-auto pointer-events-auto rounded-2xl bg-[#070908]/80 backdrop-blur-2xl border border-white/10 shadow-[0_16px_50px_rgba(0,0,0,0.55)] px-4 sm:px-6">
             <div class="flex items-center justify-between h-[4.5rem]">
                 <!-- Brand -->
                 <a href="{% url 'index' %}" class="flex items-center gap-3 group cursor-pointer relative z-50 shrink-0">
                     {% if config.logo %}
-                    <img src="{{ config.logo.url }}" alt="{{ config.site_name|default:'AlienHouse Networks' }}" class="h-12 sm:h-14 w-auto object-contain">
+                    <img src="{{ config.logo.url }}" alt="{{ config.site_name|default:'AlienHouse Networks' }}" class="h-14 sm:h-16 w-auto object-contain">
                     {% else %}
                     <i data-lucide="zap" class="h-6 w-6 text-alien group-hover:animate-pulse shrink-0"></i>
                     <span class="font-orbitron font-bold text-lg tracking-wider text-white whitespace-nowrap">{{ config.site_name|default:"ALIENHOUSE" }}</span>
