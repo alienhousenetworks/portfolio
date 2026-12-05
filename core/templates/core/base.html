@@ -5,8 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}AlienHouse Networks | Software Development, AI, Digital Marketing & IT Solutions{% endblock
-        %}</title>
+    <title>{% block title %}AlienHouse Networks | Software Development, AI, Digital Marketing & IT Solutions{% endblock %}</title>
 
     <!-- SEO & Metadata -->
     <meta name="description"
@@ -713,8 +712,7 @@
                         </a>
 
                         <div class="flex items-center ml-6">
-                            <a href="{% if request.path == '/' %}#contact{% else %}javascript:void(0){% endif %}" {% if
-                                request.path !='/' %}onclick="toggleContactModal(true)" {% endif %}
+                            <a href="{% if request.path == '/' %}#contact{% else %}javascript:void(0){% endif %}" {% if request.path != '/' %}onclick="toggleContactModal(true)"{% endif %}
                                 class="relative px-6 py-2 bg-alien text-black font-orbitron font-bold text-sm tracking-widest hover:bg-white transition-colors">
                                 CONTACT
                             </a>
@@ -788,8 +786,7 @@
                 3D WORLD
             </a>
 
-            <a href="{% if request.path == '/' %}#contact{% else %}javascript:void(0){% endif %}" {% if request.path
-                !='/' %}onclick="toggleContactModal(true)" {% endif %}
+            <a href="{% if request.path == '/' %}#contact{% else %}javascript:void(0){% endif %}" {% if request.path != '/' %}onclick="toggleContactModal(true)"{% endif %}
                 class="block text-center w-full py-3 bg-alien text-black font-orbitron font-bold tracking-widest mt-4">
                 INITIATE CONTACT
             </a>
