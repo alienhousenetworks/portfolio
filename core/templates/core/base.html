@@ -5,7 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{{ config.site_name }} | Hyper-Advanced Digital Ecosystems{% endblock %}</title>
+    <title>{% block title %}AlienHouse Networks | Software Development, AI, Digital Marketing & IT Solutions{% endblock
+        %}</title>
 
     <!-- SEO & Metadata -->
     <meta name="description"
@@ -606,12 +607,12 @@
             <div class="flex items-center justify-between h-20">
                 <a href="{% url 'index' %}" class="flex items-center gap-3 group cursor-pointer relative z-50">
                     {% if config.logo %}
-                    <img src="{{ config.logo.url }}" alt="{{ config.site_name }}" class="h-12 w-auto">
+                    <img src="{{ config.logo.url }}" alt="{{ config.site_name|default:'AlienHouse Networks' }}" class="h-11 w-auto object-contain">
                     {% else %}
-                    <i data-lucide="zap" class="h-8 w-8 text-alien group-hover:animate-pulse"></i>
-                    {% endif %}
-                    <span class="font-orbitron font-bold text-2xl tracking-wider text-white">
+                    <i data-lucide="zap" class="h-7 w-7 text-alien group-hover:animate-pulse shrink-0"></i>
+                    <span class="font-orbitron font-bold text-xl tracking-wider text-white whitespace-nowrap">
                         {{ config.site_name|default:"ALIENHOUSE" }}</span>
+                    {% endif %}
                 </a>
 
                 <div class="hidden xl:flex items-center h-full">
@@ -712,8 +713,8 @@
                         </a>
 
                         <div class="flex items-center ml-6">
-                            <a href="{% if request.path == '/' %}#contact{% else %}javascript:void(0){% endif %}"
-                                {% if request.path != '/' %}onclick="toggleContactModal(true)"{% endif %}
+                            <a href="{% if request.path == '/' %}#contact{% else %}javascript:void(0){% endif %}" {% if
+                                request.path !='/' %}onclick="toggleContactModal(true)" {% endif %}
                                 class="relative px-6 py-2 bg-alien text-black font-orbitron font-bold text-sm tracking-widest hover:bg-white transition-colors">
                                 CONTACT
                             </a>
@@ -787,8 +788,8 @@
                 3D WORLD
             </a>
 
-            <a href="{% if request.path == '/' %}#contact{% else %}javascript:void(0){% endif %}"
-                {% if request.path != '/' %}onclick="toggleContactModal(true)"{% endif %}
+            <a href="{% if request.path == '/' %}#contact{% else %}javascript:void(0){% endif %}" {% if request.path
+                !='/' %}onclick="toggleContactModal(true)" {% endif %}
                 class="block text-center w-full py-3 bg-alien text-black font-orbitron font-bold tracking-widest mt-4">
                 INITIATE CONTACT
             </a>
