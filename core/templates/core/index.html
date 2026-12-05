@@ -763,146 +763,78 @@
     </div>
 </section>
 
-<!-- ========================= Research & Development (Interactive 3D Radar Lab Console) ======================== -->
-<section id="rnd" class="relative py-28 md:py-40 bg-[#030303]/85 border-t border-white/10 overflow-hidden">
+<!-- ========================= Research & Development (Interactive Neural Canvas + Kinetic Blueprint) ======================== -->
+<section id="rnd" class="relative py-32 md:py-44 bg-[#020302]/90 border-t border-white/10 overflow-hidden">
+    <!-- Interactive Cursor-Reactive Neural Mesh Canvas -->
+    <canvas id="rnd-neural-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-75"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#030303] via-transparent to-[#030303] pointer-events-none"></div>
+
     <style>
-        .rnd-console {
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.25s ease-out, border-color 0.35s ease, box-shadow 0.45s ease;
+        .rnd-stage-item {
+            animation: rndMorphIn 0.55s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .rnd-console::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(520px circle at var(--rx, 50%) var(--ry, 50%), rgba(0, 255, 65, 0.14), transparent 62%);
-            opacity: 0;
-            transition: opacity 0.35s ease;
-            pointer-events: none;
-            z-index: 1;
+        @keyframes rndMorphIn {
+            from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
         }
-        .rnd-console:hover::before {
-            opacity: 1;
+        .rnd-spectrum-tick {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease, box-shadow 0.35s ease;
         }
-        .rnd-console:hover {
-            border-color: rgba(0, 255, 65, 0.35);
-            box-shadow: 0 36px 100px -20px rgba(0, 255, 65, 0.16);
-        }
-        .rnd-panel {
-            animation: rndFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes rndFadeIn {
-            from { opacity: 0; transform: translateY(14px) scale(0.985); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .rnd-ring-progress {
-            transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes rndRadarSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .rnd-radar-sweep {
-            background: conic-gradient(from 0deg, rgba(0, 255, 65, 0.28) 0deg, rgba(0, 255, 65, 0.04) 55deg, transparent 90deg, transparent 360deg);
-            animation: rndRadarSpin 5s linear infinite;
-        }
-        @keyframes rndSonar {
-            0% { transform: scale(0.72); opacity: 0.55; }
-            100% { transform: scale(1.28); opacity: 0; }
-        }
-        .rnd-sonar-ring {
-            animation: rndSonar 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-        }
-        @keyframes rndScanline {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(420%); }
-        }
-        .rnd-scanline {
-            animation: rndScanline 6s linear infinite;
-        }
-        .rnd-grid-bg {
-            background-image:
-                linear-gradient(to right, rgba(0, 255, 65, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 255, 65, 0.06) 1px, transparent 1px);
-            background-size: 28px 28px;
+        .rnd-spectrum-tick:hover {
+            transform: scaleY(1.65);
         }
     </style>
 
     <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-                <div class="inline-flex items-center gap-2.5 mb-4">
-                    <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span>
-                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em]">Innovation Lab</span>
-                </div>
-                <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
-                    Research &amp; Development
-                </h2>
+        <!-- Minimal Top Eyebrow -->
+        <div class="flex items-center justify-between gap-4 mb-16 pb-6 border-b border-white/10">
+            <div class="inline-flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-alien shadow-[0_0_12px_#00ff41] animate-pulse"></span>
+                <span class="text-xs font-mono text-alien uppercase tracking-[0.28em]">Research &amp; Development</span>
             </div>
-
-            {% if experiments %}
-            <!-- Horizontal Pill Switcher -->
-            <div class="flex flex-wrap items-center gap-2">
-                {% for exp in experiments %}
-                <button type="button" onclick="switchHyperlabTab({{ forloop.counter0 }})" id="hyperlab-tab-{{ forloop.counter0 }}"
-                    class="hyperlab-tab-btn inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-medium border transition-all duration-300 {% if forloop.first %}bg-alien/15 border-alien text-white shadow-[0_0_24px_rgba(0,255,65,0.2)]{% else %}bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white hover:border-white/25{% endif %}">
-                    <span class="w-1.5 h-1.5 rounded-full {% if forloop.first %}bg-alien animate-pulse{% else %}bg-zinc-600{% endif %} hyperlab-tab-dot"></span>
-                    <span>{{ exp.title|truncatechars:32 }}</span>
-                </button>
-                {% endfor %}
-            </div>
-            {% endif %}
+            <span class="text-xs font-mono text-zinc-500 uppercase tracking-[0.2em] hidden sm:inline">
+                Interactive Neural Lab
+            </span>
         </div>
 
         {% if experiments %}
-        <div id="rnd-console-shell" class="rnd-console rounded-3xl border border-white/15 bg-[#070a08]/88 backdrop-blur-2xl overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.75)]">
-            <!-- Animated Top Energy Line -->
-            <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-alien to-transparent opacity-80"></div>
-
+        <!-- Open Monumental Stage (No Heavy Box) -->
+        <div class="min-h-[360px] flex flex-col justify-between">
             {% for exp in experiments %}
             <div id="hyperlab-content-{{ forloop.counter0 }}"
-                class="hyperlab-content-card rnd-panel relative z-10 {% if forloop.first %}grid{% else %}hidden{% endif %} grid-cols-1 lg:grid-cols-12">
-                <!-- Left: Details & Interactive Stage -->
-                <div class="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-between">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-                            <div class="flex items-center gap-3">
-                                <div class="w-12 h-12 rounded-2xl bg-alien/10 border border-alien/35 flex items-center justify-center text-alien shadow-[0_0_24px_rgba(0,255,65,0.18)]">
-                                    <i data-lucide="{{ exp.icon_name|default:'flask-conical' }}" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <span class="text-[11px] font-mono uppercase tracking-[0.22em] text-alien block">
-                                        Lab Initiative {{ forloop.counter|stringformat:"02d" }}
-                                    </span>
-                                    <span class="text-xs text-zinc-500">AlienHouse R&amp;D Division</span>
-                                </div>
-                            </div>
+                class="hyperlab-content-card rnd-stage-item {% if forloop.first %}block{% else %}hidden{% endif %}">
 
-                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-alien/10 border border-alien/25 text-[11px] font-mono text-alien uppercase tracking-wider">
-                                <span class="w-1.5 h-1.5 rounded-full bg-alien animate-ping"></span>
-                                Active Track
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-14">
+                    <div class="lg:col-span-8">
+                        <div class="inline-flex items-center gap-2.5 text-xs font-mono text-zinc-400 mb-6">
+                            <span class="px-2.5 py-1 rounded-md bg-alien/10 border border-alien/30 text-alien">
+                                EXP // {{ forloop.counter|stringformat:"02d" }}
                             </span>
+                            <span class="uppercase tracking-[0.2em]">Active Research</span>
                         </div>
 
-                        <h3 class="text-3xl sm:text-4xl md:text-5xl font-light text-white mb-6 tracking-tight leading-[1.08]">
+                        <h3 class="text-4xl sm:text-6xl md:text-7xl font-light text-white tracking-tight leading-[1.03] mb-7">
                             {{ exp.title }}
                         </h3>
-                        <p class="text-zinc-300 text-base md:text-lg leading-relaxed max-w-2xl">
+
+                        <p class="text-zinc-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl">
                             {{ exp.description }}
                         </p>
                     </div>
 
-                    <div class="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-                        <div class="flex items-center gap-4 text-xs font-mono text-zinc-400">
-                            <span>READINESS: <strong class="text-alien">{{ exp.progress_percent|default:0 }}%</strong></span>
-                            <span class="text-white/15">|</span>
-                            <span>STATUS: <strong class="text-white">IN PROGRESS</strong></span>
+                    <div class="lg:col-span-4 flex flex-col lg:items-end justify-end gap-6">
+                        <div class="text-left lg:text-right">
+                            <div class="font-orbitron text-6xl sm:text-7xl font-bold text-white leading-none tracking-tight">
+                                <span class="rnd-count-val" data-target-percent="{{ exp.progress_percent|default:0 }}">0</span><span class="text-alien text-4xl">%</span>
+                            </div>
+                            <span class="text-[11px] font-mono uppercase tracking-[0.25em] text-zinc-400 mt-2 block">
+                                Readiness Index
+                            </span>
                         </div>
 
                         {% if exp.website_url %}
                         <a href="{{ exp.website_url }}" target="_blank" rel="noopener noreferrer"
-                            class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-alien text-black font-semibold text-xs tracking-wide hover:bg-white transition-all shadow-[0_0_28px_rgba(0,255,65,0.28)]">
+                            class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-alien text-black font-semibold text-sm hover:bg-white transition-all shadow-[0_0_32px_rgba(0,255,65,0.28)]">
                             <span>Launch Experiment</span>
                             <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
                         </a>
@@ -910,52 +842,33 @@
                     </div>
                 </div>
 
-                <!-- Right: Live Animated Radar & Radial Gauge -->
-                <div class="lg:col-span-5 rnd-grid-bg border-t lg:border-t-0 lg:border-l border-white/10 p-8 sm:p-12 flex flex-col items-center justify-center relative overflow-hidden">
-                    <!-- Moving subtle scanline -->
-                    <div class="rnd-scanline absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-alien/10 to-transparent pointer-events-none"></div>
-
-                    <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
-                        <!-- Sonar pulse rings -->
-                        <div class="rnd-sonar-ring absolute inset-4 rounded-full border border-alien/35 pointer-events-none"></div>
-                        <div class="rnd-sonar-ring absolute inset-4 rounded-full border border-alien/20 pointer-events-none" style="animation-delay: 1.6s;"></div>
-
-                        <!-- Rotating radar sweep -->
-                        <div class="rnd-radar-sweep absolute inset-5 rounded-full pointer-events-none"></div>
-
-                        <!-- Radial SVG Gauge -->
-                        <svg class="relative z-10 w-full h-full -rotate-90" viewBox="0 0 180 180">
-                            <circle cx="90" cy="90" r="74" fill="rgba(5, 8, 6, 0.72)" stroke="rgba(255,255,255,0.08)" stroke-width="6"></circle>
-                            <circle cx="90" cy="90" r="74" fill="none" stroke="#00ff41" stroke-width="6" stroke-linecap="round"
-                                class="rnd-ring-progress"
-                                data-target-percent="{{ exp.progress_percent|default:0 }}"
-                                stroke-dasharray="464.96"
-                                stroke-dashoffset="464.96"
-                                style="filter: drop-shadow(0 0 12px rgba(0, 255, 65, 0.6));"></circle>
-                        </svg>
-
-                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-center">
-                            <span class="font-orbitron text-4xl sm:text-5xl font-bold text-white tracking-tight">
-                                <span class="rnd-count-val" data-target-percent="{{ exp.progress_percent|default:0 }}">0</span><span class="text-alien text-2xl">%</span>
-                            </span>
-                            <span class="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400 mt-1.5">Readiness</span>
-                        </div>
+                <!-- Interactive Kinetic Spectrum Bar (hoverable ticks) -->
+                <div class="pt-6 border-t border-white/10">
+                    <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 uppercase tracking-[0.2em] mb-4">
+                        <span>00%</span>
+                        <span class="text-alien/90">Kinetic Milestone Spectrum</span>
+                        <span>100%</span>
                     </div>
-
-                    <!-- Segmented Interactive Milestone Bar -->
-                    <div class="mt-8 w-full max-w-xs relative z-10">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-2">
-                            <span>MILESTONE TELEMETRY</span>
-                            <span class="text-alien">{{ exp.progress_percent|default:0 }}%</span>
-                        </div>
-                        <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                            <div class="h-full rounded-full bg-gradient-to-r from-alien/50 via-alien to-white transition-all duration-1000" style="width: {{ exp.progress_percent|default:0 }}%;"></div>
-                        </div>
-                    </div>
+                    <div class="rnd-spectrum-bar flex items-end gap-1.5 sm:gap-2 h-10" data-target-percent="{{ exp.progress_percent|default:0 }}"></div>
                 </div>
             </div>
             {% endfor %}
         </div>
+
+        <!-- VisionOS-Style Floating Glass Dock Switcher -->
+        {% if experiments|length > 1 %}
+        <div class="mt-16 flex justify-center">
+            <div class="inline-flex flex-wrap items-center gap-2 p-2 rounded-full bg-white/[0.04] backdrop-blur-2xl border border-white/15 shadow-[0_16px_50px_rgba(0,0,0,0.6)]">
+                {% for exp in experiments %}
+                <button type="button" onclick="switchHyperlabTab({{ forloop.counter0 }})" id="hyperlab-tab-{{ forloop.counter0 }}"
+                    class="hyperlab-tab-btn inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-xs font-medium transition-all duration-300 {% if forloop.first %}bg-alien text-black font-semibold shadow-[0_0_24px_rgba(0,255,65,0.3)]{% else %}text-zinc-300 hover:text-white hover:bg-white/[0.06]{% endif %}">
+                    <span class="font-mono opacity-75">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <span>{{ exp.title|truncatechars:28 }}</span>
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
         {% else %}
         <p class="text-zinc-500 text-sm">No active experiments right now.</p>
         {% endif %}
@@ -963,24 +876,31 @@
 </section>
 
 <script>
-    function animateRndPanel(container) {
+    function renderRndSpectrum(container) {
         if (!container) return;
-        const ring = container.querySelector('.rnd-ring-progress');
+        const bar = container.querySelector('.rnd-spectrum-bar');
         const counter = container.querySelector('.rnd-count-val');
-        const pct = Math.min(100, Math.max(0, parseFloat((ring && ring.dataset.targetPercent) || '0')));
+        const pct = Math.min(100, Math.max(0, parseFloat((bar && bar.dataset.targetPercent) || '0')));
 
-        if (ring) {
-            const circumference = 464.96;
-            ring.style.strokeDashoffset = circumference;
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    ring.style.strokeDashoffset = (circumference * (1 - pct / 100)).toFixed(2);
-                });
-            });
+        if (bar) {
+            const totalTicks = 40;
+            const litTicks = Math.round((pct / 100) * totalTicks);
+            bar.innerHTML = '';
+            for (let i = 0; i < totalTicks; i++) {
+                const tick = document.createElement('span');
+                const isLit = i < litTicks;
+                const h = 14 + Math.round(Math.sin((i / totalTicks) * Math.PI) * 18);
+                tick.className = 'rnd-spectrum-tick flex-1 rounded-full cursor-pointer';
+                tick.style.height = `${h}px`;
+                tick.style.backgroundColor = isLit ? '#00ff41' : 'rgba(255,255,255,0.12)';
+                tick.style.opacity = isLit ? String(0.45 + (i / Math.max(1, litTicks)) * 0.55) : '1';
+                if (isLit) tick.style.boxShadow = '0 0 10px rgba(0,255,65,0.35)';
+                bar.appendChild(tick);
+            }
         }
 
         if (counter) {
-            const duration = 900;
+            const duration = 850;
             const start = performance.now();
             function tick(now) {
                 const t = Math.min(1, (now - start) / duration);
@@ -997,60 +917,103 @@
         const contents = document.querySelectorAll('.hyperlab-content-card');
         tabs.forEach((tab, i) => {
             const isAct = i === index;
-            tab.classList.toggle('bg-alien/15', isAct);
-            tab.classList.toggle('border-alien', isAct);
-            tab.classList.toggle('text-white', isAct);
-            tab.classList.toggle('bg-white/[0.03]', !isAct);
-            tab.classList.toggle('border-white/10', !isAct);
-            tab.classList.toggle('text-zinc-400', !isAct);
-            const dot = tab.querySelector('.hyperlab-tab-dot');
-            if (dot) {
-                dot.classList.toggle('bg-alien', isAct);
-                dot.classList.toggle('animate-pulse', isAct);
-                dot.classList.toggle('bg-zinc-600', !isAct);
-            }
+            tab.classList.toggle('bg-alien', isAct);
+            tab.classList.toggle('text-black', isAct);
+            tab.classList.toggle('font-semibold', isAct);
+            tab.classList.toggle('text-zinc-300', !isAct);
         });
         contents.forEach((content, i) => {
             const isAct = i === index;
             content.classList.toggle('hidden', !isAct);
-            content.classList.toggle('grid', isAct);
-            if (isAct) animateRndPanel(content);
+            content.classList.toggle('block', isAct);
+            if (isAct) renderRndSpectrum(content);
         });
     }
 
+    // Interactive Cursor-Reactive Neural Mesh Canvas + Scroll Trigger
     (function() {
-        const rndSection = document.getElementById('rnd');
-        const shell = document.getElementById('rnd-console-shell');
-        if (!rndSection) return;
+        const section = document.getElementById('rnd');
+        const canvas = document.getElementById('rnd-neural-canvas');
+        if (!section || !canvas) return;
 
-        // Subtle 3D cursor tilt + radial spotlight on the console
-        if (shell) {
-            shell.addEventListener('mousemove', (e) => {
-                const rect = shell.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                shell.style.setProperty('--rx', `${x}px`);
-                shell.style.setProperty('--ry', `${y}px`);
-                const rotY = ((x / rect.width) - 0.5) * 4;
-                const rotX = -((y / rect.height) - 0.5) * 3;
-                shell.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-            });
-            shell.addEventListener('mouseleave', () => {
-                shell.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
-            });
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, nodes = [], mouse = { x: -999, y: -999 };
+
+        function resize() {
+            w = canvas.width = section.offsetWidth;
+            h = canvas.height = section.offsetHeight;
+            const count = Math.min(55, Math.max(24, Math.floor((w * h) / 22000)));
+            nodes = Array.from({ length: count }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                r: 1.3 + Math.random() * 1.4
+            }));
         }
 
-        // Trigger radial gauge + count-up when scrolled into view
+        section.addEventListener('mousemove', (e) => {
+            const rect = section.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
+        section.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+        window.addEventListener('resize', resize);
+        resize();
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+                a.x += a.vx; a.y += a.vy;
+                if (a.x < 0 || a.x > w) a.vx *= -1;
+                if (a.y < 0 || a.y > h) a.vy *= -1;
+
+                // Connect to cursor magnetically
+                const mdx = a.x - mouse.x, mdy = a.y - mouse.y;
+                const mdist = Math.hypot(mdx, mdy);
+                if (mdist < 190) {
+                    ctx.strokeStyle = `rgba(0, 255, 65, ${(1 - mdist / 190) * 0.45})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.stroke();
+                }
+
+                // Connect nearby nodes
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const b = nodes[j];
+                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (dist < 130) {
+                        ctx.strokeStyle = `rgba(0, 255, 65, ${(1 - dist / 130) * 0.14})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.stroke();
+                    }
+                }
+
+                ctx.fillStyle = mdist < 190 ? '#00ff41' : 'rgba(0, 255, 65, 0.45)';
+                ctx.beginPath();
+                ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const active = rndSection.querySelector('.hyperlab-content-card:not(.hidden)');
-                    animateRndPanel(active);
-                    observer.unobserve(rndSection);
+                    const active = section.querySelector('.hyperlab-content-card:not(.hidden)');
+                    renderRndSpectrum(active);
+                    observer.unobserve(section);
                 }
             });
-        }, { threshold: 0.2 });
-        observer.observe(rndSection);
+        }, { threshold: 0.15 });
+        observer.observe(section);
     })();
 </script>
 
