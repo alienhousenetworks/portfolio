@@ -383,181 +383,114 @@
 </section>
 {% endif %}
 
-<!-- ========================= WHY ALIENHOUSE (INTERACTIVE SPLIT COMMAND SHOWCASE) ======================== -->
+<!-- ========================= WHY ALIENHOUSE (SCROLL-STACKING CARD-OVER-CARD DECK) ======================== -->
 {% if tactics %}
-<section id="why-alienhouse" class="relative py-28 md:py-36 bg-[#030303]/80 border-t border-white/10 overflow-hidden">
+<section id="why-alienhouse" class="relative py-28 md:py-36 bg-[#030303]/80 border-t border-white/10" style="overflow-x: clip;">
     <style>
-        .why-rail-item {
-            transition: background-color 0.3s ease, padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+        .why-stack-card {
+            position: sticky;
+            top: calc(6.5rem + var(--stack-index, 0) * 18px);
+            z-index: calc(10 + var(--stack-index, 0));
+            background: linear-gradient(145deg, rgba(12, 16, 14, 0.94), rgba(6, 8, 7, 0.97));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transform-origin: center top;
+            will-change: transform, filter;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
         }
-        .why-rail-item.is-active {
-            background: linear-gradient(90deg, rgba(0, 255, 65, 0.08), transparent 85%);
-            padding-left: 1.5rem;
-        }
-        .why-stage-panel {
-            animation: whyStageFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes whyStageFade {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes whyOrbit {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .why-orbit-ring {
-            animation: whyOrbit 18s linear infinite;
+        .why-stack-card:hover {
+            border-color: rgba(0, 255, 65, 0.45);
+            box-shadow: 0 30px 80px -20px rgba(0, 255, 65, 0.16);
         }
     </style>
 
     <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <!-- Left: Editorial Header + Active Spotlight Stage -->
+            <!-- Left Sticky Editorial Header -->
             <div class="lg:col-span-5 lg:sticky lg:top-28">
                 <div class="inline-flex items-center gap-2.5 mb-4">
                     <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span>
                     <span class="text-xs font-medium text-alien uppercase tracking-[0.25em]">Why AlienHouse</span>
                 </div>
-                <h2 class="word-reveal text-4xl md:text-5xl font-light text-white tracking-tight leading-[1.08] mb-10" data-word-reveal>
+                <h2 class="word-reveal text-4xl md:text-5xl lg:text-6xl font-light text-white tracking-tight leading-[1.08] mb-6" data-word-reveal>
                     Built for speed, security, and scale.
                 </h2>
+                <p class="text-zinc-400 text-base leading-relaxed max-w-md mb-8">
+                    Scroll to explore each core capability stacked in sequence.
+                </p>
+                <div class="inline-flex items-center gap-3 text-xs font-mono text-zinc-400 uppercase tracking-[0.2em] border border-white/10 bg-white/[0.03] px-4 py-2 rounded-full">
+                    <span class="text-alien">{{ tactics|length|stringformat:"02d" }}</span>
+                    <span>Stacked Pillars</span>
+                </div>
+            </div>
 
-                <!-- Active Spotlight Stage -->
-                <div class="relative rounded-3xl border border-white/10 bg-[#070908]/85 backdrop-blur-xl p-8 md:p-10 overflow-hidden">
-                    <!-- Subtle ambient glow -->
-                    <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-alien/10 blur-3xl pointer-events-none"></div>
+            <!-- Right Scroll-Driven Card-Over-Card Stack -->
+            <div class="lg:col-span-7 flex flex-col gap-10 pb-16" id="why-stack-deck">
+                {% for tactic in tactics %}
+                <article class="why-stack-card group rounded-3xl border border-white/15 p-8 md:p-11 shadow-[0_-18px_50px_rgba(0,0,0,0.75)] overflow-hidden"
+                         style="--stack-index: {{ forloop.counter0 }};">
+                    <!-- Subtle ambient top-right glow -->
+                    <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-alien/10 blur-3xl pointer-events-none group-hover:bg-alien/15 transition-colors duration-500"></div>
 
-                    {% for tactic in tactics %}
-                    <div class="why-stage-panel {% if not forloop.first %}hidden{% endif %}" data-why-panel="{{ forloop.counter0 }}">
+                    <div class="relative z-10">
                         <div class="flex items-center justify-between mb-8">
-                            <div class="relative w-14 h-14 flex items-center justify-center">
-                                <div class="why-orbit-ring absolute inset-0 rounded-full border border-dashed border-alien/40"></div>
-                                <div class="w-11 h-11 rounded-full bg-alien/15 border border-alien/40 flex items-center justify-center text-alien">
-                                    <i data-lucide="{{ tactic.icon_name|default:'zap' }}" class="w-5 h-5"></i>
-                                </div>
+                            <div class="w-14 h-14 rounded-2xl bg-alien/10 border border-alien/30 flex items-center justify-center text-alien group-hover:bg-alien group-hover:text-black transition-all duration-300">
+                                <i data-lucide="{{ tactic.icon_name|default:'zap' }}" class="w-6 h-6"></i>
                             </div>
-                            <span class="font-orbitron text-4xl font-bold text-white/10 select-none">
+                            <span class="font-orbitron text-4xl md:text-5xl font-bold text-white/10 group-hover:text-alien/25 transition-colors select-none">
                                 {{ forloop.counter|stringformat:"02d" }}
                             </span>
                         </div>
 
-                        <h3 class="text-2xl md:text-3xl font-medium text-white tracking-tight mb-4">
+                        <h3 class="text-2xl md:text-3xl font-medium text-white tracking-tight mb-4 group-hover:text-alien transition-colors duration-300">
                             {{ tactic.title }}
                         </h3>
-                        <p class="text-zinc-300 text-base leading-relaxed min-h-[4.5rem]">
+                        <p class="text-zinc-300 text-base md:text-lg leading-relaxed max-w-2xl">
                             {{ tactic.description }}
                         </p>
-                    </div>
-                    {% endfor %}
 
-                    <!-- Stage Controls + Progress -->
-                    <div class="mt-8 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
-                        <div class="flex items-center gap-2 text-xs font-mono text-zinc-400">
-                            <span id="why-stage-counter" class="text-alien">01</span>
-                            <span>/</span>
-                            <span>{{ tactics|length|stringformat:"02d" }}</span>
-                        </div>
-                        <div class="flex-1 h-[2px] bg-white/10 overflow-hidden rounded-full mx-2">
-                            <div id="why-stage-progress" class="h-full bg-alien transition-all duration-500" style="width: {% widthratio 1 tactics|length 100 %}%;"></div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="stepWhyShowcase(-1)" aria-label="Previous capability"
-                                class="w-9 h-9 rounded-full border border-white/15 text-zinc-300 hover:border-alien hover:text-alien flex items-center justify-center transition-colors">
-                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                            </button>
-                            <button type="button" onclick="stepWhyShowcase(1)" aria-label="Next capability"
-                                class="w-9 h-9 rounded-full border border-white/15 text-zinc-300 hover:border-alien hover:text-alien flex items-center justify-center transition-colors">
-                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                            </button>
+                        <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-zinc-500">
+                            <span>Capability {{ forloop.counter|stringformat:"02d" }} / {{ tactics|length|stringformat:"02d" }}</span>
+                            <span class="text-alien/80">AlienHouse Standard</span>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- Right: Interactive Index Rail -->
-            <div class="lg:col-span-7 border-t border-white/10 divide-y divide-white/10" id="why-rail">
-                {% for tactic in tactics %}
-                <button type="button"
-                    class="why-rail-item {% if forloop.first %}is-active{% endif %} group relative w-full text-left py-6 px-4 flex items-start justify-between gap-6"
-                    data-why-trigger="{{ forloop.counter0 }}"
-                    onmouseenter="selectWhyShowcase({{ forloop.counter0 }})"
-                    onclick="selectWhyShowcase({{ forloop.counter0 }})">
-                    <!-- Active vertical left bar -->
-                    <span class="why-rail-bar absolute left-0 top-0 bottom-0 w-[2px] transition-all duration-300 {% if forloop.first %}bg-alien{% else %}bg-transparent group-hover:bg-alien/40{% endif %}"></span>
-
-                    <div class="flex items-start gap-5">
-                        <span class="why-rail-num text-xs font-mono pt-1.5 transition-colors {% if forloop.first %}text-alien{% else %}text-zinc-500{% endif %}">
-                            {{ forloop.counter|stringformat:"02d" }}
-                        </span>
-                        <div>
-                            <h4 class="why-rail-title text-xl md:text-2xl font-light tracking-tight transition-colors {% if forloop.first %}text-white font-normal{% else %}text-zinc-400 group-hover:text-white{% endif %}">
-                                {{ tactic.title }}
-                            </h4>
-                            <p class="why-rail-desc text-sm text-zinc-500 mt-1.5 line-clamp-2 transition-colors {% if forloop.first %}text-zinc-300{% endif %}">
-                                {{ tactic.description }}
-                            </p>
-                        </div>
-                    </div>
-
-                    <span class="why-rail-arrow w-9 h-9 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-all duration-300 {% if forloop.first %}border-alien bg-alien text-black{% else %}border-white/10 text-zinc-500 group-hover:border-white/30 group-hover:text-white{% endif %}">
-                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                    </span>
-                </button>
+                </article>
                 {% endfor %}
             </div>
         </div>
     </div>
 
     <script>
+        // Scroll-driven depth scaling as each card stacks over the previous one
         (function() {
-            const triggers = Array.from(document.querySelectorAll('[data-why-trigger]'));
-            const panels = Array.from(document.querySelectorAll('[data-why-panel]'));
-            const counter = document.getElementById('why-stage-counter');
-            const progress = document.getElementById('why-stage-progress');
-            if (!triggers.length) return;
+            const cards = Array.from(document.querySelectorAll('#why-stack-deck .why-stack-card'));
+            if (cards.length < 2) return;
 
-            let currentIdx = 0;
-
-            window.selectWhyShowcase = function(idx) {
-                currentIdx = (idx + triggers.length) % triggers.length;
-
-                panels.forEach((panel, i) => {
-                    panel.classList.toggle('hidden', i !== currentIdx);
-                });
-
-                triggers.forEach((btn, i) => {
-                    const isAct = i === currentIdx;
-                    btn.classList.toggle('is-active', isAct);
-                    const bar = btn.querySelector('.why-rail-bar');
-                    const num = btn.querySelector('.why-rail-num');
-                    const title = btn.querySelector('.why-rail-title');
-                    const desc = btn.querySelector('.why-rail-desc');
-                    const arrow = btn.querySelector('.why-rail-arrow');
-
-                    if (bar) { bar.classList.toggle('bg-alien', isAct); bar.classList.toggle('bg-transparent', !isAct); }
-                    if (num) { num.classList.toggle('text-alien', isAct); num.classList.toggle('text-zinc-500', !isAct); }
-                    if (title) {
-                        title.classList.toggle('text-white', isAct);
-                        title.classList.toggle('font-normal', isAct);
-                        title.classList.toggle('text-zinc-400', !isAct);
+            let raf = null;
+            function updateStackDepth() {
+                raf = null;
+                cards.forEach((card, i) => {
+                    const next = cards[i + 1];
+                    if (!next) {
+                        card.style.transform = 'scale(1)';
+                        card.style.filter = 'brightness(1)';
+                        return;
                     }
-                    if (desc) { desc.classList.toggle('text-zinc-300', isAct); desc.classList.toggle('text-zinc-500', !isAct); }
-                    if (arrow) {
-                        arrow.classList.toggle('border-alien', isAct);
-                        arrow.classList.toggle('bg-alien', isAct);
-                        arrow.classList.toggle('text-black', isAct);
-                        arrow.classList.toggle('border-white/10', !isAct);
-                        arrow.classList.toggle('text-zinc-500', !isAct);
-                    }
+                    const cardRect = card.getBoundingClientRect();
+                    const nextRect = next.getBoundingClientRect();
+                    const overlapDist = Math.max(0, (cardRect.top + cardRect.height) - nextRect.top);
+                    const progress = Math.min(1, overlapDist / Math.max(1, cardRect.height));
+                    const scale = 1 - progress * 0.06;
+                    const brightness = 1 - progress * 0.28;
+                    card.style.transform = `scale(${scale.toFixed(4)})`;
+                    card.style.filter = `brightness(${brightness.toFixed(3)})`;
                 });
+            }
 
-                if (counter) counter.textContent = String(currentIdx + 1).padStart(2, '0');
-                if (progress) progress.style.width = `${((currentIdx + 1) / triggers.length) * 100}%`;
-            };
-
-            window.stepWhyShowcase = function(delta) {
-                window.selectWhyShowcase(currentIdx + delta);
-            };
+            window.addEventListener('scroll', () => {
+                if (!raf) raf = requestAnimationFrame(updateStackDepth);
+            }, { passive: true });
+            updateStackDepth();
         })();
     </script>
 </section>
