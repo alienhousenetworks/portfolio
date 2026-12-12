@@ -8,29 +8,24 @@
     <title>{% block title %}AlienHouse Networks | Software Development, AI, Digital Marketing & IT Solutions{% endblock %}</title>
 
     <!-- SEO & Metadata -->
-    <meta name="description"
-        content="{{ config.meta_description|default:'AlienHouse Networks is a professionally managed technology solutions company delivering secure, scalable, and high-performance digital systems for enterprises.' }}">
-    <meta name="keywords"
-        content="{{ config.meta_keywords|default:'AI, Technology, Software, Digital Transformation' }}">
+    <meta name="description" content="{% block meta_description %}{{ config.meta_description|default:'AlienHouse Networks is a technology solutions company delivering AI, custom software, SEO/GEO/AEO/CRO growth, and IT recruitment.' }}{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}{{ config.meta_keywords|default:'AI, Software Development, SEO, GEO, AEO, CRO, Digital Transformation' }}{% endblock %}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="{{ request.build_absolute_uri }}">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ request.build_absolute_uri }}">
-    <meta property="og:title"
-        content="{% block og_title %}{{ config.site_name }} | Hyper-Advanced Digital Ecosystems{% endblock %}">
-    <meta property="og:description"
-        content="{{ config.meta_description|default:'AlienHouse Networks is a professionally managed technology solutions company delivering secure, scalable, and high-performance digital systems for enterprises.' }}">
+    <meta property="og:title" content="{% block og_title %}{{ config.site_name }} | AI, Software & Digital Growth{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ config.meta_description|default:'AlienHouse Networks builds AI systems, custom software, and SEO/GEO/AEO/CRO growth platforms.' }}{% endblock %}">
     {% if config.logo %}
     <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ config.logo.url }}">{% endif %}
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="{{ request.build_absolute_uri }}">
-    <meta property="twitter:title"
-        content="{% block twitter_title %}{{ config.site_name }} | Hyper-Advanced Digital Ecosystems{% endblock %}">
-    <meta property="twitter:description"
-        content="{{ config.meta_description|default:'AlienHouse Networks is a professionally managed technology solutions company delivering secure, scalable, and high-performance digital systems for enterprises.' }}">
+    <meta property="twitter:title" content="{% block twitter_title %}{{ config.site_name }} | AI, Software & Digital Growth{% endblock %}">
+    <meta property="twitter:description" content="{% block twitter_description %}{{ config.meta_description|default:'AlienHouse Networks builds AI systems, custom software, and SEO/GEO/AEO/CRO growth platforms.' }}{% endblock %}">
     {% if config.logo %}
     <meta property="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ config.logo.url }}">
     {% endif %}
@@ -46,16 +41,29 @@
     <link rel="apple-touch-icon" href="{% static 'favicon.ico' %}?v=2">
     {% endif %}
 
-    <!-- Schema.org JSON-LD for Google Site Icon & Organization -->
+    <!-- Schema.org JSON-LD for Google Search, Local SEO & AI Citations -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "{{ config.site_name|default:'ALIENHOUSE' }}",
+      "@type": ["Organization", "ProfessionalService"],
+      "name": "{{ config.site_name|default:'AlienHouse Networks'|escapejs }}",
       "url": "{{ request.scheme }}://{{ request.get_host }}",
-      "logo": "{% if config.logo %}{{ request.scheme }}://{{ request.get_host }}{{ config.logo.url }}{% endif %}"
+      "logo": "{% if config.logo %}{{ request.scheme }}://{{ request.get_host }}{{ config.logo.url }}{% endif %}",
+      "email": "{{ config.email|default:'connect@alienhousenetworks.com'|escapejs }}",
+      "telephone": "{{ config.phone|default:'+91 9899922472'|escapejs }}",
+      "description": "{{ config.meta_description|default:'AI, custom software development, digital growth (SEO, GEO, AEO, CRO), and technical recruitment.'|escapejs }}",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ config.address|default:'704, 7th Floor, Palm Court, MG Road, Sector 16'|escapejs }}",
+        "addressLocality": "Gurugram",
+        "addressRegion": "Haryana",
+        "postalCode": "122007",
+        "addressCountry": "IN"
+      },
+      "areaServed": ["IN", "Worldwide"]
     }
     </script>
+    {% block extra_schema %}{% endblock %}
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

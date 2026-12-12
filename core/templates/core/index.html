@@ -1,6 +1,41 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What services does AlienHouse Networks provide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AlienHouse Networks provides custom software development (web, mobile, APIs, DevOps, QA), applied AI agents and automation, digital growth marketing (Technical SEO, GEO, AEO, CRO, content strategy, marketing automation), technical IT recruitment, and industry training."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does AlienHouse Networks offer SEO, GEO, AEO, and CRO optimization?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. AlienHouse Networks combines Technical SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), and Conversion Rate Optimization (CRO) using evidence-based audits and structured architecture to improve search rankings, AI citations, and lead conversions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is AlienHouse Networks located?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AlienHouse Networks is headquartered at 704, 7th Floor, Palm Court, MG Road, Sector 16, Gurugram, Haryana 122007, India, and serves clients across India and worldwide."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <!-- 3D Moving Earth, Satellites & Space Animation (100% Intact) -->
 <div id="three-container" class="fixed inset-0 z-0 opacity-95 pointer-events-none"></div>

@@ -2,6 +2,29 @@
 {% load static %}
 
 {% block title %}{{ service.name }} | AlienHouse Networks{% endblock %}
+{% block og_title %}{{ service.name }} | AlienHouse Networks{% endblock %}
+{% block twitter_title %}{{ service.name }} | AlienHouse Networks{% endblock %}
+{% block meta_description %}{{ service.short_description|default:service.description|striptags|truncatechars:155 }}{% endblock %}
+{% block og_description %}{{ service.short_description|default:service.description|striptags|truncatechars:155 }}{% endblock %}
+{% block twitter_description %}{{ service.short_description|default:service.description|striptags|truncatechars:155 }}{% endblock %}
+
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "{{ service.name|escapejs }}",
+  "description": "{{ service.short_description|default:service.description|striptags|truncatechars:300|escapejs }}",
+  "url": "{{ request.build_absolute_uri }}",
+  "provider": {
+    "@type": "Organization",
+    "name": "{{ config.site_name|default:'AlienHouse Networks'|escapejs }}",
+    "url": "{{ request.scheme }}://{{ request.get_host }}"
+  },
+  "areaServed": ["IN", "Worldwide"]
+}
+</script>
+{% endblock %}
 
 {% block content %}
 

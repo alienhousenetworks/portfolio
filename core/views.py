@@ -493,3 +493,112 @@ def update_enrollment_status(request, pk):
             return JsonResponse({'status': 'success', 'message': 'Status updated successfully'})
         return JsonResponse({'status': 'error', 'message': 'Invalid status'}, status=400)
     return JsonResponse({'status': 'error', 'message': 'Invalid request method'}, status=405)
+
+
+# ============================================================
+# SEO / GEO / AEO ENDPOINTS (robots.txt, sitemap.xml, llms.txt)
+# ============================================================
+from django.http import HttpResponse
+from django.urls import reverse
+from xml.sax.saxutils import escape as xml_escape
+
+
+def robots_txt(request):
+    base = f"{request.scheme}://{request.get_host()}"
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /admin/",
+        "Disallow: /api/",
+        "",
+        "# Explicitly allow AI search & citation crawlers (GEO / AEO)",
+        "User-agent: GPTBot",
+        "Allow: /",
+        "User-agent: ChatGPT-User",
+        "Allow: /",
+        "User-agent: PerplexityBot",
+        "Allow: /",
+        "User-agent: ClaudeBot",
+        "Allow: /",
+        "User-agent: Google-Extended",
+        "Allow: /",
+        "",
+        f"Sitemap: {base}/sitemap.xml",
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")
+
+
+def sitemap_xml(request):
+    base = f"{request.scheme}://{request.get_host()}"
+    urls = [
+        (reverse('index'), 'weekly', '1.0'),
+        (reverse('about_us'), 'monthly', '0.8'),
+        (reverse('training_list'), 'weekly', '0.8'),
+        (reverse('career_list'), 'weekly', '0.7'),
+        (reverse('privacy_policy'), 'yearly', '0.3'),
+    ]
+    for svc in Service.objects.filter(is_active=True):
+        urls.append((reverse('service_detail', kwargs={'slug': svc.slug}), 'weekly', '0.9'))
+    for job in JobPost.objects.filter(is_active=True):
+        urls.append((reverse('job_detail', kwargs={'slug': job.slug}), 'weekly', '0.6'))
+    for page in CompanyPage.objects.filter(is_active=True):
+        if not page.url:
+            urls.append((reverse('company_page_detail', kwargs={'slug': page.slug}), 'monthly', '0.7'))
+    for tsf in TrainingSubField.objects.filter(is_active=True):
+        urls.append((reverse('training_subfield_detail', kwargs={'slug': tsf.slug}), 'weekly', '0.7'))
+
+    entries = []
+    for path, freq, prio in urls:
+        loc = xml_escape(f"{base}{path}")
+        entries.append(
+            f"  <url><loc>{loc}</loc><changefreq>{freq}</changefreq><priority>{prio}</priority></url>"
+        )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(entries)
+        + "\n</urlset>\n"
+    )
+    return HttpResponse(xml, content_type="application/xml; charset=utf-8")
+
+
+def llms_txt(request):
+    base = f"{request.scheme}://{request.get_host()}"
+    cfg = SiteConfiguration.objects.first()
+    services = Service.objects.filter(is_active=True).prefetch_related('sub_services')
+    experiments = LabExperiment.objects.all()
+
+    lines = [
+        f"# {cfg.site_name if cfg else 'AlienHouse Networks'}",
+        "",
+        f"> {cfg.meta_description if (cfg and cfg.meta_description) else 'AI, custom software development, digital growth (SEO, GEO, AEO, CRO), and technical recruitment company.'}",
+        "",
+        "## Contact & Location",
+        f"- Website: {base}/",
+        f"- Email: {cfg.email if cfg else 'connect@alienhousenetworks.com'}",
+        f"- Phone: {cfg.phone if cfg else '+91 9899922472'}",
+        f"- Office: {cfg.address if cfg else '704, 7th Floor, Palm Court, MG Road, Sector 16, Gurugram, Haryana 122007, India'}",
+        "",
+        "## Services",
+    ]
+    for svc in services:
+        lines.append(f"- [{svc.name}]({base}{reverse('service_detail', kwargs={'slug': svc.slug})}): {svc.short_description}")
+        for sub in svc.sub_services.filter(is_active=True):
+            lines.append(f"  - {sub.name}: {sub.description[:160]}")
+
+    if experiments.exists():
+        lines.append("")
+        lines.append("## Research & Development")
+        for exp in experiments:
+            lines.append(f"- {exp.title}: {exp.description[:200]}")
+
+    lines.extend([
+        "",
+        "## Key Pages",
+        f"- [Home]({base}/)",
+        f"- [About Us]({base}{reverse('about_us')})",
+        f"- [Industry Training]({base}{reverse('training_list')})",
+        f"- [Careers]({base}{reverse('career_list')})",
+        f"- [Sitemap]({base}/sitemap.xml)",
+    ])
+    return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")
