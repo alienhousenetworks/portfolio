@@ -11,11 +11,12 @@
     <meta name="description" content="{% block meta_description %}{{ config.meta_description|default:'AlienHouse Networks is a technology solutions company delivering AI, custom software, SEO/GEO/AEO/CRO growth, and IT recruitment.' }}{% endblock %}">
     <meta name="keywords" content="{% block meta_keywords %}{{ config.meta_keywords|default:'AI, Software Development, SEO, GEO, AEO, CRO, Digital Transformation' }}{% endblock %}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <meta name="google-site-verification" content="8-bKP3-AUaaLufTe0XYLGKFwtvo1eG44SsAtFuzyN8g" />
+    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
     <meta property="og:title" content="{% block og_title %}{{ config.site_name }} | AI, Software & Digital Growth{% endblock %}">
     <meta property="og:description" content="{% block og_description %}{{ config.meta_description|default:'AlienHouse Networks builds AI systems, custom software, and SEO/GEO/AEO/CRO growth platforms.' }}{% endblock %}">
     {% if config.logo %}
@@ -23,7 +24,7 @@
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="{{ request.build_absolute_uri }}">
+    <meta property="twitter:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
     <meta property="twitter:title" content="{% block twitter_title %}{{ config.site_name }} | AI, Software & Digital Growth{% endblock %}">
     <meta property="twitter:description" content="{% block twitter_description %}{{ config.meta_description|default:'AlienHouse Networks builds AI systems, custom software, and SEO/GEO/AEO/CRO growth platforms.' }}{% endblock %}">
     {% if config.logo %}
