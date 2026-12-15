@@ -364,168 +364,621 @@
     </div>
 </section>
 
-<!-- ========================= FEATURED WORK / PROJECTS ======================== -->
+<!-- ========================= FEATURED WORK / PROJECTS (Interactive Showcase Stage) ======================== -->
 {% if projects %}
-<section id="work" class="relative py-28 md:py-40 bg-[#030303]/80 border-t border-white/10">
+<section id="work" class="relative py-28 md:py-40 bg-[#030303]/80 border-t border-white/10" style="overflow-x: clip;">
+    <style>
+        #work .fp-stage { perspective: 1400px; }
+        #work .fp-frame {
+            transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            transform-style: preserve-3d;
+            transition: transform .5s cubic-bezier(.16, 1, .3, 1), box-shadow .5s ease;
+            will-change: transform;
+        }
+        #work .fp-stage:hover .fp-frame { transition: transform .12s linear, box-shadow .5s ease; box-shadow: 0 50px 120px -40px rgba(0, 255, 65, .25); }
+        #work .fp-glare {
+            background: radial-gradient(500px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .12), transparent 45%);
+            opacity: 0;
+            transition: opacity .4s ease;
+        }
+        #work .fp-stage:hover .fp-glare { opacity: 1; }
+        #work .fp-slide {
+            clip-path: inset(0 0 0 100%);
+            transition: clip-path 1s cubic-bezier(.77, 0, .18, 1);
+        }
+        #work .fp-slide img { transform: scale(1.12); transition: transform 1.6s cubic-bezier(.16, 1, .3, 1); }
+        #work .fp-slide.is-active { clip-path: inset(0 0 0 0); z-index: 2; }
+        #work .fp-slide.is-active img { transform: scale(1.02); }
+        #work .fp-stage:hover .fp-slide.is-active img { transform: scale(1.06); }
+        #work .fp-cursor {
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform .35s cubic-bezier(.16, 1, .3, 1);
+        }
+        #work .fp-stage.has-link:hover .fp-cursor { transform: translate(-50%, -50%) scale(1); }
+        #work .fp-detail { display: none; }
+        #work .fp-detail.is-active { display: block; }
+        #work .fp-detail.is-active > * { animation: fp-in .7s cubic-bezier(.16, 1, .3, 1) both; }
+        #work .fp-detail.is-active > *:nth-child(2) { animation-delay: .06s; }
+        #work .fp-detail.is-active > *:nth-child(3) { animation-delay: .12s; }
+        #work .fp-detail.is-active > *:nth-child(4) { animation-delay: .18s; }
+        #work .fp-detail.is-active > *:nth-child(n+5) { animation-delay: .24s; }
+        @keyframes fp-in { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: none; } }
+        #work .fp-item .fp-bar { transform: scaleX(0); transform-origin: left; }
+        #work .fp-item.is-active { border-color: rgba(0, 255, 65, .35); background: rgba(0, 255, 65, .05); }
+        #work .fp-item.is-active .fp-item-title { color: #fff; }
+        #work .fp-item.is-active .fp-item-num { color: #00ff41; }
+        #work .fp-scan {
+            background: linear-gradient(180deg, transparent, rgba(0, 255, 65, .18), transparent);
+            animation: fp-scan 5s ease-in-out infinite;
+        }
+        @keyframes fp-scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(400%); } }
+        @media (prefers-reduced-motion: reduce) {
+            #work .fp-frame, #work .fp-slide, #work .fp-slide img { transition: none !important; }
+            #work .fp-scan { animation: none; display: none; }
+        }
+    </style>
+
+    <div class="absolute -top-20 right-0 w-[520px] h-[520px] rounded-full bg-alien/[0.05] blur-[140px] pointer-events-none"></div>
+
     <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
             <div>
-                <span class="text-xs font-medium text-alien uppercase tracking-[0.25em] block mb-4">Selected Work</span>
+                <div class="inline-flex items-center gap-2.5 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span>
+                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em]">Selected Work</span>
+                </div>
                 <h2 class="word-reveal text-4xl md:text-6xl font-light text-white tracking-tight" data-word-reveal>
                     Featured Projects
                 </h2>
             </div>
-            <p class="text-zinc-400 text-sm max-w-xs leading-relaxed">
-                Production platforms, AI systems, and digital products shipped for clients.
-            </p>
-        </div>
-
-        <div class="space-y-24">
-            {% for project in projects %}
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-                <div class="lg:col-span-7 {% if forloop.counter|divisibleby:2 %}lg:order-2{% endif %}">
-                    <div class="aspect-[16/10] rounded-3xl overflow-hidden bg-zinc-900">
-                        {% if project.image %}
-                        <img src="{{ project.image.url }}" alt="{{ project.title }}"
-                            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
-                        {% else %}
-                        <div class="w-full h-full bg-gradient-to-br from-alien/15 via-zinc-900 to-black flex items-center justify-center">
-                            <span class="font-orbitron text-2xl text-white/30">{{ project.title }}</span>
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 {% if forloop.counter|divisibleby:2 %}lg:order-1{% endif %}">
-                    <span class="text-xs font-mono text-alien/80 block mb-3">0{{ forloop.counter }}</span>
-                    <h3 class="text-3xl md:text-4xl font-light text-white mb-4 tracking-tight">{{ project.title }}</h3>
-                    {% if project.tech_stack %}
-                    <p class="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-5">{{ project.tech_stack }}</p>
-                    {% endif %}
-                    <p class="text-zinc-400 text-base leading-relaxed mb-8">{{ project.description }}</p>
-                    {% if project.website_url %}
-                    <a href="{{ project.website_url }}" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-alien transition-colors">
-                        <span>View Project</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                    </a>
-                    {% endif %}
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
-
-<!-- ========================= WHY ALIENHOUSE (SCROLL-STACKING CARD-OVER-CARD DECK) ======================== -->
-{% if tactics %}
-<section id="why-alienhouse" class="relative py-28 md:py-36 bg-[#030303]/80 border-t border-white/10" style="overflow-x: clip;">
-    <style>
-        .why-stack-card {
-            position: sticky;
-            top: calc(6.5rem + var(--stack-index, 0) * 18px);
-            z-index: calc(10 + var(--stack-index, 0));
-            background: linear-gradient(145deg, rgba(12, 16, 14, 0.94), rgba(6, 8, 7, 0.97));
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            transform-origin: center top;
-            will-change: transform, filter;
-            transition: border-color 0.35s ease, box-shadow 0.35s ease;
-        }
-        .why-stack-card:hover {
-            border-color: rgba(0, 255, 65, 0.45);
-            box-shadow: 0 30px 80px -20px rgba(0, 255, 65, 0.16);
-        }
-    </style>
-
-    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <!-- Left Sticky Editorial Header -->
-            <div class="lg:col-span-5 lg:sticky lg:top-28">
-                <div class="inline-flex items-center gap-2.5 mb-4">
-                    <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span>
-                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em]">Why AlienHouse</span>
-                </div>
-                <h2 class="word-reveal text-4xl md:text-5xl lg:text-6xl font-light text-white tracking-tight leading-[1.08] mb-6" data-word-reveal>
-                    Built for speed, security, and scale.
-                </h2>
-                <p class="text-zinc-400 text-base leading-relaxed max-w-md mb-8">
-                    Scroll to explore each core capability stacked in sequence.
+            <div class="flex items-end gap-8">
+                <p class="text-zinc-400 text-sm max-w-xs leading-relaxed">
+                    Production platforms, AI systems, and digital products shipped for clients.
                 </p>
-                <div class="inline-flex items-center gap-3 text-xs font-mono text-zinc-400 uppercase tracking-[0.2em] border border-white/10 bg-white/[0.03] px-4 py-2 rounded-full">
-                    <span class="text-alien">{{ tactics|length|stringformat:"02d" }}</span>
-                    <span>Stacked Pillars</span>
+                <div class="hidden md:flex items-baseline gap-2 font-mono">
+                    <span class="text-5xl font-light text-white tabular-nums" id="fp-counter">01</span>
+                    <span class="text-sm text-zinc-500">/ {{ projects|length|stringformat:"02d" }}</span>
                 </div>
             </div>
+        </div>
 
-            <!-- Right Scroll-Driven Card-Over-Card Stack -->
-            <div class="lg:col-span-7 flex flex-col gap-10 pb-16" id="why-stack-deck">
-                {% for tactic in tactics %}
-                <article class="why-stack-card group rounded-3xl border border-white/15 p-8 md:p-11 shadow-[0_-18px_50px_rgba(0,0,0,0.75)] overflow-hidden"
-                         style="--stack-index: {{ forloop.counter0 }};">
-                    <!-- Subtle ambient top-right glow -->
-                    <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-alien/10 blur-3xl pointer-events-none group-hover:bg-alien/15 transition-colors duration-500"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start" id="fp-root" data-count="{{ projects|length }}">
 
-                    <div class="relative z-10">
-                        <div class="flex items-center justify-between mb-8">
-                            <div class="w-14 h-14 rounded-2xl bg-alien/10 border border-alien/30 flex items-center justify-center text-alien group-hover:bg-alien group-hover:text-black transition-all duration-300">
-                                <i data-lucide="{{ tactic.icon_name|default:'zap' }}" class="w-6 h-6"></i>
+            <!-- ===== Stage ===== -->
+            <div class="lg:col-span-7">
+                <div class="fp-stage relative {% if projects.0.website_url %}has-link{% endif %}" id="fp-stage">
+                    <div class="fp-frame relative rounded-[22px] border border-white/10 bg-[#0a0c0b] overflow-hidden shadow-[0_40px_100px_-40px_rgba(0,0,0,.9)]">
+                        <!-- browser chrome -->
+                        <div class="relative z-10 flex items-center gap-3 px-4 py-3 border-b border-white/10 bg-[#0d100e]">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-alien/70"></span>
                             </div>
-                            <span class="font-orbitron text-4xl md:text-5xl font-bold text-white/10 group-hover:text-alien/25 transition-colors select-none">
-                                {{ forloop.counter|stringformat:"02d" }}
-                            </span>
+                            <div class="flex-1 flex items-center gap-2 rounded-md bg-black/40 border border-white/5 px-3 py-1.5 text-[11px] font-mono text-zinc-500 min-w-0">
+                                <i data-lucide="lock" class="w-3 h-3 text-alien/70 shrink-0"></i>
+                                <span class="truncate" id="fp-url">{% if projects.0.website_url %}{{ projects.0.website_url }}{% else %}alienhouse / case-study / 01{% endif %}</span>
+                            </div>
                         </div>
 
-                        <h3 class="text-2xl md:text-3xl font-medium text-white tracking-tight mb-4 group-hover:text-alien transition-colors duration-300">
-                            {{ tactic.title }}
-                        </h3>
-                        <p class="text-zinc-300 text-base md:text-lg leading-relaxed max-w-2xl">
-                            {{ tactic.description }}
-                        </p>
+                        <!-- slides -->
+                        <div class="relative aspect-[16/10] bg-zinc-950">
+                            {% for project in projects %}
+                            <div class="fp-slide absolute inset-0 {% if forloop.first %}is-active{% endif %}" data-fp-slide="{{ forloop.counter0 }}">
+                                {% if project.image %}
+                                <img src="{{ project.image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+                                {% else %}
+                                <div class="w-full h-full bg-gradient-to-br from-alien/15 via-zinc-900 to-black flex items-center justify-center">
+                                    <span class="font-orbitron text-2xl text-white/30 px-8 text-center">{{ project.title }}</span>
+                                </div>
+                                {% endif %}
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                            </div>
+                            {% endfor %}
 
-                        <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs font-mono uppercase tracking-[0.2em] text-zinc-500">
-                            <span>Capability {{ forloop.counter|stringformat:"02d" }} / {{ tactics|length|stringformat:"02d" }}</span>
-                            <span class="text-alien/80">AlienHouse Standard</span>
+                            <div class="fp-scan absolute inset-x-0 top-0 h-1/4 z-[3] pointer-events-none"></div>
+                            <div class="fp-glare absolute inset-0 z-[4] pointer-events-none"></div>
+
+                            <!-- floating badges -->
+                            <div class="absolute left-4 bottom-4 z-[5] flex flex-wrap items-center gap-2 pointer-events-none" id="fp-badges">
+                                {% for project in projects %}
+                                <div class="fp-badge-set {% if not forloop.first %}hidden{% endif %} flex flex-wrap gap-2" data-fp-badges="{{ forloop.counter0 }}">
+                                    {% if project.website_url %}
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur border border-alien/40 px-3 py-1.5 text-[10px] font-mono tracking-widest text-alien">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span> LIVE
+                                    </span>
+                                    {% endif %}
+                                    {% for chip in project.stack_list|slice:":2" %}
+                                    <span class="rounded-full bg-black/70 backdrop-blur border border-white/15 px-3 py-1.5 text-[10px] font-mono tracking-wider text-zinc-200 uppercase">{{ chip }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endfor %}
+                            </div>
+
+                            <!-- cursor bubble -->
+                            <div class="fp-cursor absolute z-[6] pointer-events-none w-24 h-24 rounded-full bg-alien text-black flex flex-col items-center justify-center text-[11px] font-semibold uppercase tracking-wider shadow-[0_0_40px_rgba(0,255,65,.5)]" id="fp-cursor" style="left:50%; top:50%;">
+                                <i data-lucide="arrow-up-right" class="w-5 h-5 mb-0.5"></i>
+                                Visit
+                            </div>
+
+                            <a id="fp-stage-link" href="{{ projects.0.website_url|default:'#' }}" target="_blank" rel="noopener noreferrer"
+                               class="absolute inset-0 z-[7] {% if not projects.0.website_url %}hidden{% endif %}" aria-label="Visit {{ projects.0.title }}"></a>
                         </div>
                     </div>
-                </article>
+
+                    <!-- depth shadow plate -->
+                    <div class="absolute -z-10 inset-x-8 -bottom-6 h-16 rounded-full bg-alien/10 blur-3xl"></div>
+                </div>
+
+                {% if projects|length > 1 %}
+                <!-- thumbnails -->
+                <div class="mt-6 flex items-center gap-3 overflow-x-auto pb-1" style="scrollbar-width:none;">
+                    {% for project in projects %}
+                    <button type="button" data-fp-go="{{ forloop.counter0 }}" aria-label="Show {{ project.title }}"
+                        class="fp-thumb shrink-0 w-24 h-16 rounded-xl overflow-hidden border border-white/10 opacity-50 hover:opacity-100 transition-all duration-300 {% if forloop.first %}!opacity-100 !border-alien{% endif %}">
+                        {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="" class="w-full h-full object-cover" loading="lazy">
+                        {% else %}
+                        <span class="w-full h-full bg-zinc-900 flex items-center justify-center text-[10px] font-mono text-zinc-500">{{ forloop.counter|stringformat:"02d" }}</span>
+                        {% endif %}
+                    </button>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- ===== Details ===== -->
+            <div class="lg:col-span-5 lg:pt-4">
+                {% for project in projects %}
+                <div class="fp-detail {% if forloop.first %}is-active{% endif %}" data-fp-detail="{{ forloop.counter0 }}" data-url="{{ project.website_url|default:'' }}" data-host="{% if project.website_url %}{{ project.website_url }}{% else %}alienhouse / case-study / {{ forloop.counter|stringformat:"02d" }}{% endif %}" data-title="{{ project.title }}">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-mono {{ project.color_class|default:'text-alien' }}">CASE {{ forloop.counter|stringformat:"02d" }}</span>
+                        <span class="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent"></span>
+                    </div>
+                    <h3 class="mt-6 text-3xl md:text-[42px] font-light text-white leading-[1.1] tracking-tight">{{ project.title }}</h3>
+                    {% if project.stack_list %}
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        {% for chip in project.stack_list %}
+                        <span class="px-3 py-1.5 rounded-full border border-alien/25 bg-alien/5 text-[11px] font-mono text-alien/90 uppercase tracking-wider">{{ chip }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <p class="mt-6 text-zinc-400 text-base leading-relaxed">{{ project.description|linebreaksbr }}</p>
+                    <div class="mt-9 flex flex-wrap items-center gap-3">
+                        {% if project.website_url %}
+                        <a href="{{ project.website_url }}" target="_blank" rel="noopener noreferrer"
+                            class="group inline-flex items-center gap-2.5 rounded-full bg-alien text-black px-6 py-3.5 text-sm font-semibold hover:bg-white transition-colors">
+                            View Live Project
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </a>
+                        {% endif %}
+                        <button type="button" onclick="toggleContactModal(true)"
+                            class="group inline-flex items-center gap-2.5 rounded-full border border-white/15 px-6 py-3.5 text-sm text-white hover:border-alien/50 hover:bg-alien/5 transition">
+                            Build something similar
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
                 {% endfor %}
+
+                {% if projects|length > 1 %}
+                <!-- project index w/ autoplay progress -->
+                <div class="mt-12 border-t border-white/10 pt-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-zinc-500">All Projects</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" data-fp-step="-1" aria-label="Previous project" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 hover:bg-alien hover:text-black hover:border-alien transition"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></button>
+                            <button type="button" data-fp-step="1" aria-label="Next project" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 hover:bg-alien hover:text-black hover:border-alien transition"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                    </div>
+                    <div class="space-y-2" id="fp-list">
+                        {% for project in projects %}
+                        <button type="button" data-fp-go="{{ forloop.counter0 }}"
+                            class="fp-item {% if forloop.first %}is-active{% endif %} relative w-full text-left rounded-xl border border-white/10 px-4 py-3.5 overflow-hidden transition-colors hover:bg-white/[0.03]">
+                            <span class="flex items-center gap-4">
+                                <span class="fp-item-num text-[11px] font-mono text-zinc-600 transition-colors">{{ forloop.counter|stringformat:"02d" }}</span>
+                                <span class="fp-item-title flex-1 truncate text-sm text-zinc-400 transition-colors">{{ project.title }}</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-zinc-600"></i>
+                            </span>
+                            <span class="fp-bar absolute left-0 bottom-0 h-[2px] w-full bg-alien"></span>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="mt-12 rounded-2xl border border-dashed border-white/10 p-5 flex items-center justify-between gap-4">
+                    <p class="text-xs text-zinc-500 leading-relaxed">More case studies, including confidential client work, are available on request.</p>
+                    <button type="button" onclick="toggleContactModal(true)" class="shrink-0 inline-flex items-center gap-1.5 text-xs text-alien hover:text-white transition-colors">
+                        Request <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+                {% endif %}
             </div>
         </div>
     </div>
 
     <script>
-        // Scroll-driven depth scaling as each card stacks over the previous one
-        (function() {
-            const cards = Array.from(document.querySelectorAll('#why-stack-deck .why-stack-card'));
-            if (cards.length < 2) return;
+        (function () {
+            const root = document.getElementById('fp-root');
+            if (!root) return;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const fine = window.matchMedia('(pointer: fine)').matches;
+            const count = parseInt(root.dataset.count, 10) || 0;
+            const stage = document.getElementById('fp-stage');
+            const frame = stage.querySelector('.fp-frame');
+            const glare = stage.querySelector('.fp-glare');
+            const cursor = document.getElementById('fp-cursor');
+            const link = document.getElementById('fp-stage-link');
+            const urlEl = document.getElementById('fp-url');
+            const counter = document.getElementById('fp-counter');
+            const slides = root.querySelectorAll('[data-fp-slide]');
+            const details = root.querySelectorAll('[data-fp-detail]');
+            const badges = root.querySelectorAll('[data-fp-badges]');
+            const thumbs = root.querySelectorAll('.fp-thumb');
+            const items = root.querySelectorAll('.fp-item');
+            const DURATION = 7000;
+            let index = 0, timer = null, startedAt = 0, elapsed = 0, paused = false, visible = false, raf = null;
 
-            let raf = null;
-            function updateStackDepth() {
-                raf = null;
-                cards.forEach((card, i) => {
-                    const next = cards[i + 1];
-                    if (!next) {
-                        card.style.transform = 'scale(1)';
-                        card.style.filter = 'brightness(1)';
-                        return;
-                    }
-                    const cardRect = card.getBoundingClientRect();
-                    const nextRect = next.getBoundingClientRect();
-                    const overlapDist = Math.max(0, (cardRect.top + cardRect.height) - nextRect.top);
-                    const progress = Math.min(1, overlapDist / Math.max(1, cardRect.height));
-                    const scale = 1 - progress * 0.06;
-                    const brightness = 1 - progress * 0.28;
-                    card.style.transform = `scale(${scale.toFixed(4)})`;
-                    card.style.filter = `brightness(${brightness.toFixed(3)})`;
+            function show(i) {
+                index = (i + count) % count;
+                slides.forEach((s, j) => s.classList.toggle('is-active', j === index));
+                details.forEach((d, j) => d.classList.toggle('is-active', j === index));
+                badges.forEach((b, j) => b.classList.toggle('hidden', j !== index));
+                thumbs.forEach((t, j) => {
+                    t.classList.toggle('!opacity-100', j === index);
+                    t.classList.toggle('!border-alien', j === index);
                 });
+                items.forEach((it, j) => {
+                    it.classList.toggle('is-active', j === index);
+                    const bar = it.querySelector('.fp-bar');
+                    if (bar) bar.style.transform = 'scaleX(0)';
+                });
+                const d = details[index];
+                if (d) {
+                    const url = d.dataset.url;
+                    if (urlEl) urlEl.textContent = d.dataset.host;
+                    if (link) {
+                        link.classList.toggle('hidden', !url);
+                        if (url) { link.href = url; link.setAttribute('aria-label', 'Visit ' + d.dataset.title); }
+                    }
+                    stage.classList.toggle('has-link', !!url);
+                }
+                if (counter) counter.textContent = String(index + 1).padStart(2, '0');
+                elapsed = 0;
+                startedAt = performance.now();
+                if (window.lucide) lucide.createIcons();
             }
 
-            window.addEventListener('scroll', () => {
-                if (!raf) raf = requestAnimationFrame(updateStackDepth);
-            }, { passive: true });
-            updateStackDepth();
+            // Autoplay with progress bars (only when >1 and in view)
+            function loop(now) {
+                raf = requestAnimationFrame(loop);
+                if (count < 2 || paused || !visible || reduced) { startedAt = now - elapsed; return; }
+                elapsed = now - startedAt;
+                const bar = items[index] && items[index].querySelector('.fp-bar');
+                if (bar) bar.style.transform = `scaleX(${Math.min(1, elapsed / DURATION)})`;
+                if (elapsed >= DURATION) show(index + 1);
+            }
+            if (count > 1) {
+                raf = requestAnimationFrame(loop);
+                if ('IntersectionObserver' in window) {
+                    new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(root);
+                } else { visible = true; }
+                root.addEventListener('mouseenter', () => { paused = true; });
+                root.addEventListener('mouseleave', () => { paused = false; });
+                root.addEventListener('focusin', () => { paused = true; });
+                root.addEventListener('focusout', () => { paused = false; });
+            }
+
+            root.querySelectorAll('[data-fp-go]').forEach(b => b.addEventListener('click', () => show(parseInt(b.dataset.fpGo, 10))));
+            root.querySelectorAll('[data-fp-step]').forEach(b => b.addEventListener('click', () => show(index + parseInt(b.dataset.fpStep, 10))));
+            root.addEventListener('keydown', (e) => {
+                if (count < 2) return;
+                if (e.key === 'ArrowRight') show(index + 1);
+                if (e.key === 'ArrowLeft') show(index - 1);
+            });
+
+            // Swipe on touch
+            let sx = null;
+            stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+            stage.addEventListener('touchend', (e) => {
+                if (sx === null || count < 2) return;
+                const dx = e.changedTouches[0].clientX - sx;
+                if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+                sx = null;
+            });
+
+            // 3D tilt, glare, cursor bubble
+            if (fine && !reduced) {
+                stage.addEventListener('pointermove', (e) => {
+                    const r = stage.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width;
+                    const py = (e.clientY - r.top) / r.height;
+                    frame.style.setProperty('--ry', ((px - 0.5) * 10).toFixed(2) + 'deg');
+                    frame.style.setProperty('--rx', ((0.5 - py) * 8).toFixed(2) + 'deg');
+                    glare.style.setProperty('--gx', (px * 100) + '%');
+                    glare.style.setProperty('--gy', (py * 100) + '%');
+                    const media = cursor.parentElement.getBoundingClientRect();
+                    cursor.style.left = (e.clientX - media.left) + 'px';
+                    cursor.style.top = (e.clientY - media.top) + 'px';
+                });
+                stage.addEventListener('pointerleave', () => {
+                    frame.style.setProperty('--rx', '0deg');
+                    frame.style.setProperty('--ry', '0deg');
+                });
+            }
+        })();
+    </script>
+</section>
+{% endif %}
+
+<!-- ========================= WHY ALIENHOUSE (Interactive Principle Core + Spotlight Cards) ======================== -->
+{% if tactics %}
+<section id="why-alienhouse" class="relative py-28 md:py-40 bg-[#030303]/80 border-t border-white/10" style="overflow-x: clip;">
+    <style>
+        #why-alienhouse .wa-core { --r: 140px; }
+        #why-alienhouse .wa-ring { animation: wa-spin 60s linear infinite; }
+        #why-alienhouse .wa-ring-rev { animation: wa-spin 90s linear infinite reverse; }
+        #why-alienhouse .wa-node {
+            position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+            transform: rotate(var(--a, 0deg)) translateX(var(--r)) rotate(calc(-1 * var(--a, 0deg)));
+        }
+        #why-alienhouse .wa-node-inner { position: absolute; transform: translate(-50%, -50%); animation: wa-spin-rev 60s linear infinite; }
+        #why-alienhouse .wa-node-btn { transition: all .4s cubic-bezier(.16, 1, .3, 1); }
+        #why-alienhouse .wa-node-btn.is-active { background: #00ff41; color: #000; border-color: #00ff41; transform: scale(1.18); box-shadow: 0 0 30px rgba(0, 255, 65, .6); }
+        #why-alienhouse .wa-beam {
+            position: absolute; left: 50%; top: 50%; height: 2px; width: var(--r);
+            transform-origin: 0 50%; transform: rotate(var(--a, 0deg));
+            background: linear-gradient(90deg, rgba(0, 255, 65, .9), rgba(0, 255, 65, 0));
+            opacity: 0; transition: opacity .4s ease;
+        }
+        #why-alienhouse .wa-beam.is-active { opacity: 1; }
+        #why-alienhouse .wa-core:hover .wa-ring,
+        #why-alienhouse .wa-core:hover .wa-node-inner { animation-play-state: paused; }
+        #why-alienhouse .wa-core-face > * { transition: opacity .35s ease, transform .45s cubic-bezier(.16, 1, .3, 1); }
+        #why-alienhouse .wa-core-face.is-swapping > * { opacity: 0; transform: scale(.85); }
+        @keyframes wa-spin { to { transform: rotate(360deg); } }
+        @keyframes wa-spin-rev { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+        @keyframes wa-ripple { 0% { transform: scale(.7); opacity: .6; } 100% { transform: scale(2.1); opacity: 0; } }
+        #why-alienhouse .wa-ripple { animation: wa-ripple 3s ease-out infinite; }
+        #why-alienhouse .wa-ripple.d2 { animation-delay: 1.5s; }
+
+        #why-alienhouse .wa-card { --sx: -400px; --sy: -400px; position: relative; isolation: isolate; transition: border-color .4s ease, background-color .4s ease, transform .5s cubic-bezier(.16, 1, .3, 1); }
+        #why-alienhouse .wa-card::before {
+            content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+            background: radial-gradient(420px circle at var(--sx) var(--sy), rgba(0, 255, 65, .1), transparent 65%);
+            opacity: 0; transition: opacity .3s ease;
+        }
+        #why-alienhouse .wa-card::after {
+            content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+            background: radial-gradient(280px circle at var(--sx) var(--sy), rgba(0, 255, 65, .75), transparent 60%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: 0; transition: opacity .3s ease;
+        }
+        #why-alienhouse .wa-card:hover::before, #why-alienhouse .wa-card:hover::after { opacity: 1; }
+        #why-alienhouse .wa-card.is-active { border-color: rgba(0, 255, 65, .4); background: rgba(10, 22, 14, .75); }
+        #why-alienhouse .wa-card.is-active .wa-icon { background: #00ff41; color: #000; border-color: #00ff41; box-shadow: 0 0 24px rgba(0, 255, 65, .45); }
+        #why-alienhouse .wa-card.is-active .wa-title { color: #fff; }
+        #why-alienhouse .wa-card.is-active .wa-num { color: rgba(0, 255, 65, .55); }
+        #why-alienhouse .wa-card .wa-meter { transform: scaleX(0); transform-origin: left; transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+        #why-alienhouse .wa-card.is-active .wa-meter { transform: scaleX(1); }
+        #why-alienhouse .wa-card.is-active .wa-desc { color: rgb(212 212 216); }
+        @media (prefers-reduced-motion: reduce) {
+            #why-alienhouse .wa-ring, #why-alienhouse .wa-ring-rev, #why-alienhouse .wa-node-inner, #why-alienhouse .wa-ripple { animation: none !important; }
+        }
+    </style>
+
+    <div class="absolute top-1/3 -left-40 w-[520px] h-[520px] rounded-full bg-alien/[0.05] blur-[150px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2.5 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span>
+                    <span class="text-xs font-medium text-alien uppercase tracking-[0.25em]">Why AlienHouse</span>
+                </div>
+                <h2 class="word-reveal text-4xl md:text-5xl lg:text-6xl font-light text-white tracking-tight leading-[1.08]" data-word-reveal>
+                    Built for speed, security, and scale.
+                </h2>
+            </div>
+            <p class="text-zinc-400 text-sm max-w-xs leading-relaxed">
+                The principles behind every system we design. Hover or scroll through each one.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start" id="wa-root" data-count="{{ tactics|length }}">
+
+            <!-- Left: interactive principle core -->
+            <div class="lg:col-span-5 lg:sticky lg:top-28">
+                <div class="relative rounded-[28px] border border-white/10 bg-gradient-to-br from-[#0c120e]/90 to-[#050605]/90 backdrop-blur-xl p-6 overflow-hidden">
+                    <div class="absolute inset-0 opacity-50 pointer-events-none"
+                        style="background-image:linear-gradient(rgba(0,255,65,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,65,.06) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(circle at center,#000 30%,transparent 75%);"></div>
+
+                    <div class="relative flex items-center justify-between text-[10px] font-mono tracking-[0.25em] text-zinc-500">
+                        <span>AHN / CORE PRINCIPLES</span>
+                        <span><span class="text-alien" id="wa-idx">01</span> / {{ tactics|length|stringformat:"02d" }}</span>
+                    </div>
+
+                    <div class="wa-core relative aspect-square max-w-[420px] mx-auto my-4" id="wa-core">
+                        <div class="absolute inset-[10%] rounded-full border border-dashed border-white/10 wa-ring-rev"></div>
+                        <div class="absolute inset-[22%] rounded-full border border-white/[0.07]"></div>
+                        <div class="absolute inset-[34%] rounded-full border border-alien/15"></div>
+
+                        <div class="wa-ring absolute inset-0">
+                            {% for tactic in tactics %}
+                            <span class="wa-beam {% if forloop.first %}is-active{% endif %}" data-wa-beam="{{ forloop.counter0 }}"></span>
+                            {% endfor %}
+                            {% for tactic in tactics %}
+                            <div class="wa-node">
+                                <div class="wa-node-inner">
+                                    <button type="button" data-wa-node="{{ forloop.counter0 }}" aria-label="{{ tactic.title }}"
+                                        class="wa-node-btn {% if forloop.first %}is-active{% endif %} w-12 h-12 rounded-2xl border border-alien/40 bg-[#07110a] text-alien flex items-center justify-center">
+                                        <i data-lucide="{{ tactic.icon_name|default:'zap' }}" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- core face -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="wa-ripple absolute w-28 h-28 rounded-full border border-alien/40"></span>
+                            <span class="wa-ripple d2 absolute w-28 h-28 rounded-full border border-alien/40"></span>
+                            <div class="wa-core-face relative w-28 h-28 rounded-full bg-gradient-to-br from-alien/25 to-alien/5 border border-alien/50 backdrop-blur flex flex-col items-center justify-center shadow-[0_0_60px_rgba(0,255,65,.25)]" id="wa-face">
+                                <i data-lucide="{{ tactics.0.icon_name|default:'zap' }}" class="w-8 h-8 text-alien" id="wa-face-icon"></i>
+                                <span class="mt-1.5 text-[10px] font-mono tracking-[0.25em] text-alien/80" id="wa-face-num">01</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative rounded-2xl border border-white/10 bg-black/40 px-5 py-4">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-zinc-500">Active principle</span>
+                        <p class="mt-1.5 text-white text-base md:text-lg font-light leading-snug min-h-[3.2em]" id="wa-active-title">{{ tactics.0.title }}</p>
+                        <div class="mt-3 flex gap-1.5" id="wa-dots">
+                            {% for tactic in tactics %}
+                            <span class="h-1 flex-1 rounded-full {% if forloop.first %}bg-alien{% else %}bg-white/10{% endif %} transition-colors duration-500"></span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: principle cards -->
+            <div class="lg:col-span-7 flex flex-col gap-5" id="wa-cards">
+                {% for tactic in tactics %}
+                <article tabindex="0" data-wa-card="{{ forloop.counter0 }}" data-icon="{{ tactic.icon_name|default:'zap' }}" data-title="{{ tactic.title }}"
+                    class="wa-card {% if forloop.first %}is-active{% endif %} group rounded-3xl border border-white/10 bg-white/[0.02] p-7 md:p-10 outline-none focus-visible:ring-2 focus-visible:ring-alien/60 cursor-default">
+                    <div class="flex items-start gap-6">
+                        <div class="wa-icon shrink-0 w-14 h-14 rounded-2xl bg-alien/10 border border-alien/30 flex items-center justify-center text-alien transition-all duration-500">
+                            <i data-lucide="{{ tactic.icon_name|default:'zap' }}" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-4">
+                                <h3 class="wa-title text-xl md:text-2xl font-light text-zinc-300 tracking-tight leading-snug transition-colors duration-500">{{ tactic.title }}</h3>
+                                <span class="wa-num font-orbitron text-3xl md:text-4xl font-bold text-white/10 select-none transition-colors duration-500">{{ forloop.counter|stringformat:"02d" }}</span>
+                            </div>
+                            <p class="wa-desc mt-4 text-zinc-500 text-base leading-relaxed transition-colors duration-500">{{ tactic.description }}</p>
+                            <div class="mt-7 flex items-center gap-4">
+                                <div class="relative h-px flex-1 bg-white/10 overflow-hidden">
+                                    <div class="wa-meter absolute inset-0 bg-gradient-to-r from-alien to-alien/20"></div>
+                                </div>
+                                <span class="text-[10px] font-mono uppercase tracking-[0.22em] text-zinc-600">AlienHouse Standard</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+
+                <!-- CTA strip -->
+                <div class="mt-3 rounded-3xl border border-dashed border-alien/25 bg-alien/[0.03] p-7 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                    <div>
+                        <p class="text-white text-lg font-light">See these principles applied to your stack.</p>
+                        <p class="text-sm text-zinc-500 mt-1">A short call with an engineer, not a sales pitch.</p>
+                    </div>
+                    <button type="button" onclick="toggleContactModal(true)"
+                        class="group shrink-0 inline-flex items-center gap-2.5 rounded-full bg-alien text-black px-6 py-3.5 text-sm font-semibold hover:bg-white transition-colors">
+                        Talk to an engineer
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.getElementById('wa-root');
+            if (!root) return;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const fine = window.matchMedia('(pointer: fine)').matches;
+            const core = document.getElementById('wa-core');
+            const cards = Array.from(root.querySelectorAll('[data-wa-card]'));
+            const nodes = Array.from(root.querySelectorAll('[data-wa-node]'));
+            const nodeWraps = Array.from(root.querySelectorAll('.wa-node'));
+            const beams = Array.from(root.querySelectorAll('[data-wa-beam]'));
+            const dots = Array.from(document.querySelectorAll('#wa-dots > span'));
+            const face = document.getElementById('wa-face');
+            const faceNum = document.getElementById('wa-face-num');
+            const idx = document.getElementById('wa-idx');
+            const titleEl = document.getElementById('wa-active-title');
+            const n = cards.length;
+            let active = 0;
+            let hoverLock = false;
+
+            function layout() {
+                const r = core.clientWidth * 0.4;
+                nodeWraps.forEach((w, i) => {
+                    const a = (360 / n) * i - 90;
+                    w.style.setProperty('--a', a + 'deg');
+                    w.style.setProperty('--r', r + 'px');
+                    if (beams[i]) { beams[i].style.setProperty('--a', a + 'deg'); beams[i].style.setProperty('--r', r + 'px'); }
+                });
+            }
+            layout();
+            window.addEventListener('resize', layout);
+
+            function setActive(i) {
+                if (i === active || i < 0 || i >= n) return;
+                active = i;
+                cards.forEach((c, j) => c.classList.toggle('is-active', j === i));
+                nodes.forEach((b, j) => b.classList.toggle('is-active', j === i));
+                beams.forEach((b, j) => b.classList.toggle('is-active', j === i));
+                dots.forEach((d, j) => { d.classList.toggle('bg-alien', j === i); d.classList.toggle('bg-white/10', j !== i); });
+                const num = String(i + 1).padStart(2, '0');
+                if (idx) idx.textContent = num;
+                if (titleEl) titleEl.textContent = cards[i].dataset.title;
+                // swap core icon with a quick scale/fade
+                face.classList.add('is-swapping');
+                setTimeout(() => {
+                    face.querySelector('svg, i')?.remove();
+                    const icon = document.createElement('i');
+                    icon.setAttribute('data-lucide', cards[i].dataset.icon);
+                    icon.className = 'w-8 h-8 text-alien';
+                    face.insertBefore(icon, faceNum);
+                    faceNum.textContent = num;
+                    if (window.lucide) lucide.createIcons();
+                    face.classList.remove('is-swapping');
+                }, reduced ? 0 : 220);
+            }
+
+            cards.forEach((c, i) => {
+                c.addEventListener('mouseenter', () => { hoverLock = true; setActive(i); });
+                c.addEventListener('mouseleave', () => { hoverLock = false; });
+                c.addEventListener('focus', () => setActive(i));
+                if (fine) {
+                    c.addEventListener('pointermove', (e) => {
+                        const r = c.getBoundingClientRect();
+                        c.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+                        c.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+                    });
+                }
+            });
+            nodes.forEach((b) => {
+                b.addEventListener('mouseenter', () => setActive(parseInt(b.dataset.waNode, 10)));
+                b.addEventListener('click', () => {
+                    const i = parseInt(b.dataset.waNode, 10);
+                    setActive(i);
+                    cards[i].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+                });
+            });
+
+            // Scroll-driven: the card closest to viewport centre becomes active
+            let ticking = false;
+            function onScroll() {
+                ticking = false;
+                if (hoverLock) return;
+                const mid = window.innerHeight * 0.5;
+                let best = -1, bestDist = Infinity;
+                cards.forEach((c, i) => {
+                    const r = c.getBoundingClientRect();
+                    if (r.bottom < 0 || r.top > window.innerHeight) return;
+                    const d = Math.abs(r.top + r.height / 2 - mid);
+                    if (d < bestDist) { bestDist = d; best = i; }
+                });
+                if (best >= 0) setActive(best);
+            }
+            window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
         })();
     </script>
 </section>

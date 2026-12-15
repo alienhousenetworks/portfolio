@@ -26,815 +26,1030 @@
 </script>
 {% endblock %}
 
+
 {% block content %}
 
-<!-- BACKGROUND -->
-<div id="three-container" class="fixed inset-0 z-0 opacity-40 pointer-events-none"></div>
+<style>
+    /* ================= SERVICE DETAIL (sd-) ================= */
+    #sd-root { overflow-x: clip; }
 
-<div class="relative z-10 min-h-screen bg-[#050505] text-white overflow-hidden">
+    /* Reveal on scroll */
+    html.js [data-sd-reveal] {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0);
+        transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1);
+        transition-delay: var(--sd-delay, 0s);
+    }
+    html.js [data-sd-reveal].is-in { opacity: 1; transform: none; }
+
+    /* Hero spotlight follows cursor */
+    .sd-hero { --mx: 70%; --my: 30%; }
+    .sd-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(600px circle at var(--mx) var(--my), rgba(0, 255, 65, .08), transparent 60%);
+        transition: background .2s ease;
+    }
+    .sd-title-gradient {
+        background: linear-gradient(180deg, #fff 0%, #fff 55%, rgba(255, 255, 255, .45) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Orbital system map */
+    .sd-orbit { --r: 38%; }
+    .sd-orbit-ring { animation: sd-spin 70s linear infinite; }
+    .sd-orbit:hover .sd-orbit-ring,
+    .sd-orbit:hover .sd-node-inner { animation-play-state: paused; }
+    .sd-node {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: rotate(var(--a, 0deg)) translateX(var(--rpx, 140px)) rotate(calc(-1 * var(--a, 0deg)));
+        width: 0;
+        height: 0;
+    }
+    .sd-node-inner {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        animation: sd-spin-rev 70s linear infinite;
+    }
+    .sd-spoke {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        height: 1px;
+        width: var(--rpx, 140px);
+        transform-origin: 0 50%;
+        transform: rotate(var(--a, 0deg));
+        background: linear-gradient(90deg, rgba(0, 255, 65, .5), rgba(255, 255, 255, .06));
+        opacity: .35;
+        transition: opacity .3s ease, background .3s ease;
+    }
+    .sd-spoke.is-hot { opacity: 1; background: linear-gradient(90deg, #00ff41, rgba(0, 255, 65, .15)); }
+    .sd-spoke::after {
+        content: "";
+        position: absolute;
+        top: -1.5px;
+        left: 0;
+        width: 4px;
+        height: 4px;
+        border-radius: 999px;
+        background: #00ff41;
+        box-shadow: 0 0 8px #00ff41;
+        animation: sd-packet 3.2s cubic-bezier(.45, 0, .55, 1) infinite;
+        animation-delay: var(--d, 0s);
+    }
+    .sd-node-btn.is-hot { background: #00ff41; color: #000; border-color: #00ff41; box-shadow: 0 0 24px rgba(0, 255, 65, .55); }
+    .sd-sweep {
+        background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 255, 65, .14) 40deg, transparent 70deg);
+        animation: sd-spin 6s linear infinite;
+        border-radius: 999px;
+    }
+    @keyframes sd-spin { to { transform: rotate(360deg); } }
+    @keyframes sd-spin-rev { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+    @keyframes sd-packet {
+        0% { left: 0; opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { left: calc(100% - 4px); opacity: 0; }
+    }
+    @keyframes sd-pulse-ring {
+        0% { transform: scale(.6); opacity: .7; }
+        100% { transform: scale(1.9); opacity: 0; }
+    }
+    .sd-pulse { animation: sd-pulse-ring 2.6s ease-out infinite; }
+    .sd-pulse.d2 { animation-delay: 1.3s; }
+
+    /* Section nav */
+    .sd-tab-link.is-active { color: #000; background: #00ff41; }
+
+    /* Spotlight cards */
+    .sd-spot { --sx: -400px; --sy: -400px; position: relative; isolation: isolate; }
+    .sd-spot::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        z-index: -1;
+        background: radial-gradient(380px circle at var(--sx) var(--sy), rgba(0, 255, 65, .09), transparent 65%);
+        opacity: 0;
+        transition: opacity .3s ease;
+    }
+    .sd-spot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        pointer-events: none;
+        background: radial-gradient(260px circle at var(--sx) var(--sy), rgba(0, 255, 65, .7), transparent 60%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity .3s ease;
+    }
+    .sd-spot:hover::before,
+    .sd-spot:hover::after { opacity: 1; }
+
+    /* Capability tabs */
+    .sd-cap-tab { transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+    .sd-cap-tab .sd-cap-bar { transform: scaleY(0); transform-origin: top; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+    .sd-cap-tab.is-active { background: rgba(0, 255, 65, .06); border-color: rgba(0, 255, 65, .35); }
+    .sd-cap-tab.is-active .sd-cap-bar { transform: scaleY(1); }
+    .sd-cap-tab.is-active .sd-cap-name { color: #fff; }
+    .sd-cap-tab.is-active .sd-cap-num { color: #00ff41; }
+    .sd-cap-tab.is-active .sd-cap-arrow { opacity: 1; transform: translateX(0); color: #00ff41; }
+    .sd-cap-panel { display: none; }
+    .sd-cap-panel.is-active { display: block; animation: sd-panel-in .6s cubic-bezier(.16, 1, .3, 1) both; }
+    @keyframes sd-panel-in {
+        from { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(6px); }
+        to { opacity: 1; transform: none; filter: none; }
+    }
+    .sd-cap-panel.is-active .sd-stagger > * { animation: sd-panel-in .7s cubic-bezier(.16, 1, .3, 1) both; }
+    .sd-cap-panel.is-active .sd-stagger > *:nth-child(2) { animation-delay: .08s; }
+    .sd-cap-panel.is-active .sd-stagger > *:nth-child(3) { animation-delay: .16s; }
+    .sd-cap-panel.is-active .sd-stagger > *:nth-child(4) { animation-delay: .24s; }
+    .sd-cap-panel.is-active .sd-stagger > *:nth-child(n+5) { animation-delay: .3s; }
+
+    .sd-grid-bg {
+        background-image:
+            linear-gradient(rgba(0, 255, 65, .08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 255, 65, .08) 1px, transparent 1px);
+        background-size: 32px 32px;
+    }
+
+    /* Stack terminal */
+    .sd-chip {
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity .5s ease, transform .5s cubic-bezier(.16, 1, .3, 1), border-color .25s, color .25s, background-color .25s;
+        transition-delay: calc(var(--i, 0) * 70ms);
+    }
+    .is-in .sd-chip { opacity: 1; transform: none; }
+    .sd-caret { animation: sd-blink 1s steps(2) infinite; }
+    @keyframes sd-blink { 50% { opacity: 0; } }
+
+    /* Process line */
+    .sd-step.is-lit .sd-step-dot { background: #00ff41; border-color: #00ff41; color: #000; box-shadow: 0 0 22px rgba(0, 255, 65, .5); }
+    .sd-step.is-lit .sd-step-title { color: #fff; }
+
+    .sd-scroller { scrollbar-width: none; }
+    .sd-scroller::-webkit-scrollbar { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sd-orbit-ring, .sd-node-inner, .sd-sweep, .sd-spoke::after, .sd-pulse, .sd-caret { animation: none !important; }
+        html.js [data-sd-reveal] { opacity: 1; transform: none; transition: none; }
+        .sd-chip { opacity: 1; transform: none; }
+    }
+</style>
+
+<!-- BACKGROUND -->
+<div id="three-container" class="fixed inset-0 z-0 opacity-30 pointer-events-none"></div>
+
+<div id="sd-root" class="relative z-10 min-h-screen bg-[#050505]/90 text-white">
 
     <!-- AMBIENT BACKGROUND -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div class="absolute -top-40 -right-40 w-[600px] h-[600px]
-                    rounded-full bg-alien/[0.07] blur-[150px]"></div>
-        <div class="absolute top-[45%] -left-60 w-[500px] h-[500px]
-                    rounded-full bg-cyan-500/[0.035] blur-[150px]"></div>
-
+        <div class="absolute -top-40 -right-40 w-[640px] h-[640px] rounded-full bg-alien/[0.07] blur-[150px]"></div>
+        <div class="absolute top-[45%] -left-60 w-[520px] h-[520px] rounded-full bg-cyan-500/[0.035] blur-[150px]"></div>
         <div class="absolute inset-0 opacity-[0.035]"
-            style="background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:80px 80px;">
-        </div>
+            style="background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:80px 80px;"></div>
     </div>
-
-    <!-- ================= NAVIGATION / BREADCRUMB ================= -->
-
-    <div class="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 pt-28">
-
-        <div class="flex items-center justify-between border-b border-white/10 pb-6">
-
-            <a href="{% url 'index' %}#services"
-                class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-zinc-400 hover:text-alien transition">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                All Services
-            </a>
-
-            <span class="text-[10px] font-mono tracking-[0.25em] text-zinc-600">
-                AHN / SERVICE / {{ service.name|upper }}
-            </span>
-
-        </div>
-    </div>
-
 
     <!-- ================= HERO ================= -->
+    <section id="sd-hero" class="sd-hero relative z-10 pt-28 md:pt-32 pb-20 md:pb-28">
+        <div class="relative max-w-[1440px] mx-auto px-6 md:px-12">
 
-    <section class="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12
-                    pt-20 md:pt-32 pb-24 md:pb-32">
+            <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10" data-sd-reveal>
+                <ol class="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+                    <li><a href="{% url 'index' %}" class="hover:text-alien transition-colors">Home</a></li>
+                    <li aria-hidden="true"><i data-lucide="chevron-right" class="w-3 h-3"></i></li>
+                    <li><a href="{% url 'index' %}#services" class="hover:text-alien transition-colors">Services</a></li>
+                    <li aria-hidden="true"><i data-lucide="chevron-right" class="w-3 h-3"></i></li>
+                    <li class="text-zinc-300 truncate max-w-[40vw]" aria-current="page">{{ service.name }}</li>
+                </ol>
+                <span class="hidden md:inline-flex items-center gap-2 text-[10px] font-mono tracking-[0.25em] text-zinc-500">
+                    <span class="w-1.5 h-1.5 rounded-full bg-alien animate-pulse"></span>
+                    SYSTEM ONLINE / {% for s in all_services %}{% if s.pk == service.pk %}SVC-{{ forloop.counter|stringformat:"02d" }}{% endif %}{% endfor %}
+                </span>
+            </nav>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center pt-14 md:pt-20">
 
-            <!-- LEFT CONTENT -->
+                <!-- LEFT -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-3 pl-1.5 pr-4 py-1.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur mb-8" data-sd-reveal>
+                        <span class="w-8 h-8 rounded-full bg-alien/15 border border-alien/40 text-alien flex items-center justify-center">
+                            <i data-lucide="{{ service.icon|default:'cpu' }}" class="w-4 h-4"></i>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.28em] text-alien font-medium">Service</span>
+                        <span class="h-3 w-px bg-white/20"></span>
+                        <span class="text-[11px] font-mono text-zinc-400">
+                            {% for s in all_services %}{% if s.pk == service.pk %}{{ forloop.counter|stringformat:"02d" }} / {{ all_services|length|stringformat:"02d" }}{% endif %}{% endfor %}
+                        </span>
+                    </div>
 
-            <div class="lg:col-span-8">
+                    <h1 class="word-reveal text-white text-5xl sm:text-6xl lg:text-7xl xl:text-[88px] leading-[0.98] tracking-[-0.05em] font-light max-w-4xl" data-word-reveal>
+                        {{ service.name }}
+                    </h1>
 
-                <div class="flex items-center gap-3 mb-10">
-
-                    <span
-                        class="w-2 h-2 rounded-full bg-alien shadow-[0_0_12px_var(--tw-shadow-color)] shadow-alien"></span>
-
-                    <span class="text-xs uppercase tracking-[0.3em] text-alien font-medium">
-                        Engineering & Innovation
-                    </span>
-
-                    <span class="h-px w-12 bg-white/20"></span>
-
-                    <span class="text-xs text-zinc-500 font-mono">
-                        SERVICE / 001
-                    </span>
-
-                </div>
-
-                <h1 class="text-5xl sm:text-7xl lg:text-[105px]
-                           leading-[0.95] tracking-[-0.065em]
-                           font-light text-white max-w-5xl" data-word-reveal>
-
-                    {{ service.name }}
-
-                </h1>
-
-                <div class="mt-10 flex items-center gap-4">
-
-                    <span class="w-12 h-px bg-alien"></span>
-
-                    <p class="text-sm md:text-base text-zinc-400 tracking-wide">
-                        Built around your vision. Engineered for what's next.
+                    <p class="mt-8 text-base md:text-xl text-zinc-300 font-light leading-[1.7] max-w-2xl" data-sd-reveal style="--sd-delay:.15s">
+                        {{ service.short_description|default:service.description|striptags|truncatewords:40 }}
                     </p>
 
+                    <div class="mt-10 flex flex-col sm:flex-row gap-4" data-sd-reveal style="--sd-delay:.25s">
+                        <button type="button" onclick="toggleContactModal(true)" data-sd-magnetic
+                            class="group relative overflow-hidden inline-flex items-center justify-center gap-3 bg-alien text-black px-7 py-4 rounded-full font-semibold text-sm shadow-[0_0_40px_rgba(0,255,65,.25)] hover:shadow-[0_0_60px_rgba(0,255,65,.45)] transition-shadow duration-300">
+                            <span class="relative z-10">Start a Project</span>
+                            <i data-lucide="arrow-up-right" class="relative z-10 w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                            <span class="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></span>
+                        </button>
+                        <a href="#capabilities" data-sd-jump
+                            class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full border border-white/15 text-sm text-white hover:border-alien/50 hover:bg-alien/5 transition">
+                            Explore Capabilities
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Quick facts -->
+                    <dl class="mt-14 grid grid-cols-3 max-w-xl rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur divide-x divide-white/10" data-sd-reveal style="--sd-delay:.35s">
+                        <div class="p-4 md:p-5">
+                            <dt class="text-[10px] uppercase tracking-[0.22em] text-zinc-500">Tracks</dt>
+                            <dd class="mt-2 text-2xl md:text-3xl font-light tabular-nums" data-sd-count="{{ sub_services|length }}">{{ sub_services|length|stringformat:"02d" }}</dd>
+                        </div>
+                        <div class="p-4 md:p-5">
+                            <dt class="text-[10px] uppercase tracking-[0.22em] text-zinc-500">Modules</dt>
+                            <dd class="mt-2 text-2xl md:text-3xl font-light tabular-nums" data-sd-count="{{ module_count }}">{{ module_count|stringformat:"02d" }}</dd>
+                        </div>
+                        <div class="p-4 md:p-5">
+                            <dt class="text-[10px] uppercase tracking-[0.22em] text-zinc-500">Model</dt>
+                            <dd class="mt-2 text-sm md:text-base text-zinc-200 leading-tight">Discovery-led<br><span class="text-zinc-500">engagement</span></dd>
+                        </div>
+                    </dl>
                 </div>
 
-            </div>
+                <!-- RIGHT: interactive system map -->
+                <div class="lg:col-span-5" data-sd-reveal style="--sd-delay:.2s">
+                    <div class="relative rounded-[28px] border border-white/10 bg-gradient-to-br from-[#0c120e]/90 to-[#060706]/90 backdrop-blur-xl p-5 md:p-6 shadow-[0_40px_100px_-30px_rgba(0,0,0,.9)]" id="sd-map-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-alien/70"></span>
+                            </div>
+                            <span class="text-[10px] font-mono tracking-[0.25em] text-zinc-500">SYSTEM MAP</span>
+                        </div>
 
+                        <div class="sd-orbit relative aspect-square rounded-2xl overflow-hidden sd-grid-bg border border-white/5" id="sd-orbit">
+                            <!-- rings -->
+                            <div class="absolute inset-[12%] rounded-full border border-dashed border-white/10"></div>
+                            <div class="absolute inset-[30%] rounded-full border border-white/5"></div>
+                            <div class="absolute inset-[12%] sd-sweep"></div>
 
-            <!-- RIGHT CONTENT -->
+                            <!-- rotating ring with spokes + nodes -->
+                            <div class="sd-orbit-ring absolute inset-0">
+                                {% if sub_services %}
+                                    {% for sub in sub_services %}
+                                    <span class="sd-spoke" style="--d: {{ forloop.counter0 }}00ms"></span>
+                                    {% endfor %}
+                                    {% for sub in sub_services %}
+                                    <div class="sd-node">
+                                        <div class="sd-node-inner">
+                                            <button type="button" data-sd-node="{{ forloop.counter0 }}" data-label="{{ sub.name }}" data-target="{{ sub.slug }}"
+                                                class="sd-node-btn w-11 h-11 rounded-full border border-alien/40 bg-[#07110a] text-alien text-[11px] font-mono flex items-center justify-center transition-all duration-300 hover:scale-110"
+                                                aria-label="{{ sub.name }}">
+                                                {{ forloop.counter|stringformat:"02d" }}
+                                            </button>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                {% elif tech_chips %}
+                                    {% for chip in tech_chips|slice:":8" %}
+                                    <span class="sd-spoke" style="--d: {{ forloop.counter0 }}00ms"></span>
+                                    {% endfor %}
+                                    {% for chip in tech_chips|slice:":8" %}
+                                    <div class="sd-node">
+                                        <div class="sd-node-inner">
+                                            <button type="button" data-sd-node="{{ forloop.counter0 }}" data-label="{{ chip }}"
+                                                class="sd-node-btn w-10 h-10 rounded-full border border-alien/40 bg-[#07110a] text-alien text-[11px] font-mono flex items-center justify-center transition-all duration-300 hover:scale-110"
+                                                aria-label="{{ chip }}">
+                                                {{ forloop.counter|stringformat:"02d" }}
+                                            </button>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
 
-            <div class="lg:col-span-4 lg:pb-3">
+                            <!-- core -->
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <span class="sd-pulse absolute w-24 h-24 rounded-full border border-alien/40"></span>
+                                <span class="sd-pulse d2 absolute w-24 h-24 rounded-full border border-alien/40"></span>
+                                <div class="relative w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-alien text-black flex items-center justify-center shadow-[0_0_60px_rgba(0,255,65,.45)]">
+                                    <i data-lucide="{{ service.icon|default:'cpu' }}" class="w-8 h-8 md:w-10 md:h-10"></i>
+                                </div>
+                            </div>
+                        </div>
 
-                <p class="text-base md:text-lg text-zinc-300
-                          font-light leading-[1.8] mb-9">
-                    {{ service.short_description|default:service.description|striptags|truncatewords:35 }}
-                </p>
-
-                <div class="flex flex-col sm:flex-row gap-4">
-
-                    <button type="button" onclick="toggleContactModal(true)" class="group flex items-center justify-center gap-4
-                                   bg-alien text-black px-7 py-4 rounded-full
-                                   font-semibold text-sm hover:bg-white
-                                   transition-all duration-300">
-
-                        Start a Project
-
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-1
-                                  group-hover:-translate-y-1 transition-transform"></i>
-
-                    </button>
-
-                    <a href="#capabilities" class="flex items-center justify-center gap-3
-                              px-6 py-4 rounded-full border border-white/15
-                              text-sm text-white hover:bg-white/5 transition">
-
-                        Explore Services
-
-                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
-
-                    </a>
-
+                        <!-- Readout -->
+                        <div class="mt-4 flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-black/40 px-4 py-3 font-mono text-xs">
+                            <span class="text-zinc-500 shrink-0">&gt;_</span>
+                            <span id="sd-readout" class="flex-1 truncate text-zinc-300" data-default="{{ service.name }} &middot; {% if sub_services %}{{ sub_services|length }} tracks linked{% elif tech_chips %}{{ tech_chips|length }} stack nodes{% else %}core online{% endif %}">
+                                {{ service.name }} &middot; {% if sub_services %}{{ sub_services|length }} tracks linked{% elif tech_chips %}{{ tech_chips|length }} stack nodes{% else %}core online{% endif %}
+                            </span>
+                            <span class="sd-caret text-alien">&#9608;</span>
+                        </div>
+                    </div>
                 </div>
-
             </div>
-
         </div>
-
-
-        <!-- HERO BOTTOM INDICATORS -->
-
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-8
-                    mt-24 pt-8 border-t border-white/10">
-
-            <div>
-                <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-600 mb-3">
-                    Service
-                </p>
-                <p class="text-sm text-zinc-300">{{ service.name }}</p>
-            </div>
-
-            <div>
-                <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-600 mb-3">
-                    Capabilities
-                </p>
-                <p class="text-sm text-zinc-300">
-                    {{ sub_services|length }} Specialized Tracks
-                </p>
-            </div>
-
-            <div class="hidden md:block">
-                <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-600 mb-3">
-                    Approach
-                </p>
-                <p class="text-sm text-zinc-300">
-                    Strategy / Design / Engineering
-                </p>
-            </div>
-
-        </div>
-
     </section>
 
+    <!-- ================= STICKY SECTION NAV ================= -->
+    <div class="sticky top-[6.25rem] z-30 px-4 pointer-events-none" id="sd-secnav-wrap">
+        <nav aria-label="On this page" class="pointer-events-auto mx-auto w-max max-w-full rounded-full border border-white/10 bg-[#070908]/85 backdrop-blur-2xl shadow-[0_16px_40px_rgba(0,0,0,.55)] p-1.5 overflow-hidden relative">
+            <div class="sd-scroller flex items-center gap-1 overflow-x-auto">
+                <a href="#overview" data-sd-jump class="sd-tab-link shrink-0 px-4 py-2 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition-colors">Overview</a>
+                <a href="#capabilities" data-sd-jump class="sd-tab-link shrink-0 px-4 py-2 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition-colors">Capabilities</a>
+                {% if tech_chips or specs_is_html %}
+                <a href="#stack" data-sd-jump class="sd-tab-link shrink-0 px-4 py-2 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition-colors">Stack</a>
+                {% endif %}
+                <a href="#process" data-sd-jump class="sd-tab-link shrink-0 px-4 py-2 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition-colors">Process</a>
+                <a href="#start" data-sd-jump class="sd-tab-link shrink-0 px-4 py-2 rounded-full text-xs font-medium text-zinc-400 hover:text-white transition-colors">Start</a>
+            </div>
+            <span id="sd-progress" class="absolute left-0 bottom-0 h-[2px] bg-alien origin-left" style="width:100%; transform: scaleX(0);"></span>
+        </nav>
+    </div>
 
     <!-- ================= FEATURE MEDIA ================= -->
-
-    {% if service.service_video or service.service_image %}
-
-    <section class="relative z-10 px-6 md:px-12 pb-28">
-
-        <div class="max-w-[1440px] mx-auto">
-
-            <div class="relative aspect-[16/9] md:aspect-[21/8]
-                        rounded-2xl md:rounded-[28px] overflow-hidden
-                        border border-white/10 bg-zinc-950 group">
-
+    {% if service.service_video or service.service_image or service.hero_image %}
+    <section class="relative z-10 px-6 md:px-12 pt-16 md:pt-20">
+        <div class="max-w-[1440px] mx-auto" data-sd-reveal>
+            <div class="relative aspect-[16/9] md:aspect-[21/8] rounded-2xl md:rounded-[28px] overflow-hidden border border-white/10 bg-zinc-950 group" id="sd-media">
                 {% if service.service_video %}
-
-                <video autoplay loop muted playsinline class="w-full h-full object-cover
-                              transition-transform duration-1000
-                              group-hover:scale-[1.02]">
-
+                <video autoplay loop muted playsinline class="sd-media-el w-full h-full object-cover scale-110">
                     <source src="{{ service.service_video.url }}" type="video/mp4">
-
                 </video>
-
                 {% elif service.service_image %}
-
-                <img src="{{ service.service_image.url }}" alt="{{ service.name }}" class="w-full h-full object-cover
-                            transition-transform duration-1000
-                            group-hover:scale-[1.02]">
-
+                <img src="{{ service.service_image.url }}" alt="{{ service.name }}" class="sd-media-el w-full h-full object-cover scale-110" loading="lazy">
+                {% else %}
+                <img src="{{ service.hero_image.url }}" alt="{{ service.name }}" class="sd-media-el w-full h-full object-cover scale-110" loading="lazy">
                 {% endif %}
-
-                <div class="absolute inset-0 bg-gradient-to-t
-                            from-black/70 via-transparent to-black/10">
-                </div>
-
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20"></div>
                 <div class="absolute bottom-6 left-6 md:bottom-10 md:left-10">
-
-                    <span class="text-[10px] uppercase tracking-[0.3em]
-                                 text-alien mb-3 block">
-                        AlienHouse Networks
-                    </span>
-
-                    <p class="text-xl md:text-3xl font-light tracking-tight">
-                        Engineering beyond expectations.
-                    </p>
-
+                    <span class="text-[10px] uppercase tracking-[0.3em] text-alien mb-3 block">AlienHouse Networks</span>
+                    <p class="text-xl md:text-3xl font-light tracking-tight">{{ service.name }}</p>
                 </div>
-
-                <div class="absolute top-6 right-6
-                            border border-white/20 rounded-full
-                            px-4 py-2 backdrop-blur-md">
-
-                    <span class="text-[10px] font-mono tracking-widest text-white/80">
-                        FEATURE / 001
-                    </span>
-
-                </div>
-
             </div>
-
         </div>
-
     </section>
-
     {% endif %}
 
-
     <!-- ================= OVERVIEW ================= -->
-
-    <section class="relative z-10 py-28 md:py-36 border-t border-white/10">
-
+    <section id="overview" class="sd-section relative z-10 py-24 md:py-32 scroll-mt-40">
         <div class="max-w-[1440px] mx-auto px-6 md:px-12">
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
-
-                <!-- SECTION TITLE -->
-
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
                 <div class="lg:col-span-4">
-
-                    <div class="sticky top-32">
-
-                        <span class="text-xs text-alien uppercase
-                                     tracking-[0.3em] font-medium">
-                            01 / Introduction
+                    <div class="lg:sticky lg:top-44" data-sd-reveal>
+                        <span class="inline-flex items-center gap-3 text-xs text-alien uppercase tracking-[0.3em] font-medium">
+                            <span class="w-8 h-px bg-alien"></span> 01 / Overview
                         </span>
-
-                        <h2 class="text-4xl md:text-5xl font-light
-                                   tracking-tight mt-7 leading-tight">
-                            More than just a service.
+                        <h2 class="text-4xl md:text-5xl font-light tracking-tight mt-7 leading-[1.1]">
+                            What this service <span class="text-zinc-500">solves.</span>
                         </h2>
-
-                        <p class="text-sm text-zinc-500 mt-6
-                                  leading-relaxed max-w-sm">
-                            A complete engineering approach designed to
-                            transform complex challenges into meaningful
-                            digital solutions.
+                        <p class="text-sm text-zinc-500 mt-6 leading-relaxed max-w-sm">
+                            A complete engineering approach that turns complex challenges into dependable, measurable systems.
                         </p>
-
-                        <div class="w-16 h-px bg-alien mt-10"></div>
-
                     </div>
-
                 </div>
-
-
-                <!-- DESCRIPTION -->
 
                 <div class="lg:col-span-8">
-
-                    <div class="text-xl md:text-3xl lg:text-[38px]
-                                font-light leading-[1.55] text-zinc-200
-                                tracking-tight">
-
+                    <div class="text-lg md:text-2xl font-light leading-[1.6] text-zinc-200 tracking-tight [&_p]:leading-[1.6] [&_p+p]:mt-6" data-sd-reveal>
                         {{ service.description|linebreaks }}
-
                     </div>
 
-
-                    <!-- ADVANTAGES -->
-
-                    {% if service.advantage_1 or service.advantage_2 %}
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2
-                                gap-6 mt-20">
-
-                        {% if service.advantage_1 %}
-
-                        <div class="group p-8 rounded-2xl
-                                    border border-white/10 bg-white/[0.025]
-                                    hover:border-alien/40
-                                    transition-all duration-500">
-
-                            <span class="text-xs font-mono text-alien">
-                                ADVANTAGE / 01
-                            </span>
-
-                            <h3 class="text-2xl font-light mt-8
-                                       text-white leading-snug">
-                                {{ service.advantage_1 }}
-                            </h3>
-
-                            <div class="mt-10 w-10 h-px bg-alien
-                                        group-hover:w-full transition-all duration-500">
+                    {% if advantages %}
+                    <div class="grid grid-cols-1 {% if advantages|length == 2 %}sm:grid-cols-2{% elif advantages|length >= 3 %}md:grid-cols-3{% endif %} gap-4 md:gap-5 mt-16">
+                        {% for adv in advantages %}
+                        <div class="sd-spot group rounded-2xl border border-white/10 bg-white/[0.025] p-7 flex flex-col" data-sd-reveal style="--sd-delay: {{ forloop.counter0 }}00ms">
+                            <div class="flex items-center justify-between">
+                                <span class="w-10 h-10 rounded-xl bg-alien/10 border border-alien/25 text-alien flex items-center justify-center group-hover:bg-alien group-hover:text-black transition-all duration-300">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </span>
+                                <span class="text-[11px] font-mono text-zinc-600 group-hover:text-alien transition-colors">ADV / {{ forloop.counter|stringformat:"02d" }}</span>
                             </div>
-
-                        </div>
-
-                        {% endif %}
-
-
-                        {% if service.advantage_2 %}
-
-                        <div class="group p-8 rounded-2xl
-                                    border border-white/10 bg-white/[0.025]
-                                    hover:border-alien/40
-                                    transition-all duration-500">
-
-                            <span class="text-xs font-mono text-alien">
-                                ADVANTAGE / 02
-                            </span>
-
-                            <h3 class="text-2xl font-light mt-8
-                                       text-white leading-snug">
-                                {{ service.advantage_2 }}
-                            </h3>
-
-                            <div class="mt-10 w-10 h-px bg-alien
-                                        group-hover:w-full transition-all duration-500">
+                            <h3 class="text-lg md:text-xl font-light mt-8 text-white leading-snug">{{ adv }}</h3>
+                            <div class="mt-auto pt-8">
+                                <div class="h-px w-10 bg-alien group-hover:w-full transition-all duration-700"></div>
                             </div>
-
                         </div>
-
-                        {% endif %}
-
+                        {% endfor %}
                     </div>
-
                     {% endif %}
-
                 </div>
-
             </div>
-
         </div>
-
     </section>
-
 
     <!-- ================= CAPABILITIES ================= -->
-
-    <section id="capabilities" class="relative z-10 py-28 md:py-36
-                    border-t border-white/10">
-
+    <section id="capabilities" class="sd-section relative z-10 py-24 md:py-32 border-t border-white/10 scroll-mt-40">
         <div class="max-w-[1440px] mx-auto px-6 md:px-12">
 
-            <!-- HEADER -->
-
-            <div class="flex flex-col md:flex-row
-                        md:items-end justify-between gap-10 mb-20">
-
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 md:mb-16" data-sd-reveal>
                 <div>
-
-                    <span class="text-xs text-alien uppercase
-                                 tracking-[0.3em] font-medium">
-                        02 / What We Deliver
+                    <span class="inline-flex items-center gap-3 text-xs text-alien uppercase tracking-[0.3em] font-medium">
+                        <span class="w-8 h-px bg-alien"></span> 02 / What We Deliver
                     </span>
-
-                    <h2 class="text-4xl sm:text-6xl md:text-7xl
-                               font-light tracking-[-0.05em]
-                               mt-7 leading-none">
-
+                    <h2 class="text-4xl sm:text-6xl md:text-7xl font-light tracking-[-0.05em] mt-7 leading-none">
                         Capabilities<span class="text-alien">.</span>
-
                     </h2>
-
                     <p class="text-sm md:text-base text-zinc-500 mt-6 max-w-lg">
-                        Explore the specialized disciplines and technical
-                        modules that make up our {{ service.name }} offering.
+                        Select a track to see its scope, modules, and what each one delivers.
                     </p>
-
                 </div>
-
-
                 <div class="flex items-center gap-4">
-
-                    <span class="text-5xl font-light text-white
-                                 tracking-tight tabular-nums">
-                        {{ sub_services|length|stringformat:"02d" }}
-                    </span>
-
-                    <div class="text-[10px] uppercase tracking-[0.2em]
-                                text-zinc-500 leading-relaxed">
-                        Specialized<br>Capabilities
-                    </div>
-
+                    <span class="text-6xl font-light text-white tracking-tight tabular-nums">{{ sub_services|length|stringformat:"02d" }}</span>
+                    <div class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 leading-relaxed">Specialized<br>Tracks</div>
                 </div>
-
             </div>
 
+            {% if sub_services %}
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10" id="sd-caps">
 
-            <!-- ACCORDION -->
-
-            <div id="svc-sub-list" class="border-t border-white/15">
-
-                {% for sub in sub_services %}
-
-                <article class="svc-sub-row border-b border-white/10
-                                transition-colors duration-300
-                                {% if forloop.first %}is-active{% endif %}">
-
-                    <!-- ROW HEADER -->
-
-                    <button type="button" class="svc-sub-trigger w-full text-left
-                                   py-8 md:py-11
-                                   flex items-center justify-between gap-6
-                                   group" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
-                        aria-controls="svc-body-{{ forloop.counter }}"
-                        onclick="activateSubService(this.closest('.svc-sub-row'))">
-
-                        <div class="flex items-center gap-6 md:gap-12">
-
-                            <span class="svc-sub-num text-xs font-mono
-                                         text-zinc-600 transition-colors">
-                                / {{ forloop.counter|stringformat:"02d" }}
-                            </span>
-
-                            <h3 class="svc-sub-title text-xl sm:text-3xl
-                                       md:text-4xl font-light
-                                       tracking-tight text-zinc-300
-                                       group-hover:text-white transition-colors">
-
-                                {{ sub.name }}
-
-                            </h3>
-
+                <!-- Track list -->
+                <div class="lg:col-span-4">
+                    <div class="lg:sticky lg:top-44">
+                        <div class="sd-scroller flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible -mx-6 px-6 lg:mx-0 lg:px-0 pb-2 lg:pb-0" role="tablist" aria-label="Capability tracks" aria-orientation="vertical">
+                            {% for sub in sub_services %}
+                            <button type="button" role="tab" id="sub-{{ sub.slug }}"
+                                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                                aria-controls="sd-panel-{{ forloop.counter0 }}"
+                                tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+                                data-sd-cap="{{ forloop.counter0 }}" data-slug="{{ sub.slug }}"
+                                class="sd-cap-tab {% if forloop.first %}is-active{% endif %} group relative shrink-0 w-[78vw] sm:w-[320px] lg:w-full text-left rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] px-5 py-5 scroll-mt-48 overflow-hidden">
+                                <span class="sd-cap-bar absolute left-0 top-0 bottom-0 w-[3px] bg-alien"></span>
+                                <span class="flex items-start gap-4">
+                                    <span class="sd-cap-num text-xs font-mono text-zinc-600 pt-1 transition-colors">{{ forloop.counter|stringformat:"02d" }}</span>
+                                    <span class="flex-1 min-w-0">
+                                        <span class="sd-cap-name block text-base md:text-lg font-light text-zinc-300 leading-snug transition-colors">{{ sub.name }}</span>
+                                        <span class="mt-2 flex flex-wrap items-center gap-2 text-[11px] font-mono text-zinc-500">
+                                            {% if sub.delivery_time %}<span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>{{ sub.delivery_time }}</span>{% endif %}
+                                            {% if sub.modules.all %}<span class="inline-flex items-center gap-1"><i data-lucide="boxes" class="w-3 h-3"></i>{{ sub.modules.all|length }} module{{ sub.modules.all|length|pluralize }}</span>{% endif %}
+                                            {% if sub.is_popular %}<span class="px-2 py-0.5 rounded-full bg-alien/15 text-alien border border-alien/30">Popular</span>{% endif %}
+                                        </span>
+                                    </span>
+                                    <i data-lucide="arrow-right" class="sd-cap-arrow w-4 h-4 mt-1 opacity-0 -translate-x-2 transition-all duration-300 hidden lg:block"></i>
+                                </span>
+                            </button>
+                            {% endfor %}
                         </div>
 
+                        <div class="hidden lg:block mt-6 rounded-2xl border border-dashed border-white/10 p-5">
+                            <p class="text-xs text-zinc-500 leading-relaxed">Not sure which track fits? We'll scope it with you in a short discovery call.</p>
+                            <button type="button" onclick="toggleContactModal(true)" class="mt-3 inline-flex items-center gap-2 text-xs text-alien hover:text-white transition-colors">
+                                Book discovery <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-                        <div class="flex items-center gap-6 shrink-0">
+                <!-- Panels -->
+                <div class="lg:col-span-8">
+                    {% for sub in sub_services %}
+                    <article id="sd-panel-{{ forloop.counter0 }}" role="tabpanel" aria-labelledby="sub-{{ sub.slug }}"
+                        class="sd-cap-panel {% if forloop.first %}is-active{% endif %} rounded-[28px] border border-white/10 bg-gradient-to-br from-[#0c110e]/90 to-[#070807]/90 backdrop-blur-xl overflow-hidden">
 
-                            {% if sub.delivery_time %}
+                        <!-- Visual header -->
+                        <div class="relative h-48 md:h-60 overflow-hidden border-b border-white/10">
+                            {% if sub.image %}
+                            <img src="{{ sub.image.url }}" alt="{{ sub.name }}" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0d0b] via-black/40 to-transparent"></div>
+                            {% else %}
+                            <div class="absolute inset-0 sd-grid-bg opacity-70"></div>
+                            <div class="absolute -right-10 -top-16 w-80 h-80 rounded-full bg-alien/15 blur-[90px]"></div>
+                            <div class="absolute right-8 md:right-12 top-1/2 -translate-y-1/2 w-28 h-28 md:w-36 md:h-36 rounded-full border border-alien/25 hidden sm:flex items-center justify-center">
+                                <span class="sd-pulse absolute inset-0 rounded-full border border-alien/30"></span>
+                                <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-alien/10 border border-alien/40 text-alien flex items-center justify-center">
+                                    <i data-lucide="{% if sub.modules.all %}{{ sub.modules.all.0.icon_name|default:'layers' }}{% else %}layers{% endif %}" class="w-8 h-8"></i>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0d0b] via-transparent to-transparent"></div>
+                            {% endif %}
+                            <div class="absolute left-6 md:left-10 bottom-6 md:bottom-8 right-6 sm:right-48 md:right-56">
+                                <span class="text-[11px] font-mono text-alien tracking-[0.25em]">TRACK {{ forloop.counter|stringformat:"02d" }} / {{ sub_services|length|stringformat:"02d" }}</span>
+                                <h3 class="mt-3 text-2xl md:text-4xl font-light tracking-tight leading-tight">{{ sub.name }}</h3>
+                            </div>
+                        </div>
 
-                            <span class="hidden md:block text-xs
-                                         font-mono text-zinc-600">
-                                {{ sub.delivery_time }}
-                            </span>
-
+                        <div class="p-6 md:p-10 sd-stagger">
+                            {% if sub.description %}
+                            <p class="text-base md:text-lg text-zinc-300 font-light leading-[1.85] max-w-3xl">{{ sub.description }}</p>
                             {% endif %}
 
-                            <span class="svc-sub-icon w-11 h-11
-                                         rounded-full border border-white/15
-                                         flex items-center justify-center
-                                         text-zinc-400 transition-all duration-300">
-
-                                <i data-lucide="plus" class="w-4 h-4"></i>
-
-                            </span>
-
-                        </div>
-
-                    </button>
-
-
-                    <!-- ACCORDION CONTENT -->
-
-                    <div id="svc-body-{{ forloop.counter }}"
-                        class="svc-sub-body grid transition-all duration-500
-                                {% if forloop.first %}grid-rows-[1fr] opacity-100{% else %}grid-rows-[0fr] opacity-0{% endif %}">
-
-                        <div class="overflow-hidden">
-
-                            <div class="pl-0 md:pl-[calc(3rem+3rem)]
-                                        pb-10 md:pb-14">
-
-                                <div class="max-w-3xl">
-
-                                    <p class="text-base md:text-lg
-                                              text-zinc-400 font-light
-                                              leading-[1.9]">
-                                        {{ sub.description }}
-                                    </p>
-
-
-                                    <!-- MODULES -->
-
-                                    {% if sub.modules.all %}
-
-                                    <div class="mt-8">
-
-                                        <span class="text-[10px]
-                                                     uppercase tracking-[0.25em]
-                                                     text-zinc-600 block mb-4">
-                                            Included Modules
-                                        </span>
-
-                                        <div class="flex flex-wrap gap-2">
-
-                                            {% for mod in sub.modules.all %}
-
-                                            <span class="px-4 py-2
-                                                         rounded-full
-                                                         border border-white/10
-                                                         bg-white/[0.025]
-                                                         text-xs font-mono
-                                                         text-zinc-300
-                                                         hover:border-alien/50
-                                                         hover:text-alien
-                                                         transition">
-
-                                                {{ mod.name }}
-
-                                            </span>
-
-                                            {% endfor %}
-
-                                        </div>
-
-                                    </div>
-
-                                    {% endif %}
-
-
-                                    <!-- PRICE / INQUIRY -->
-
-                                    <div class="flex flex-col sm:flex-row
-                                                sm:items-center justify-between
-                                                gap-6 mt-10 pt-7
-                                                border-t border-white/10">
-
-                                        <div>
-
-                                            <span class="text-[10px]
-                                                         uppercase tracking-[0.2em]
-                                                         text-zinc-600 block mb-2">
-                                                Investment
-                                            </span>
-
-                                            <span class="text-sm
-                                                         font-mono text-zinc-300">
-                                                {{ sub.price_range|default:"Custom Quote" }}
-                                            </span>
-
-                                        </div>
-
-
-                                        <button type="button"
-                                            onclick="event.stopPropagation(); toggleContactModal(true)" class="group inline-flex items-center
-                                                       justify-center gap-3
-                                                       px-6 py-3 rounded-full
-                                                       border border-alien/30
-                                                       text-alien text-xs
-                                                       uppercase tracking-[0.15em]
-                                                       hover:bg-alien hover:text-black
-                                                       transition-all duration-300">
-
-                                            Inquire About This
-
-                                            <i data-lucide="arrow-up-right" class="w-4 h-4
-                                                      group-hover:translate-x-1
-                                                      group-hover:-translate-y-1
-                                                      transition-transform"></i>
-
-                                        </button>
-
-                                    </div>
-
+                            <div class="grid grid-cols-2 gap-3 mt-8 max-w-lg">
+                                <div class="rounded-xl border border-white/10 bg-black/30 px-4 py-3">
+                                    <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 flex items-center gap-1.5"><i data-lucide="wallet" class="w-3 h-3"></i> Investment</span>
+                                    <span class="mt-1.5 block text-sm font-mono text-zinc-200">{{ sub.price_range|default:"Custom Quote" }}</span>
                                 </div>
-
+                                <div class="rounded-xl border border-white/10 bg-black/30 px-4 py-3">
+                                    <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500 flex items-center gap-1.5"><i data-lucide="clock" class="w-3 h-3"></i> Timeline</span>
+                                    <span class="mt-1.5 block text-sm font-mono text-zinc-200">{{ sub.delivery_time|default:"Scoped per brief" }}</span>
+                                </div>
                             </div>
 
+                            {% if sub.modules.all %}
+                            <div class="mt-10">
+                                <span class="text-[10px] uppercase tracking-[0.25em] text-zinc-500 block mb-4">Included Modules</span>
+                                <div class="grid grid-cols-1 {% if sub.modules.all|length > 1 %}md:grid-cols-2{% endif %} gap-4">
+                                    {% for mod in sub.modules.all %}
+                                    <div class="sd-spot group rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+                                        <div class="flex items-center justify-between">
+                                            <span class="w-10 h-10 rounded-xl bg-alien/10 border border-alien/25 text-alien flex items-center justify-center group-hover:bg-alien group-hover:text-black transition-all duration-300">
+                                                <i data-lucide="{{ mod.icon_name|default:'box' }}" class="w-4 h-4"></i>
+                                            </span>
+                                            <span class="text-[10px] font-mono tracking-widest text-zinc-500 border border-white/10 rounded-full px-2.5 py-1">{{ mod.module_id }}</span>
+                                        </div>
+                                        <h4 class="mt-5 text-lg text-white font-light leading-snug">{{ mod.title }}</h4>
+                                        {% if mod.description %}<p class="mt-2 text-sm text-zinc-400 leading-relaxed">{{ mod.description }}</p>{% endif %}
+                                        {% if mod.features_list %}
+                                        <ul class="mt-5 space-y-2.5 border-t border-white/10 pt-5">
+                                            {% for feat in mod.get_features %}{% if feat.strip %}
+                                            <li class="flex items-start gap-2.5 text-sm text-zinc-300">
+                                                <i data-lucide="check" class="w-3.5 h-3.5 mt-1 text-alien shrink-0"></i>
+                                                <span>{{ feat.strip }}</span>
+                                            </li>
+                                            {% endif %}{% endfor %}
+                                        </ul>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mt-10 pt-7 border-t border-white/10">
+                                <p class="text-sm text-zinc-500">Interested in <span class="text-zinc-300">{{ sub.name }}</span>?</p>
+                                <button type="button" onclick="toggleContactModal(true)"
+                                    class="group inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full border border-alien/40 text-alien text-xs uppercase tracking-[0.15em] hover:bg-alien hover:text-black transition-all duration-300">
+                                    Inquire About This
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                                </button>
+                            </div>
                         </div>
+                    </article>
+                    {% endfor %}
 
+                    {% if sub_services|length > 1 %}
+                    <div class="mt-5 flex items-center justify-between">
+                        <button type="button" data-sd-cap-step="-1" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/10 text-xs text-zinc-400 hover:text-white hover:border-white/30 transition">
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Previous
+                        </button>
+                        <span class="text-[11px] font-mono text-zinc-500"><span id="sd-cap-current" class="text-alien">01</span> / {{ sub_services|length|stringformat:"02d" }}</span>
+                        <button type="button" data-sd-cap-step="1" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/10 text-xs text-zinc-400 hover:text-white hover:border-white/30 transition">
+                            Next <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
                     </div>
-
-                </article>
-
-                {% empty %}
-
-                <div class="py-20 text-center">
-
-                    <i data-lucide="layers" class="w-8 h-8 text-zinc-600 mx-auto mb-5"></i>
-
-                    <p class="text-zinc-400 text-sm">
-                        Contact our team for custom deliverables in this discipline.
-                    </p>
-
+                    {% endif %}
                 </div>
-
-                {% endfor %}
-
             </div>
 
+            {% else %}
+            <!-- No tracks: custom engagement -->
+            <div class="sd-spot relative rounded-[28px] border border-white/10 bg-gradient-to-br from-[#0c110e]/90 to-[#070807]/90 overflow-hidden p-8 md:p-14" data-sd-reveal>
+                <div class="absolute inset-0 sd-grid-bg opacity-40 pointer-events-none"></div>
+                <div class="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-8">
+                        <span class="text-[11px] font-mono tracking-[0.25em] text-alien">CUSTOM ENGAGEMENT</span>
+                        <h3 class="mt-4 text-3xl md:text-4xl font-light tracking-tight leading-tight">Every {{ service.name }} engagement is scoped around your systems.</h3>
+                        <p class="mt-4 text-zinc-400 leading-relaxed max-w-xl">Tell us what you're running today and where you want to get to. We'll map deliverables, integrations and timelines in a short discovery session.</p>
+                    </div>
+                    <div class="md:col-span-4 md:flex md:justify-end">
+                        <button type="button" onclick="toggleContactModal(true)" class="group inline-flex items-center gap-3 bg-alien text-black px-7 py-4 rounded-full font-semibold text-sm hover:bg-white transition-colors">
+                            Scope my project <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
         </div>
-
     </section>
 
+    <!-- ================= TECH STACK ================= -->
+    {% if tech_chips or specs_is_html %}
+    <section id="stack" class="sd-section relative z-10 py-24 md:py-32 border-t border-white/10 scroll-mt-40">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5" data-sd-reveal>
+                <span class="inline-flex items-center gap-3 text-xs text-alien uppercase tracking-[0.3em] font-medium">
+                    <span class="w-8 h-px bg-alien"></span> 03 / Technology
+                </span>
+                <h2 class="text-4xl md:text-5xl font-light tracking-tight mt-7 leading-[1.1]">
+                    The stack <span class="text-zinc-500">behind it.</span>
+                </h2>
+                <p class="text-sm text-zinc-500 mt-6 leading-relaxed max-w-sm">
+                    Proven, maintainable technology chosen for your requirements, not for novelty.
+                </p>
+            </div>
+
+            <div class="lg:col-span-7" data-sd-reveal style="--sd-delay:.1s">
+                <div class="rounded-2xl border border-white/10 bg-[#060807]/90 backdrop-blur-xl overflow-hidden shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)]">
+                    <div class="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-white/[0.02]">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500/60"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/60"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-alien/70"></span>
+                        </div>
+                        <span class="text-[11px] font-mono text-zinc-500">{{ service.slug }}/stack.config</span>
+                    </div>
+                    <div class="p-6 md:p-8 font-mono text-sm">
+                        <p class="text-zinc-500"><span class="text-alien">$</span> ahn stack --inspect {{ service.slug }}</p>
+                        <p class="text-zinc-600 mt-1">// resolved dependencies</p>
+                        {% if tech_chips %}
+                        <div class="mt-6 flex flex-wrap gap-2.5">
+                            {% for chip in tech_chips %}
+                            <span class="sd-chip px-3.5 py-2 rounded-lg border border-white/10 bg-white/[0.03] text-zinc-200 text-xs hover:border-alien/60 hover:text-alien hover:bg-alien/5 cursor-default" style="--i: {{ forloop.counter0 }}">
+                                <span class="text-alien/60 mr-1.5">{{ forloop.counter|stringformat:"02d" }}</span>{{ chip }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="mt-6 text-zinc-300 font-sans leading-relaxed [&_a]:text-alien [&_li]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5">
+                            {{ service.technical_specs|safe }}
+                        </div>
+                        {% endif %}
+                        <p class="mt-6 text-zinc-500"><span class="text-alien">&#10003;</span> ready <span class="sd-caret text-alien">_</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- ================= PROCESS ================= -->
+    <section id="process" class="sd-section relative z-10 py-24 md:py-32 border-t border-white/10 scroll-mt-40">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16" data-sd-reveal>
+                <div>
+                    <span class="inline-flex items-center gap-3 text-xs text-alien uppercase tracking-[0.3em] font-medium">
+                        <span class="w-8 h-px bg-alien"></span> {% if tech_chips or specs_is_html %}04{% else %}03{% endif %} / How We Engage
+                    </span>
+                    <h2 class="text-4xl md:text-5xl font-light tracking-tight mt-7 leading-[1.1]">From brief to <span class="text-zinc-500">production.</span></h2>
+                </div>
+                <p class="text-sm text-zinc-500 max-w-xs leading-relaxed">A clear path with checkpoints you can see, at every stage of delivery.</p>
+            </div>
+
+            <div class="relative" id="sd-process">
+                <!-- rail -->
+                <div class="hidden md:block absolute left-0 right-0 top-6 h-px bg-white/10">
+                    <div id="sd-process-fill" class="h-full bg-gradient-to-r from-alien/40 via-alien to-alien origin-left" style="transform: scaleX(0);"></div>
+                </div>
+                <div class="md:hidden absolute left-6 top-0 bottom-0 w-px bg-white/10">
+                    <div id="sd-process-fill-v" class="w-full h-full bg-alien origin-top" style="transform: scaleY(0);"></div>
+                </div>
+
+                <ol class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-6">
+                    {% if process_steps %}
+                        {% for step in process_steps %}
+                        <li class="sd-step relative pl-16 md:pl-0">
+                            <span class="sd-step-dot absolute md:relative left-0 top-0 w-12 h-12 rounded-full border border-white/15 bg-[#0a0c0b] text-zinc-400 flex items-center justify-center transition-all duration-500">
+                                <i data-lucide="{{ step.icon_name|default:'compass' }}" class="w-4 h-4"></i>
+                            </span>
+                            <span class="block md:mt-6 text-[11px] font-mono text-zinc-600">STEP {{ forloop.counter|stringformat:"02d" }}</span>
+                            <h3 class="sd-step-title mt-2 text-xl font-light text-zinc-400 transition-colors duration-500">{{ step.title }}</h3>
+                            <p class="mt-3 text-sm text-zinc-500 leading-relaxed">{{ step.description|truncatewords:28 }}</p>
+                        </li>
+                        {% endfor %}
+                    {% else %}
+                        {% for item in "1234" %}
+                        <li class="sd-step relative pl-16 md:pl-0">
+                            <span class="sd-step-dot absolute md:relative left-0 top-0 w-12 h-12 rounded-full border border-white/15 bg-[#0a0c0b] text-zinc-400 flex items-center justify-center transition-all duration-500">
+                                <i data-lucide="{% cycle 'compass' 'layers' 'code-2' 'rocket' %}" class="w-4 h-4"></i>
+                            </span>
+                            <span class="block md:mt-6 text-[11px] font-mono text-zinc-600">STEP 0{{ item }}</span>
+                            <h3 class="sd-step-title mt-2 text-xl font-light text-zinc-400 transition-colors duration-500">{% cycle 'Discover' 'Architect' 'Build' 'Operate' %}</h3>
+                            <p class="mt-3 text-sm text-zinc-500 leading-relaxed">{% cycle 'We map your goals, users, systems and constraints.' 'We design the solution, integrations and acceptance criteria.' 'We ship in reviewed increments you can test early.' 'We launch, monitor and keep improving with you.' %}</p>
+                        </li>
+                        {% endfor %}
+                    {% endif %}
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= OTHER SERVICES ================= -->
+    {% if other_services %}
+    <section class="relative z-10 py-24 md:py-28 border-t border-white/10">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+            <div class="flex items-end justify-between gap-6 mb-10" data-sd-reveal>
+                <h2 class="text-3xl md:text-4xl font-light tracking-tight">Explore other services</h2>
+                <div class="flex items-center gap-2">
+                    <button type="button" data-sd-scroll="-1" aria-label="Scroll left" class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 hover:bg-alien hover:text-black hover:border-alien transition"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+                    <button type="button" data-sd-scroll="1" aria-label="Scroll right" class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 hover:bg-alien hover:text-black hover:border-alien transition"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+            <div id="sd-others" class="sd-scroller flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-2" data-lenis-prevent-horizontal>
+                {% for s in other_services %}
+                <a href="{% url 'service_detail' s.slug %}" class="sd-spot group snap-start shrink-0 w-[80vw] sm:w-[360px] rounded-2xl border border-white/10 bg-white/[0.025] p-7 flex flex-col min-h-[260px]">
+                    <div class="flex items-center justify-between">
+                        <span class="w-12 h-12 rounded-xl bg-alien/10 border border-alien/25 text-alien flex items-center justify-center group-hover:bg-alien group-hover:text-black transition-all duration-300">
+                            <i data-lucide="{{ s.icon|default:'cpu' }}" class="w-5 h-5"></i>
+                        </span>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-zinc-600 group-hover:text-alien group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"></i>
+                    </div>
+                    <h3 class="mt-8 text-xl font-light text-white group-hover:text-alien transition-colors leading-snug">{{ s.name }}</h3>
+                    <p class="mt-3 text-sm text-zinc-500 leading-relaxed">{{ s.short_description|truncatewords:18 }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
 
     <!-- ================= FINAL CTA ================= -->
-
-    <section class="relative z-10 py-28 md:py-40 border-t border-white/10">
-
+    <section id="start" class="sd-section relative z-10 py-24 md:py-32 border-t border-white/10 scroll-mt-40">
         <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+            <div class="sd-spot relative overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-[#111b16] via-[#0b0e0c] to-[#080808] p-9 md:p-20" data-sd-reveal>
+                <div class="absolute inset-0 sd-grid-bg opacity-30 pointer-events-none [mask-image:radial-gradient(ellipse_at_top_right,#000,transparent_70%)]"></div>
+                <div class="absolute -right-20 -top-40 w-[520px] h-[520px] rounded-full bg-alien/[0.1] blur-[120px] pointer-events-none"></div>
 
-            <div class="relative overflow-hidden rounded-[28px]
-                        border border-white/10
-                        bg-gradient-to-br from-[#111b16]
-                        via-[#0b0e0c] to-[#080808]
-                        p-9 md:p-20">
-
-                <!-- GLOW -->
-
-                <div class="absolute -right-20 -top-40
-                            w-[500px] h-[500px]
-                            rounded-full bg-alien/[0.09]
-                            blur-[120px] pointer-events-none">
-                </div>
-
-
-                <div class="relative z-10 grid grid-cols-1
-                            lg:grid-cols-12 gap-12 items-end">
-
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
                     <div class="lg:col-span-8">
-
-                        <span class="text-xs uppercase
-                                     tracking-[0.3em] text-alien">
-                            03 / Let's Build Something
-                        </span>
-
-                        <h2 class="text-4xl md:text-6xl lg:text-7xl
-                                   font-light tracking-[-0.055em]
-                                   leading-[1.05] mt-8">
-
-                            Have an idea?
-                            <br>
-
-                            <span class="text-zinc-500">
-                                Let's engineer it.
-                            </span>
-
+                        <span class="text-xs uppercase tracking-[0.3em] text-alien">Let's Build Something</span>
+                        <h2 class="text-4xl md:text-6xl lg:text-7xl font-light tracking-[-0.055em] leading-[1.05] mt-8">
+                            Have an idea?<br><span class="text-zinc-500">Let's engineer it.</span>
                         </h2>
-
-                        <p class="text-sm md:text-base text-zinc-400
-                                  mt-8 max-w-lg leading-relaxed">
-
-                            Tell us what you're trying to build.
-                            Our team will help you explore the right
-                            technical approach.
-
+                        <p class="text-sm md:text-base text-zinc-400 mt-8 max-w-lg leading-relaxed">
+                            Tell us what you're trying to build with {{ service.name }}. Our team will help you find the right technical approach.
                         </p>
-
                     </div>
-
-
                     <div class="lg:col-span-4 lg:flex lg:justify-end">
-
-                        <button type="button" onclick="toggleContactModal(true)" class="group w-full sm:w-auto
-                                       inline-flex items-center
-                                       justify-center gap-5
-                                       bg-alien text-black
-                                       px-8 py-5 rounded-full
-                                       font-semibold text-sm
-                                       hover:bg-white
-                                       transition-all duration-300">
-
-                            Start a Conversation
-
-                            <i data-lucide="arrow-up-right" class="w-5 h-5
-                                      group-hover:translate-x-1
-                                      group-hover:-translate-y-1
-                                      transition-transform"></i>
-
+                        <button type="button" onclick="toggleContactModal(true)" data-sd-magnetic
+                            class="group relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-5 bg-alien text-black px-9 py-5 rounded-full font-semibold text-sm shadow-[0_0_50px_rgba(0,255,65,.3)]">
+                            <span class="relative z-10">Start a Conversation</span>
+                            <i data-lucide="arrow-up-right" class="relative z-10 w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                            <span class="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></span>
                         </button>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
     </section>
-
 </div>
 
-
 <!-- ================= INTERACTIONS ================= -->
-
 <script>
+(function () {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const NAV_OFFSET = 150;
 
-    function activateSubService(activeRow) {
-
-        if (!activeRow) return;
-
-        const rows = document.querySelectorAll('.svc-sub-row');
-
-        rows.forEach(row => {
-
-            const isActive = row === activeRow;
-
-            const trigger = row.querySelector('.svc-sub-trigger');
-            const body = row.querySelector('.svc-sub-body');
-            const title = row.querySelector('.svc-sub-title');
-            const number = row.querySelector('.svc-sub-num');
-            const icon = row.querySelector('.svc-sub-icon');
-
-            if (trigger) {
-                trigger.setAttribute(
-                    'aria-expanded',
-                    isActive ? 'true' : 'false'
-                );
-            }
-
-            if (body) {
-                body.classList.toggle(
-                    'grid-rows-[1fr]',
-                    isActive
-                );
-
-                body.classList.toggle(
-                    'grid-rows-[0fr]',
-                    !isActive
-                );
-
-                body.classList.toggle(
-                    'opacity-100',
-                    isActive
-                );
-
-                body.classList.toggle(
-                    'opacity-0',
-                    !isActive
-                );
-            }
-
-            if (title) {
-                title.classList.toggle(
-                    'text-white',
-                    isActive
-                );
-
-                title.classList.toggle(
-                    'text-zinc-300',
-                    !isActive
-                );
-
-                title.classList.toggle(
-                    'text-alien',
-                    isActive
-                );
-            }
-
-            if (number) {
-                number.classList.toggle(
-                    'text-alien',
-                    isActive
-                );
-
-                number.classList.toggle(
-                    'text-zinc-600',
-                    !isActive
-                );
-            }
-
-            if (icon) {
-                icon.classList.toggle(
-                    'bg-alien',
-                    isActive
-                );
-
-                icon.classList.toggle(
-                    'border-alien',
-                    isActive
-                );
-
-                icon.classList.toggle(
-                    'text-black',
-                    isActive
-                );
-
-                icon.classList.toggle(
-                    'border-white/15',
-                    !isActive
-                );
-
-                icon.classList.toggle(
-                    'text-zinc-400',
-                    !isActive
-                );
-
-                icon.innerHTML = isActive
-                    ? '<i data-lucide="minus" class="w-4 h-4"></i>'
-                    : '<i data-lucide="plus" class="w-4 h-4"></i>';
-            }
-
-            row.classList.toggle(
-                'is-active',
-                isActive
-            );
-
-        });
-
-        if (window.lucide) {
-            lucide.createIcons();
+    function smoothTo(el) {
+        if (!el) return;
+        if (typeof lenis !== 'undefined' && lenis && lenis.scrollTo) {
+            lenis.scrollTo(el, { offset: -NAV_OFFSET });
+        } else {
+            const y = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET;
+            window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
         }
-
     }
 
+    /* ---------- Reveal on scroll ---------- */
+    const revealEls = document.querySelectorAll('[data-sd-reveal]');
+    if ('IntersectionObserver' in window && !reduced) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => io.observe(el));
+    } else {
+        revealEls.forEach(el => el.classList.add('is-in'));
+    }
+
+    /* ---------- Hero spotlight ---------- */
+    const hero = document.getElementById('sd-hero');
+    if (hero && finePointer && !reduced) {
+        hero.addEventListener('pointermove', (e) => {
+            const r = hero.getBoundingClientRect();
+            hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+    }
+
+    /* ---------- Count-up ---------- */
+    document.querySelectorAll('[data-sd-count]').forEach(el => {
+        const target = parseInt(el.dataset.sdCount, 10) || 0;
+        if (reduced || target === 0) return;
+        let start = null;
+        const dur = 1200;
+        const tick = (t) => {
+            if (!start) start = t;
+            const p = Math.min(1, (t - start) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased)).padStart(2, '0');
+            if (p < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = '00';
+        setTimeout(() => requestAnimationFrame(tick), 400);
+    });
+
+    /* ---------- Orbital system map ---------- */
+    const orbit = document.getElementById('sd-orbit');
+    const readout = document.getElementById('sd-readout');
+    if (orbit) {
+        const nodes = Array.from(orbit.querySelectorAll('.sd-node'));
+        const spokes = Array.from(orbit.querySelectorAll('.sd-spoke'));
+        const n = nodes.length;
+        function layout() {
+            const r = orbit.clientWidth * 0.38;
+            nodes.forEach((node, i) => {
+                const a = (360 / Math.max(1, n)) * i - 90;
+                node.style.setProperty('--a', a + 'deg');
+                node.style.setProperty('--rpx', r + 'px');
+                if (spokes[i]) {
+                    spokes[i].style.setProperty('--a', a + 'deg');
+                    spokes[i].style.setProperty('--rpx', r + 'px');
+                }
+            });
+        }
+        layout();
+        window.addEventListener('resize', layout);
+
+        let hotTimer = null;
+        let autoIndex = 0;
+        function setHot(i) {
+            orbit.querySelectorAll('.sd-node-btn').forEach((b, j) => b.classList.toggle('is-hot', j === i));
+            spokes.forEach((s, j) => s.classList.toggle('is-hot', j === i));
+            const btn = orbit.querySelector('[data-sd-node="' + i + '"]');
+            if (readout) readout.textContent = btn ? ('→ ' + btn.dataset.label) : readout.dataset.default;
+        }
+        orbit.querySelectorAll('.sd-node-btn').forEach((btn) => {
+            const i = parseInt(btn.dataset.sdNode, 10);
+            btn.addEventListener('mouseenter', () => { clearInterval(hotTimer); setHot(i); });
+            btn.addEventListener('focus', () => { clearInterval(hotTimer); setHot(i); });
+            btn.addEventListener('mouseleave', startAuto);
+            btn.addEventListener('click', () => {
+                if (btn.dataset.target) {
+                    const tab = document.getElementById('sub-' + btn.dataset.target);
+                    if (tab) { activateCap(parseInt(tab.dataset.sdCap, 10)); smoothTo(document.getElementById('capabilities')); }
+                }
+            });
+        });
+        function startAuto() {
+            clearInterval(hotTimer);
+            if (!n || reduced) { setHot(-1); return; }
+            hotTimer = setInterval(() => { setHot(autoIndex % n); autoIndex++; }, 2200);
+        }
+        startAuto();
+    }
+
+    /* ---------- Spotlight cards ---------- */
+    if (finePointer) {
+        document.querySelectorAll('.sd-spot').forEach(card => {
+            card.addEventListener('pointermove', (e) => {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+                card.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+            });
+        });
+    }
+
+    /* ---------- Magnetic buttons ---------- */
+    if (finePointer && !reduced) {
+        document.querySelectorAll('[data-sd-magnetic]').forEach(btn => {
+            btn.style.transition = 'transform .35s cubic-bezier(.16,1,.3,1), box-shadow .3s';
+            btn.addEventListener('pointermove', (e) => {
+                const r = btn.getBoundingClientRect();
+                const x = (e.clientX - r.left - r.width / 2) * 0.18;
+                const y = (e.clientY - r.top - r.height / 2) * 0.3;
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+            });
+            btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+        });
+    }
+
+    /* ---------- Capability tabs ---------- */
+    const tabs = Array.from(document.querySelectorAll('.sd-cap-tab'));
+    const panels = Array.from(document.querySelectorAll('.sd-cap-panel'));
+    const capCurrent = document.getElementById('sd-cap-current');
+    let activeCap = 0;
+    function activateCap(i, focus) {
+        if (!tabs.length) return;
+        i = (i + tabs.length) % tabs.length;
+        activeCap = i;
+        tabs.forEach((t, j) => {
+            const on = j === i;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.setAttribute('tabindex', on ? '0' : '-1');
+        });
+        panels.forEach((p, j) => p.classList.toggle('is-active', j === i));
+        if (capCurrent) capCurrent.textContent = String(i + 1).padStart(2, '0');
+        const tab = tabs[i];
+        // keep the active tab visible inside the horizontal (mobile) list
+        const list = tab.parentElement;
+        if (list && list.scrollWidth > list.clientWidth) {
+            list.scrollTo({ left: tab.offsetLeft - 24, behavior: reduced ? 'auto' : 'smooth' });
+        }
+        if (focus) tab.focus();
+    }
+    window.activateCap = activateCap;
+    tabs.forEach((t, i) => {
+        t.addEventListener('click', () => {
+            activateCap(i);
+            if (history.replaceState) history.replaceState(null, '', '#sub-' + t.dataset.slug);
+            if (window.innerWidth < 1024) smoothTo(document.getElementById('sd-caps'));
+        });
+        t.addEventListener('keydown', (e) => {
+            if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); activateCap(i + 1, true); }
+            if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); activateCap(i - 1, true); }
+            if (e.key === 'Home') { e.preventDefault(); activateCap(0, true); }
+            if (e.key === 'End') { e.preventDefault(); activateCap(tabs.length - 1, true); }
+        });
+    });
+    document.querySelectorAll('[data-sd-cap-step]').forEach(b => {
+        b.addEventListener('click', () => activateCap(activeCap + parseInt(b.dataset.sdCapStep, 10)));
+    });
+
+    // Deep links from the navbar mega menu: /services/x/#sub-slug
+    function openFromHash() {
+        const h = decodeURIComponent(location.hash || '');
+        if (!h.startsWith('#sub-')) return;
+        const tab = document.getElementById(h.slice(1));
+        if (!tab || !tab.classList.contains('sd-cap-tab')) return;
+        activateCap(parseInt(tab.dataset.sdCap, 10));
+        setTimeout(() => smoothTo(document.getElementById('capabilities')), 60);
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+
+    /* ---------- Jump links ---------- */
+    document.querySelectorAll('[data-sd-jump]').forEach(a => {
+        a.addEventListener('click', (e) => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (!target) return;
+            e.preventDefault();
+            smoothTo(target);
+        });
+    });
+
+    /* ---------- Section nav scroll-spy + progress + process line ---------- */
+    const navLinks = Array.from(document.querySelectorAll('.sd-tab-link'));
+    const sections = navLinks.map(l => document.querySelector(l.getAttribute('href')));
+    const progress = document.getElementById('sd-progress');
+    const processWrap = document.getElementById('sd-process');
+    const fillH = document.getElementById('sd-process-fill');
+    const fillV = document.getElementById('sd-process-fill-v');
+    const steps = Array.from(document.querySelectorAll('.sd-step'));
+    const media = document.querySelector('.sd-media-el');
+    const mediaWrap = document.getElementById('sd-media');
+
+    let ticking = false;
+    function onScroll() {
+        ticking = false;
+        const vh = window.innerHeight;
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - vh;
+        if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+
+        let current = -1;
+        sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < vh * 0.4) current = i; });
+        navLinks.forEach((l, i) => l.classList.toggle('is-active', i === current));
+        const activeLink = navLinks[current];
+        if (activeLink && activeLink.parentElement.scrollWidth > activeLink.parentElement.clientWidth) {
+            activeLink.parentElement.scrollLeft = activeLink.offsetLeft - 40;
+        }
+
+        if (processWrap) {
+            const r = processWrap.getBoundingClientRect();
+            const p = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height + vh * 0.15)));
+            if (fillH) fillH.style.transform = `scaleX(${p})`;
+            if (fillV) fillV.style.transform = `scaleY(${p})`;
+            steps.forEach((st, i) => st.classList.toggle('is-lit', p >= (i / Math.max(1, steps.length)) + 0.02));
+        }
+
+        if (media && mediaWrap && !reduced) {
+            const r = mediaWrap.getBoundingClientRect();
+            const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+            media.style.transform = `scale(1.1) translateY(${p * 30}px)`;
+        }
+    }
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    /* ---------- Other services scroller ---------- */
+    const others = document.getElementById('sd-others');
+    document.querySelectorAll('[data-sd-scroll]').forEach(b => {
+        b.addEventListener('click', () => {
+            if (!others) return;
+            others.scrollBy({ left: parseInt(b.dataset.sdScroll, 10) * (others.clientWidth * 0.8), behavior: reduced ? 'auto' : 'smooth' });
+        });
+    });
+})();
 </script>
 
 {% endblock %}

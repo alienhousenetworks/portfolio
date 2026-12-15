@@ -197,21 +197,33 @@
 
         /* Mega Menu Animation & Positioning */
         .mega-menu {
-            display: none;
+            visibility: hidden;
             opacity: 0;
-            transform: translateY(-10px) translateX(-50%);
-            /* Centering logic */
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(-8px) translateX(-50%);
+            /* Short close delay so a slight cursor drift doesn't dismiss the menu */
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.28s;
             pointer-events: none;
             left: 50%;
             /* Anchor center */
         }
 
-        .group:hover .mega-menu {
-            display: block;
+        /* Invisible hover bridge covering the gap between trigger and panel */
+        .mega-menu::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -1rem;
+            height: 1rem;
+        }
+
+        .group:hover .mega-menu,
+        .group:focus-within .mega-menu {
+            visibility: visible;
             opacity: 1;
             transform: translateY(0) translateX(-50%);
             pointer-events: auto;
+            transition-delay: 0s;
         }
 
         .sci-grid {
@@ -631,7 +643,7 @@
                             Company
                             <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-zinc-500 group-hover:text-alien transition-transform duration-300 group-hover:rotate-180"></i>
                         </span>
-                        <div class="mega-menu absolute top-[calc(100%+0.5rem)] left-0 w-[260px] rounded-2xl bg-[#090c0a]/95 backdrop-blur-2xl border border-white/10 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+                        <div class="mega-menu absolute top-[calc(100%+0.5rem)] w-[260px] rounded-2xl bg-[#090c0a]/95 backdrop-blur-2xl border border-white/10 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
                             <ul class="space-y-1 text-sm">
                                 {% for page in company_pages %}
                                 <li>
@@ -654,23 +666,26 @@
                             <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-zinc-500 group-hover:text-alien transition-transform duration-300 group-hover:rotate-180"></i>
                         </span>
 
-                        <div class="mega-menu absolute top-[calc(100%+0.5rem)] left-1/2 -translate-x-1/2 w-[820px] max-w-[92vw] rounded-2xl bg-[#090c0a]/95 backdrop-blur-2xl border border-white/10 shadow-[0_28px_70px_rgba(0,0,0,0.8)] overflow-hidden">
+                        <div class="mega-menu absolute top-[calc(100%+0.5rem)] w-[820px] max-w-[92vw] rounded-2xl bg-[#090c0a]/95 backdrop-blur-2xl border border-white/10 shadow-[0_28px_70px_rgba(0,0,0,0.8)]">
                             <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-alien/60 to-transparent"></div>
                             <div class="max-h-[70vh] overflow-y-auto p-6 custom-scrollbar" data-lenis-prevent>
                                 <div class="grid grid-cols-3 gap-4">
                                     {% for svc in all_services %}
-                                    <div class="group/item rounded-xl p-4 hover:bg-white/[0.04] border border-transparent hover:border-white/10 transition-all">
-                                        <a href="{% url 'service_detail' svc.slug %}" class="flex items-center gap-3 mb-2.5">
+                                    <div class="group/item relative rounded-xl p-4 hover:bg-white/[0.05] border border-transparent hover:border-alien/25 transition-all cursor-pointer">
+                                        <!-- Stretched link: the whole card opens the service page -->
+                                        <a href="{% url 'service_detail' svc.slug %}" class="flex items-center gap-3 mb-2.5 after:content-[''] after:absolute after:inset-0 after:rounded-xl">
                                             <div class="w-9 h-9 rounded-lg bg-alien/10 border border-alien/20 text-alien group-hover/item:bg-alien group-hover/item:text-black flex items-center justify-center shrink-0 transition-all duration-300">
                                                 <i data-lucide="{{ svc.icon|default:'cpu' }}" class="w-4 h-4"></i>
                                             </div>
                                             <span class="font-medium text-white group-hover/item:text-alien transition-colors text-sm leading-snug">{{ svc.name }}</span>
                                         </a>
                                         {% if svc.sub_services.all %}
-                                        <ul class="space-y-1 pl-12">
+                                        <ul class="relative z-10 space-y-0.5 pl-12">
                                             {% for sub in svc.sub_services.all %}
                                             {% if sub.is_active %}
-                                            <li class="text-xs text-zinc-400 hover:text-white transition-colors truncate">{{ sub.name }}</li>
+                                            <li>
+                                                <a href="{% url 'service_detail' svc.slug %}#sub-{{ sub.slug }}" class="block py-1 text-xs text-zinc-400 hover:text-alien hover:translate-x-1 transition-all truncate">{{ sub.name }}</a>
+                                            </li>
                                             {% endif %}
                                             {% endfor %}
                                         </ul>
@@ -743,7 +758,7 @@
                         <div class="pl-6 space-y-2 border-l border-white/10 ml-2">
                             {% for sub in svc.sub_services.all %}
                             {% if sub.is_active %}
-                            <div class="text-gray-500 text-xs font-mono">{{ sub.name }}</div>
+                            <a href="{% url 'service_detail' svc.slug %}#sub-{{ sub.slug }}" class="block text-gray-400 hover:text-alien text-xs font-mono py-0.5">{{ sub.name }}</a>
                             {% endif %}
                             {% endfor %}
                         </div>

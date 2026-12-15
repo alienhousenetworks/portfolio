@@ -1,3 +1,4 @@
+import re
 from django.shortcuts import render
 import json
 from .models import (
@@ -16,6 +17,14 @@ from .models import (
 )
 from .forms import ContactForm
 
+def _split_list(text):
+    """Split a free-text list ("A, B / C") into clean, non-empty items."""
+    if not text:
+        return []
+    items = re.split(r"[,/|\n]+", text)
+    return [i.strip().rstrip('.').strip() for i in items if i.strip().rstrip('.').strip()]
+
+
 def index(request):
     # Note: 'config' and 'all_services' are now handled by the context processor!
     # You only need to fetch data specific to the BODY of the index page.
@@ -28,8 +37,9 @@ def index(request):
     ticker_items = ClientTicker.objects.all()
     tactics = TacticalAdvantage.objects.all()
     process_steps = ProcessStep.objects.filter(is_active=True)
-    projects = Project.objects.all()
-    experiments = LabExperiment.objects.all()
+    projects = list(Project.objects.all())
+    for project in projects:
+        project.stack_list = _split_list(project.tech_stack)
     experiments = LabExperiment.objects.all()
     clients_logo = ClientLogo.objects.all()
     testimonials = Testimonial.objects.all()
@@ -72,9 +82,27 @@ def service_detail(request, slug):
     # Get all services for the navigation menu
     all_services = Service.objects.filter(is_active=True)
 
+    sub_services = list(
+        service.sub_services.filter(is_active=True).prefetch_related('modules')
+    )
+    module_count = sum(len(sub.modules.all()) for sub in sub_services)
+
+    # Plain comma-separated specs become chips; HTML specs are rendered as-is.
+    specs = (service.technical_specs or '').strip()
+    specs_is_html = '<' in specs
+    tech_chips = [] if specs_is_html else _split_list(specs)
+
+    advantages = [a for a in (service.advantage_1, service.advantage_2, service.advantage_3) if a]
+
     context = {
         'service': service,
-        'sub_services': service.sub_services.filter(is_active=True),
+        'sub_services': sub_services,
+        'module_count': module_count,
+        'tech_chips': tech_chips,
+        'specs_is_html': specs_is_html,
+        'advantages': advantages,
+        'process_steps': ProcessStep.objects.filter(is_active=True)[:4],
+        'other_services': all_services.exclude(pk=service.pk)[:6],
         'config': config,
         'all_services': all_services, # Required for the navbar dropdown
     }
