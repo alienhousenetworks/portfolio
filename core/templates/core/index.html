@@ -442,7 +442,8 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start" id="fp-root" data-count="{{ projects|length }}">
+        <div id="fp-track" class="relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start {% if projects|length > 1 %}sticky top-24 lg:top-28{% endif %}" id="fp-root" data-count="{{ projects|length }}">
 
             <!-- ===== Stage ===== -->
             <div class="lg:col-span-7">
@@ -511,18 +512,16 @@
                 </div>
 
                 {% if projects|length > 1 %}
-                <!-- thumbnails -->
-                <div class="mt-6 flex items-center gap-3 overflow-x-auto pb-1" style="scrollbar-width:none;">
-                    {% for project in projects %}
-                    <button type="button" data-fp-go="{{ forloop.counter0 }}" aria-label="Show {{ project.title }}"
-                        class="fp-thumb shrink-0 w-24 h-16 rounded-xl overflow-hidden border border-white/10 opacity-50 hover:opacity-100 transition-all duration-300 {% if forloop.first %}!opacity-100 !border-alien{% endif %}">
-                        {% if project.image %}
-                        <img src="{{ project.image.url }}" alt="" class="w-full h-full object-cover" loading="lazy">
-                        {% else %}
-                        <span class="w-full h-full bg-zinc-900 flex items-center justify-center text-[10px] font-mono text-zinc-500">{{ forloop.counter|stringformat:"02d" }}</span>
-                        {% endif %}
-                    </button>
-                    {% endfor %}
+                <!-- scroll progress (mobile) + hint -->
+                <div class="mt-5 flex items-center gap-4">
+                    <div class="flex-1 flex gap-1.5 lg:hidden">
+                        {% for project in projects %}
+                        <span class="relative h-1 flex-1 rounded-full bg-white/10 overflow-hidden"><span class="fp-mbar absolute inset-0 bg-alien origin-left" style="transform:scaleX(0)"></span></span>
+                        {% endfor %}
+                    </div>
+                    <span class="hidden lg:inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-500">
+                        <i data-lucide="mouse" class="w-3.5 h-3.5 text-alien"></i> Scroll to explore each project
+                    </span>
                 </div>
                 {% endif %}
             </div>
@@ -535,16 +534,16 @@
                         <span class="text-xs font-mono {{ project.color_class|default:'text-alien' }}">CASE {{ forloop.counter|stringformat:"02d" }}</span>
                         <span class="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent"></span>
                     </div>
-                    <h3 class="mt-6 text-3xl md:text-[42px] font-light text-white leading-[1.1] tracking-tight">{{ project.title }}</h3>
+                    <h3 class="mt-4 lg:mt-6 text-2xl md:text-[42px] font-light text-white leading-[1.1] tracking-tight">{{ project.title }}</h3>
                     {% if project.stack_list %}
-                    <div class="mt-6 flex flex-wrap gap-2">
+                    <div class="mt-4 lg:mt-6 flex flex-wrap gap-2">
                         {% for chip in project.stack_list %}
                         <span class="px-3 py-1.5 rounded-full border border-alien/25 bg-alien/5 text-[11px] font-mono text-alien/90 uppercase tracking-wider">{{ chip }}</span>
                         {% endfor %}
                     </div>
                     {% endif %}
-                    <p class="mt-6 text-zinc-400 text-base leading-relaxed">{{ project.description|linebreaksbr }}</p>
-                    <div class="mt-9 flex flex-wrap items-center gap-3">
+                    <p class="mt-4 lg:mt-6 text-zinc-400 text-sm md:text-base leading-relaxed line-clamp-4 lg:line-clamp-none">{{ project.description|linebreaksbr }}</p>
+                    <div class="mt-6 lg:mt-9 flex flex-wrap items-center gap-3">
                         {% if project.website_url %}
                         <a href="{{ project.website_url }}" target="_blank" rel="noopener noreferrer"
                             class="group inline-flex items-center gap-2.5 rounded-full bg-alien text-black px-6 py-3.5 text-sm font-semibold hover:bg-white transition-colors">
@@ -562,14 +561,10 @@
                 {% endfor %}
 
                 {% if projects|length > 1 %}
-                <!-- project index w/ autoplay progress -->
-                <div class="mt-12 border-t border-white/10 pt-6">
-                    <div class="flex items-center justify-between mb-4">
+                <!-- project index: progress follows scroll -->
+                <div class="hidden lg:block mt-10 border-t border-white/10 pt-6">
+                    <div class="mb-4">
                         <span class="text-[10px] uppercase tracking-[0.25em] text-zinc-500">All Projects</span>
-                        <div class="flex items-center gap-2">
-                            <button type="button" data-fp-step="-1" aria-label="Previous project" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 hover:bg-alien hover:text-black hover:border-alien transition"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></button>
-                            <button type="button" data-fp-step="1" aria-label="Next project" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 hover:bg-alien hover:text-black hover:border-alien transition"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
-                        </div>
                     </div>
                     <div class="space-y-2" id="fp-list">
                         {% for project in projects %}
@@ -578,15 +573,15 @@
                             <span class="flex items-center gap-4">
                                 <span class="fp-item-num text-[11px] font-mono text-zinc-600 transition-colors">{{ forloop.counter|stringformat:"02d" }}</span>
                                 <span class="fp-item-title flex-1 truncate text-sm text-zinc-400 transition-colors">{{ project.title }}</span>
-                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-zinc-600"></i>
+                                <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-zinc-600"></i>
                             </span>
-                            <span class="fp-bar absolute left-0 bottom-0 h-[2px] w-full bg-alien"></span>
+                            <span class="fp-bar absolute left-0 bottom-0 h-[2px] w-full bg-alien" style="transform:scaleX(0)"></span>
                         </button>
                         {% endfor %}
                     </div>
                 </div>
                 {% else %}
-                <div class="mt-12 rounded-2xl border border-dashed border-white/10 p-5 flex items-center justify-between gap-4">
+                <div class="mt-10 rounded-2xl border border-dashed border-white/10 p-5 flex items-center justify-between gap-4">
                     <p class="text-xs text-zinc-500 leading-relaxed">More case studies, including confidential client work, are available on request.</p>
                     <button type="button" onclick="toggleContactModal(true)" class="shrink-0 inline-flex items-center gap-1.5 text-xs text-alien hover:text-white transition-colors">
                         Request <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -595,12 +590,14 @@
                 {% endif %}
             </div>
         </div>
+        </div>
     </div>
 
     <script>
         (function () {
             const root = document.getElementById('fp-root');
-            if (!root) return;
+            const track = document.getElementById('fp-track');
+            if (!root || !track) return;
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const fine = window.matchMedia('(pointer: fine)').matches;
             const count = parseInt(root.dataset.count, 10) || 0;
@@ -614,25 +611,18 @@
             const slides = root.querySelectorAll('[data-fp-slide]');
             const details = root.querySelectorAll('[data-fp-detail]');
             const badges = root.querySelectorAll('[data-fp-badges]');
-            const thumbs = root.querySelectorAll('.fp-thumb');
             const items = root.querySelectorAll('.fp-item');
-            const DURATION = 7000;
-            let index = 0, timer = null, startedAt = 0, elapsed = 0, paused = false, visible = false, raf = null;
+            const mbars = root.querySelectorAll('.fp-mbar');
+            const PER_PROJECT = 0.9; // viewport heights of scroll per project
+            let index = -1;
 
             function show(i) {
-                index = (i + count) % count;
+                if (i === index) return;
+                index = i;
                 slides.forEach((s, j) => s.classList.toggle('is-active', j === index));
                 details.forEach((d, j) => d.classList.toggle('is-active', j === index));
                 badges.forEach((b, j) => b.classList.toggle('hidden', j !== index));
-                thumbs.forEach((t, j) => {
-                    t.classList.toggle('!opacity-100', j === index);
-                    t.classList.toggle('!border-alien', j === index);
-                });
-                items.forEach((it, j) => {
-                    it.classList.toggle('is-active', j === index);
-                    const bar = it.querySelector('.fp-bar');
-                    if (bar) bar.style.transform = 'scaleX(0)';
-                });
+                items.forEach((it, j) => it.classList.toggle('is-active', j === index));
                 const d = details[index];
                 if (d) {
                     const url = d.dataset.url;
@@ -644,48 +634,45 @@
                     stage.classList.toggle('has-link', !!url);
                 }
                 if (counter) counter.textContent = String(index + 1).padStart(2, '0');
-                elapsed = 0;
-                startedAt = performance.now();
-                if (window.lucide) lucide.createIcons();
             }
 
-            // Autoplay with progress bars (only when >1 and in view)
-            function loop(now) {
-                raf = requestAnimationFrame(loop);
-                if (count < 2 || paused || !visible || reduced) { startedAt = now - elapsed; return; }
-                elapsed = now - startedAt;
-                const bar = items[index] && items[index].querySelector('.fp-bar');
-                if (bar) bar.style.transform = `scaleX(${Math.min(1, elapsed / DURATION)})`;
-                if (elapsed >= DURATION) show(index + 1);
-            }
-            if (count > 1) {
-                raf = requestAnimationFrame(loop);
-                if ('IntersectionObserver' in window) {
-                    new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(root);
-                } else { visible = true; }
-                root.addEventListener('mouseenter', () => { paused = true; });
-                root.addEventListener('mouseleave', () => { paused = false; });
-                root.addEventListener('focusin', () => { paused = true; });
-                root.addEventListener('focusout', () => { paused = false; });
-            }
+            if (count < 2) { show(0); }
+            else {
+                // Tall track: the showcase stays pinned while the page scrolls through each project
+                function sizeTrack() {
+                    track.style.height = (root.offsetHeight + window.innerHeight * PER_PROJECT * (count - 1)) + 'px';
+                }
+                function progress() {
+                    const scrollable = track.offsetHeight - root.offsetHeight;
+                    const p = scrollable > 0 ? -track.getBoundingClientRect().top / scrollable : 0;
+                    return Math.max(0, Math.min(1, p));
+                }
+                let ticking = false;
+                function update() {
+                    ticking = false;
+                    const p = progress() * count;
+                    const i = Math.min(count - 1, Math.floor(p));
+                    show(i);
+                    const fill = (j) => j < i ? 1 : j === i ? Math.min(1, p - i) : 0;
+                    items.forEach((it, j) => { const bar = it.querySelector('.fp-bar'); if (bar) bar.style.transform = `scaleX(${fill(j)})`; });
+                    mbars.forEach((b, j) => { b.style.transform = `scaleX(${fill(j)})`; });
+                }
+                sizeTrack();
+                update();
+                window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+                window.addEventListener('resize', () => { sizeTrack(); update(); });
+                window.addEventListener('load', () => { sizeTrack(); update(); });
 
-            root.querySelectorAll('[data-fp-go]').forEach(b => b.addEventListener('click', () => show(parseInt(b.dataset.fpGo, 10))));
-            root.querySelectorAll('[data-fp-step]').forEach(b => b.addEventListener('click', () => show(index + parseInt(b.dataset.fpStep, 10))));
-            root.addEventListener('keydown', (e) => {
-                if (count < 2) return;
-                if (e.key === 'ArrowRight') show(index + 1);
-                if (e.key === 'ArrowLeft') show(index - 1);
-            });
-
-            // Swipe on touch
-            let sx = null;
-            stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
-            stage.addEventListener('touchend', (e) => {
-                if (sx === null || count < 2) return;
-                const dx = e.changedTouches[0].clientX - sx;
-                if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
-                sx = null;
-            });
+                // Clicking a project in the list scrolls to its position
+                root.querySelectorAll('[data-fp-go]').forEach(b => b.addEventListener('click', () => {
+                    const i = parseInt(b.dataset.fpGo, 10);
+                    const scrollable = track.offsetHeight - root.offsetHeight;
+                    const pin = parseFloat(getComputedStyle(root).top) || 0;
+                    const y = track.getBoundingClientRect().top + window.scrollY - pin + scrollable * ((i + 0.35) / count);
+                    if (typeof lenis !== 'undefined' && lenis && lenis.scrollTo) lenis.scrollTo(y);
+                    else window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+                }));
+            }
 
             // 3D tilt, glare, cursor bubble
             if (fine && !reduced) {
