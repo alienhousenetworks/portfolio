@@ -934,7 +934,7 @@
 
             const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
             renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure = 1.15;
             container.appendChild(renderer.domElement);
@@ -1042,17 +1042,12 @@
                 wings.position.set(0, 0, 0);
                 ship.add(wings);
 
-                // Engine Glow
+                // Engine Glow (MeshBasicMaterial avoids 15 expensive PointLights)
                 const engineGeom = new THREE.SphereGeometry(0.06, 8, 8);
                 const engineMat = new THREE.MeshBasicMaterial({ color: 0x00ffff });
                 const engine = new THREE.Mesh(engineGeom, engineMat);
                 engine.position.z = 0.3; // Behind
                 ship.add(engine);
-
-                // Engine Light
-                const light = new THREE.PointLight(0x00ffff, 1, 2);
-                light.position.set(0, 0, 0.35);
-                ship.add(light);
 
                 return ship;
             };
@@ -1195,8 +1190,11 @@
                 camera.position.x += ((targetCamX + mouseX * 1.8) - camera.position.x) * 0.06;
                 camera.position.y += ((targetCamY - mouseY * 1.4) - camera.position.y) * 0.06;
                 camera.position.z += (targetCamZ - camera.position.z) * 0.06;
-                camera.fov += (targetFov - camera.fov) * 0.06;
-                camera.updateProjectionMatrix();
+                const fovDelta = (targetFov - camera.fov) * 0.06;
+                if (Math.abs(fovDelta) > 0.005) {
+                    camera.fov += fovDelta;
+                    camera.updateProjectionMatrix();
+                }
                 camera.lookAt(0, 0, 0);
 
                 // Smooth planetary rotation + dramatic terminator shift

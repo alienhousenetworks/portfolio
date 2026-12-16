@@ -1436,7 +1436,14 @@
         window.addEventListener('resize', resize);
         resize();
 
+        let isRndVisible = false;
+        let rndRafId = null;
+
         function draw() {
+            if (!isRndVisible) {
+                rndRafId = null;
+                return;
+            }
             ctx.clearRect(0, 0, w, h);
             for (let i = 0; i < nodes.length; i++) {
                 const a = nodes[i];
@@ -1475,19 +1482,23 @@
                 ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
                 ctx.fill();
             }
-            requestAnimationFrame(draw);
+            rndRafId = requestAnimationFrame(draw);
         }
-        draw();
 
+        let rndSpectrumAnimated = false;
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const active = section.querySelector('.hyperlab-content-card:not(.hidden)');
-                    renderRndSpectrum(active);
-                    observer.unobserve(section);
+                isRndVisible = entry.isIntersecting;
+                if (isRndVisible) {
+                    if (!rndRafId) rndRafId = requestAnimationFrame(draw);
+                    if (!rndSpectrumAnimated) {
+                        rndSpectrumAnimated = true;
+                        const active = section.querySelector('.hyperlab-content-card:not(.hidden)');
+                        renderRndSpectrum(active);
+                    }
                 }
             });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.05 });
         observer.observe(section);
     })();
 </script>
